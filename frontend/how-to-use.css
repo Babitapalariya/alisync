@@ -1,0 +1,45 @@
+#pg-how-to-use .guide-hero{background:linear-gradient(120deg,#171b3c,#5546c9);color:white;border-radius:20px;padding:32px;margin:20px 0}
+#pg-how-to-use .guide-hero p{color:#e1defe;max-width:720px;line-height:1.8;margin:12px 0}
+#pg-how-to-use .guide-kicker{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#d6d0ff}
+#pg-how-to-use .guide-hero h3{font-size:30px;letter-spacing:-.7px;margin:10px 0}
+#pg-how-to-use .guide-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+#pg-how-to-use .guide-main,#pg-how-to-use .guide-nav{min-width:0}
+#pg-how-to-use .guide-copy-row a{overflow-wrap:anywhere;min-width:0}
+#pg-how-to-use .guide-copy-row .btn{flex-shrink:0}
+#pg-how-to-use .guide-tag{display:inline-block;white-space:normal!important}
+#pg-how-to-use .guide-nav{position:sticky;top:90px;border:1px solid var(--border);border-radius:16px;background:var(--card);padding:14px;max-height:75vh;overflow:auto}
+#pg-how-to-use .guide-nav a{display:block;padding:9px 10px;color:var(--t2);font-size:12px;border-radius:8px;text-decoration:none}
+#pg-how-to-use .guide-nav a:hover,#pg-how-to-use .guide-nav a:focus-visible{background:var(--indigo-bg);color:var(--brand)}
+#pg-how-to-use .guide-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+#pg-how-to-use .guide-toolbar input{flex:1;min-width:180px;border:1px solid var(--border);background:var(--card);color:var(--t1);padding:12px;border-radius:10px;font:inherit}
+#pg-how-to-use .tutorial-card{margin-bottom:16px;border-radius:16px}
+#pg-how-to-use .tutorial-card summary{display:list-item;padding:20px 24px;font-size:16px}
+#pg-how-to-use .tutorial-body{padding:24px;line-height:1.8}
+#pg-how-to-use .guide-step{border-top:1px solid var(--border);padding:24px 0;scroll-margin-top:100px}
+#pg-how-to-use .guide-step h4{font-size:16px;color:var(--t1);margin-bottom:14px}
+#pg-how-to-use .guide-step dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 14px}
+#pg-how-to-use .guide-step dt{font-weight:700;color:var(--t1)}
+#pg-how-to-use .guide-step dd{margin:0;overflow-wrap:anywhere}
+#pg-how-to-use .guide-step .guide-note{background:#fff8e9;color:#79510a;padding:14px;border:1px solid #f3ddb1;border-radius:10px;margin-top:14px}
+#pg-how-to-use .guide-tag{font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--brand);background:var(--indigo-bg);padding:4px 8px;border-radius:20px;margin-left:8px;white-space:nowrap}
+#pg-how-to-use .guide-shot{border:1px dashed #c9c5e5;border-radius:12px;padding:16px;margin:18px 0 0;background:var(--bg)}
+#pg-how-to-use .guide-shot-placeholder{display:grid;place-items:center;min-height:80px;text-align:center;font-size:12px;color:var(--t3);overflow-wrap:anywhere}
+#pg-how-to-use figcaption{font-size:11px;color:var(--t3);margin-top:10px}
+#pg-how-to-use .guide-shot img{display:block;max-width:100%;height:auto;border-radius:8px}
+#pg-how-to-use .guide-shot button{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+#pg-how-to-use .guide-table-wrap{overflow-x:auto}
+#pg-how-to-use table{width:100%;border-collapse:collapse;font-size:12px}
+#pg-how-to-use th,#pg-how-to-use td{padding:12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+#pg-how-to-use .guide-checklist label{display:flex;gap:10px;align-items:start;margin:10px 0}
+#pg-how-to-use .guide-checklist input{margin-top:5px;accent-color:var(--brand)}
+#pg-how-to-use .guide-copy-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)}
+#pg-how-to-use .guide-copy-row code{white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+#pg-how-to-use [hidden]{display:none!important}
+#guide-image-dialog{border:0;border-radius:16px;padding:20px;width:min(1000px,92vw);max-height:90vh;margin:auto;box-sizing:border-box}
+#guide-image-dialog::backdrop{background:#101329b8}
+#guide-image-dialog img{max-width:100%;height:auto;display:block;margin-top:12px}
+@media(max-width:900px){#pg-how-to-use .guide-layout{grid-template-columns:1fr}#pg-how-to-use .guide-nav{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:2px}#pg-how-to-use .guide-nav a{padding:7px}#pg-how-to-use .guide-hero{padding:24px}}
+@media(max-width:540px){#pg-how-to-use .guide-step dl{grid-template-columns:1fr;gap:4px}#pg-how-to-use .guide-step dd{margin-bottom:10px}#pg-how-to-use .tutorial-body{padding:16px}#pg-how-to-use .guide-hero h3{font-size:24px}#pg-how-to-use .guide-copy-row{align-items:start}#pg-how-to-use .guide-hero{padding:20px}#pg-how-to-use th,#pg-how-to-use td{padding:8px}}
+
+#pg-how-to-use .guide-preparation{padding:20px;background:var(--indigo-bg);border:1px solid var(--indigo-border);border-radius:12px;margin-top:18px}#pg-how-to-use .guide-preparation h5{font-size:15px;margin:0 0 10px}#pg-how-to-use .guide-preparation ul{padding-left:22px;margin:0}#pg-how-to-use .guide-preparation li{margin:8px 0}
+#pg-how-to-use .guide-video{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px;margin:0 0 24px;border:1px solid var(--indigo-border);border-radius:16px;background:var(--card)}#pg-how-to-use .guide-video h3{font-size:19px;margin:0 0 8px}#pg-how-to-use .guide-video p{color:var(--t2);line-height:1.7;margin:0}#pg-how-to-use .guide-video .btn{flex-shrink:0;text-decoration:none}

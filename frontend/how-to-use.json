@@ -1,0 +1,1213 @@
+{
+  "reviewed": "19 November 2026",
+  "links": {
+    "shopify_admin": "https://admin.shopify.com/",
+    "shopify_dev": "https://dev.shopify.com/",
+    "shopify_create": "https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard",
+    "shopify_auth": "https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant",
+    "shopify_scopes": "https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes",
+    "shopify_data": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+    "shopify_credentials": "https://shopify.dev/docs/apps/build/authentication-authorization/manage-credentials",
+    "shopify_flows": "https://shopify.dev/docs/apps/build/authentication-authorization",
+    "ali_portal": "https://openservice.aliexpress.com/"
+  },
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start here",
+      "intro": "Your path from an empty account to your first product. An API is a secure way for apps to exchange information. Credentials identify the app; permissions limit what it may do. You do not need to write code.",
+      "steps": [
+        {
+          "id": "start-01",
+          "title": "Prepare your accounts",
+          "page": "AliSync",
+          "source": null,
+          "action": "Before connecting your accounts, check that you have the following ready.",
+          "fields": "Nothing to copy for this step.",
+          "result": "You know the store and buying account to connect.",
+          "note": "App keys are not account passwords. Do not share secrets or customer details in screenshots.",
+          "optional": false,
+          "next": "Continue to Sign in to AliSync below.",
+          "screenshot": null,
+          "preparation": [
+            "You have a Shopify store and can sign in to Shopify Admin.",
+            "You have permission to install apps on that store.",
+            "You can sign in to the AliExpress account you intend to purchase from."
+          ]
+        },
+        {
+          "id": "start-02",
+          "title": "Sign in to AliSync",
+          "page": "AliSync",
+          "source": null,
+          "action": "Register, verify your email and sign in. If Google sign-in is offered, it signs you into AliSync; it does not connect Shopify or AliExpress.",
+          "fields": "Enter your email and password only in the sign-in form.",
+          "result": "Your account setup or dashboard opens.",
+          "note": "",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/signin.png",
+            "alt": "AliSync sign-in screen with email address, password, Continue and Continue with Google options.",
+            "caption": "Sign in to AliSync with your email and password, or use Continue with Google. Click the screenshot to enlarge it."
+          },
+          "additionalScreenshots": [
+            {
+              "src": "guide-images/register.png",
+              "alt": "AliSync Create your account form with email, contact number, password and confirmation fields.",
+              "caption": "New to AliSync? Choose Create account and complete the registration form. Existing users can choose Sign in. Click the screenshot to enlarge it."
+            }
+          ]
+        },
+        {
+          "id": "start-03",
+          "title": "Choose your connection route",
+          "page": "AliSync",
+          "source": null,
+          "action": "If you opened the installed AliSync app inside Shopify Admin, follow its connection status first. Use the manual Shopify guide when AliSync asks for your own app credentials.",
+          "fields": "Nothing to copy for this step.",
+          "result": "You follow the right setup route.",
+          "note": "The manual Client ID/Secret flow requires the Shopify app and store to belong to the same organization. Other merchants need the operator-provided installed-app authorization route.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/shopify_ali_authenticate.png",
+            "alt": "AliSync dashboard showing the Account connections banner with Authenticate Shopify and Authenticate AliExpress buttons.",
+            "caption": "Check Account connections on the dashboard. Use Authenticate Shopify or Authenticate AliExpress for the platform that still needs connecting. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "start-04",
+          "title": "Complete one test journey",
+          "page": "AliSync",
+          "source": null,
+          "action": "Follow Shopify setup, AliExpress setup, plan selection and first import. Use the checklist to track your own progress.",
+          "fields": "Nothing to copy for this step.",
+          "result": "One product is correctly imported before you try bulk actions.",
+          "note": "Checklist ticks are reminders, not automatic verification of your connections.",
+          "optional": false,
+          "next": "Continue with the next guide, or return to AliSync to confirm your result.",
+          "screenshot": {
+            "src": "guide-images/fetchproduct.png",
+            "alt": "AliSync Fetch & Import showing a fetched product and Import to Shopify button.",
+            "caption": "1. Fetch a product: enter its AliExpress ID in Fetch & Import, then select Fetch Products and review the result. Click the screenshot to enlarge it."
+          },
+          "additionalScreenshots": [
+            {
+              "src": "guide-images/importedtoshopify.png",
+              "alt": "AliSync Imported Products showing the newly imported product.",
+              "caption": "2. Import to Shopify: select Import to Shopify, then confirm the product appears in Imported Products for the selected store. Click the screenshot to enlarge it."
+            },
+            {
+              "src": "guide-images/view_in_shopify.png",
+              "alt": "Shopify Admin product page showing the imported title, description and images.",
+              "caption": "3. Verify in Shopify: open the imported product and check its title, images, variants, prices and stock. The example is a draft; review publishing settings before making it available. Click the screenshot to enlarge it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shopify",
+      "title": "Connect Shopify",
+      "intro": "Shopify holds your store products, inventory and customer orders. These instructions describe the manual credential form implemented in AliSync. Shared-app installation inside Shopify follows a separate authorization route.",
+      "steps": [
+        {
+          "id": "shopify-01",
+          "title": "Find the permanent store domain",
+          "page": "Shopify Admin → Settings → Domains",
+          "source": "shopify_admin",
+          "action": "Open the correct store in Shopify Admin. Look in Settings → Domains for its myshopify.com domain.",
+          "fields": "Copy only your-store.myshopify.com into AliSync → Shopify store. Do not copy the entire admin URL or use your custom storefront domain.",
+          "result": "You have the correct store domain.",
+          "note": "",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/shopifydomain.png",
+            "alt": "Shopify Settings Domains page showing the store myshopify.com domain and Connected status.",
+            "caption": "In Shopify Admin, open Settings > Domains and copy your own myshopify.com domain into the Shopify store field in AliSync. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "shopify-02",
+          "title": "Create the developer app",
+          "page": "Shopify Dev Dashboard → Apps",
+          "source": "shopify_create",
+          "action": "Open the Dev Dashboard in the organization that owns your store. Choose Create app → Start from Dev Dashboard, enter a recognizable app name, then Create.",
+          "fields": "Example name: AliSync store connection. This is not a secret.",
+          "result": "The app configuration opens.",
+          "note": "If app creation is unavailable, ask the organization owner for access. Legacy “reveal Admin API token once” tutorials do not describe this flow.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/shopifycreateapp.png",
+            "alt": "Shopify Dev Dashboard Apps page with the Create app button in the top-right corner.",
+            "caption": "Open Apps in the Shopify Dev Dashboard, then select Create app. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "shopify-03",
+          "title": "Configure an app version",
+          "page": "Shopify Dev Dashboard → app → Versions",
+          "source": "shopify_create",
+          "action": "Open the app’s Versions area and create a version. Use the deployed App URL supplied by your AliSync operator. Configure embedding and redirects only as required by that installation.",
+          "fields": "Use the operator-confirmed App URL and redirect values. Never copy a localhost URL onto a live app.",
+          "result": "A draft version is ready for permissions.",
+          "note": "App URL means where the app opens. Client credentials authentication itself does not use a browser callback; shared embedded installation has different configuration. Ask the operator if these values are unknown.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/shopify_app_create_version.png",
+            "alt": "Shopify Dev Dashboard Versions page with Create version highlighted in the top-right corner.",
+            "caption": "Open your app, select Versions, then choose Create version to configure a new version. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "shopify-04",
+          "title": "Choose the required permissions",
+          "page": "App version → access settings",
+          "source": "shopify_scopes",
+          "action": "A scope is a permission. Configure the scope groups in the reference table below. If AliSync reports missing scopes, use those exact names for your enabled features.",
+          "fields": "Copy the scope example below only when it matches your deployment.",
+          "result": "The version declares the required access.",
+          "note": "Write access includes the corresponding read access. Unrelated themes, marketing and payment permissions are unnecessary here. The operator must keep backend requirements and the app version aligned.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/shopifypermission.png",
+            "alt": "Shopify Select scopes dialog with read_inventory and write_inventory selected.",
+            "caption": "Search for and select the required scopes, then choose Done. This screenshot shows inventory permissions only; use the permissions reference below for the other required scopes. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "shopify-05",
+          "title": "Release and install",
+          "page": "Shopify Dev Dashboard → app → Install app",
+          "source": "shopify_create",
+          "action": "Release the version. Choose Install app, select the intended store and approve Install. Approve the permission update on the store after later scope changes.",
+          "fields": "No token is copied from this screen.",
+          "result": "The app is installed on the selected store.",
+          "note": "Saving a version alone does not grant new permissions to an existing installation.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/install_shopify_app.png",
+            "alt": "Shopify Dev Dashboard Apps list with the app menu open and Install app available.",
+            "caption": "After releasing the version, open the three-dot menu beside your app and choose Install app. Select the intended store and approve installation. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "shopify-06",
+          "title": "Copy the app credentials",
+          "page": "Shopify Dev Dashboard → app → Settings",
+          "source": "shopify_credentials",
+          "action": "Open app Settings and locate Client ID and Client secret. Copy each separately without extra spaces.",
+          "fields": "Client ID → AliSync Shopify Client ID. Client secret → Shopify Client Secret.",
+          "result": "Both values come from the same installed app.",
+          "note": "Keep Client Secret hidden. These are app credentials, not your Shopify login password.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/shopifyappcredential.png",
+            "alt": "Shopify app Settings showing Client ID and masked Client secret in the Credentials panel.",
+            "caption": "Open your app Settings to find Client ID and Client secret. Copy your own credentials into AliSync and keep the secret private. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "shopify-07",
+          "title": "Save and authenticate",
+          "page": "AliSync → Authenticate Shopify",
+          "source": "shopify_auth",
+          "action": "In AliSync choose Connect Shopify during setup or the Shopify authentication/reconnect action in the connection banner. Fill Shopify store, Shopify Client ID and Shopify Client Secret. Click Save & Authenticate.",
+          "fields": "AliSync requests and stores the access token on the backend. No command or manual token paste is needed.",
+          "result": "Shopify shows connected.",
+          "note": "Access tokens are temporary access passes. This manual flow renews them through the backend. Identical app credentials do not mean local and live databases hold the same token.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/connect_shopify.png",
+            "alt": "Authenticate Shopify form with Shopify store, Client ID, Client Secret and Save & Authenticate.",
+            "caption": "Enter your store domain and the installed app credentials, then choose Save & Authenticate. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "shopify-08",
+          "title": "Enable approved customer data access",
+          "page": "Shopify app configuration → protected customer data",
+          "source": "shopify_data",
+          "action": "For order names, addresses and phone numbers, the app owner must configure applicable protected customer data access and meet Shopify’s approval requirements.",
+          "fields": "Never put customer data into public setup screenshots.",
+          "result": "Approved order fields become accessible.",
+          "note": "This is separate from API scopes. A successful connection does not guarantee access to every protected field.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "",
+            "alt": "Enable approved customer data access — example with sensitive information hidden",
+            "caption": "Enable approved customer data access. Hide secrets and customer information before adding this screenshot."
+          }
+        },
+        {
+          "id": "shopify-09",
+          "title": "Test Shopify",
+          "page": "AliSync",
+          "source": null,
+          "action": "Select this store in AliSync. Import one test product, then verify its title, variants and prices in Shopify Admin. For Orders, try Sync Shopify orders with a recent order.",
+          "fields": "Nothing to copy for this step.",
+          "result": "Data appears for the intended store.",
+          "note": "Older-than-60-day orders can require read_all_orders and applicable approval. Start with a recent test order. See the scope reference for optional access.",
+          "optional": false,
+          "next": "Continue with the next guide, or return to AliSync to confirm your result.",
+          "screenshot": {
+            "src": "",
+            "alt": "Test Shopify — example with sensitive information hidden",
+            "caption": "Test Shopify. Hide secrets and customer information before adding this screenshot."
+          }
+        }
+      ]
+    },
+    {
+      "id": "aliexpress",
+      "title": "Connect AliExpress",
+      "intro": "Developer access identifies your integration. Authorization connects the actual buying account. App approval, API packages and eligibility vary; every account is not guaranteed immediate access.",
+      "steps": [
+        {
+          "id": "aliexpress-01",
+          "title": "Register or sign in",
+          "page": "AliExpress Partner / Open Platform",
+          "source": "ali_portal",
+          "action": "Open AliExpress Open Platform. Sign in and complete the developer-registration, identity or business checks requested for your account.",
+          "fields": "Enter accurate registration details only on the official portal.",
+          "result": "Your developer application is approved or has a pending status.",
+          "note": "The signed-in portal could not be inspected during this update. Exact registration buttons and field labels need verification for your account. Screenshot placeholders are intentional.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/aliexpress_login.png",
+            "alt": "AliExpress Register/Sign in dialog with email or phone number and sign-in options.",
+            "caption": "Sign in to your intended AliExpress account. This is the shopping-account login screen; developer registration and app access are separate steps in Open Platform. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "aliexpress-02",
+          "title": "Create the appropriate application",
+          "page": "AliExpress Partner account > App Console > Create > Drop Shipping",
+          "source": "ali_portal",
+          "action": "Follow the supplied example: App Console > Create > Drop Shipping > Create App. Enter the app information, review it and select Submit. Available categories depend on your developer profile; request the dropshipping access used by AliSync.",
+          "fields": "Enter your App Name, operator-confirmed Callback URL and App Description, and upload your App Logo. Do not copy the example account details or truncated callback from the screenshots.",
+          "result": "A successful submission shows Your App Created successfully. Open Overview, then check API access in the next step.",
+          "note": "The exact app-type label and registration fields must be confirmed in your account. If Dropshipping access is unavailable, contact AliExpress support rather than selecting another type at random.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/aliespress_create_app_1.png",
+            "alt": "AliExpress Open Platform home with App Console menu highlighted.",
+            "caption": "1. Open App Console from the AliExpress Open Platform menu. Click the screenshot to enlarge it."
+          },
+          "additionalScreenshots": [
+            {
+              "src": "guide-images/aliespress_create_app_2.png",
+              "alt": "AliExpress App Console with the Create button highlighted.",
+              "caption": "2. Select Create in App Console to begin creating an application. Click the screenshot to enlarge it."
+            },
+            {
+              "src": "guide-images/aliespress_create_app_3.png",
+              "alt": "Select App Category page showing Drop Shipping with Create App.",
+              "caption": "3. In the supplied example, choose Create App beside Drop Shipping. Availability depends on your developer profile; do not select an unrelated category if this option is unavailable. Click the screenshot to enlarge it."
+            },
+            {
+              "src": "guide-images/aliespress_create_app_4.png",
+              "alt": "Drop Shipping app form with App Name, Callback URL, App Description and App Logo fields.",
+              "caption": "4. Fill App Name, Callback URL and App Description, then upload an App Logo. Use the callback confirmed for your own AliSync installation. Click the screenshot to enlarge it."
+            },
+            {
+              "src": "guide-images/aliespress_create_app_5.png",
+              "alt": "Completed AliExpress app information example with Submit button.",
+              "caption": "5. Review your own app details and choose Submit. The pictured app name and callback are examples, not values to copy; the callback shown is truncated. Click the screenshot to enlarge it."
+            },
+            {
+              "src": "guide-images/aliespress_create_app_6.png",
+              "alt": "AliExpress confirmation that the app was created successfully, with Overview and Back to App List buttons.",
+              "caption": "6. After the success message, open Overview to review your app. App creation alone does not confirm access to every API; continue with the API access check below. Click the screenshot to enlarge it."
+            }
+          ]
+        },
+        {
+          "id": "aliexpress-03",
+          "title": "Review API access",
+          "page": "AliExpress app → API permissions (verify portal label)",
+          "source": "ali_portal",
+          "action": "Check the APIs approved for your App Key. Product lookup uses aliexpress.ds.product.get; shipping checks use aliexpress.ds.freight.query; existing supplier-order status uses aliexpress.ds.trade.order.get.",
+          "fields": "Ask the operator which optional order features are enabled. API names are not secrets.",
+          "result": "The APIs needed for enabled features are approved.",
+          "note": "The backend also contains aliexpress.trade.buy.placeorder for enabled API purchasing, but the current Orders page uses Open in AliExpress. Affiliate promotional APIs are separate and not required for basic imports.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "",
+            "alt": "Review API access — example with sensitive information hidden",
+            "caption": "Review API access. Hide secrets and customer information before adding this screenshot."
+          }
+        },
+        {
+          "id": "aliexpress-04",
+          "title": "Find App Key and App Secret",
+          "page": "AliExpress application credentials — verify portal label",
+          "source": "ali_portal",
+          "action": "Open the approved app’s credentials/settings area. Locate its App Key and App Secret and copy each value separately.",
+          "fields": "App Key → AliSync AliExpress App Key. App Secret → AliExpress App Secret.",
+          "result": "You have credentials for one approved developer app.",
+          "note": "App Key is also called Client ID. App Secret is private. Neither value is your AliExpress account password.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "",
+            "alt": "Find App Key and App Secret — example with sensitive information hidden",
+            "caption": "Find App Key and App Secret. Hide secrets and customer information before adding this screenshot."
+          }
+        },
+        {
+          "id": "aliexpress-05",
+          "title": "Register the callback URL",
+          "page": "AliSync → Authenticate AliExpress and AliExpress app settings",
+          "source": "ali_portal",
+          "action": "Open AliSync’s AliExpress connection form and find Registered callback URL. Ask your operator to confirm it for this deployment. Register that exact address in the AliExpress app settings.",
+          "fields": "Copy the full HTTPS URL and path into both callback fields.",
+          "result": "The portal callback and AliSync callback match exactly.",
+          "note": "A callback is the return address after approval. /app and /api deployments can differ. If blank, do not guess. Localhost is not a live callback. Portal callback field labels need account-specific verification.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "",
+            "alt": "Register the callback URL — example with sensitive information hidden",
+            "caption": "Register the callback URL. Hide secrets and customer information before adding this screenshot."
+          }
+        },
+        {
+          "id": "aliexpress-06",
+          "title": "Save and open authorization",
+          "page": "AliSync → Authenticate AliExpress",
+          "source": "ali_portal",
+          "action": "Fill AliExpress App Key, AliExpress App Secret and Registered callback URL in AliSync. Click Save & Authenticate and allow the new tab to open.",
+          "fields": "Paste credentials only into the protected connection fields.",
+          "result": "AliExpress asks for sign-in and authorization.",
+          "note": "",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/authenticate_ali.png",
+            "alt": "Authenticate AliExpress form with App Key, App Secret, Registered callback URL and Save & Authenticate.",
+            "caption": "Enter your AliExpress app credentials and exact registered callback URL, then choose Save & Authenticate to open authorization. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "aliexpress-07",
+          "title": "Choose the intended buying account",
+          "page": "AliExpress authorization page",
+          "source": "ali_portal",
+          "action": "Check the account signed into AliExpress before approving the request. Switch accounts if necessary; then approve the requested access.",
+          "fields": "Do not copy cookies or browser access tokens.",
+          "result": "AliExpress returns to the callback.",
+          "note": "Your browser shopping account and connected API account can differ. Confirm the correct account; your AliSync login email does not prove which AliExpress account is connected.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "",
+            "alt": "Choose the intended buying account — example with sensitive information hidden",
+            "caption": "Choose the intended buying account. Hide secrets and customer information before adding this screenshot."
+          }
+        },
+        {
+          "id": "aliexpress-08",
+          "title": "Paste the authorization code",
+          "page": "AliSync → authorization-code field",
+          "source": "ali_portal",
+          "action": "At the callback, copy only the code value shown or the value after code= in the URL. Return to AliSync, paste it in the authorization-code field and click Connect AliExpress.",
+          "fields": "Paste only the code, not the entire URL or the state value.",
+          "result": "AliSync reports the connected account.",
+          "note": "The code is short-lived and single-use. If it has expired or been used, restart authorization. Never expose a real code in a screenshot.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "",
+            "alt": "Paste the authorization code — example with sensitive information hidden",
+            "caption": "Paste the authorization code. Hide secrets and customer information before adding this screenshot."
+          }
+        },
+        {
+          "id": "aliexpress-09",
+          "title": "Test a supplier product",
+          "page": "AliSync → Fetch & Import",
+          "source": null,
+          "action": "Open Fetch & Import. Paste a real AliExpress listing URL or product ID and click Fetch Products. Inspect the variants and supplier prices.",
+          "fields": "Nothing to copy for this step.",
+          "result": "A product card appears without token or permission errors.",
+          "note": "Product lookup success does not prove access to every optional order or promotional API.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "",
+            "alt": "Test a supplier product — example with sensitive information hidden",
+            "caption": "Test a supplier product. Hide secrets and customer information before adding this screenshot."
+          }
+        },
+        {
+          "id": "aliexpress-10",
+          "title": "Recover an expired connection",
+          "page": "AliSync",
+          "source": null,
+          "action": "If IllegalAccessToken appears, reconnect AliExpress on the exact website where the error occurs and authorize the intended account again.",
+          "fields": "Access and refresh tokens are stored by the backend; no routine manual paste is needed.",
+          "result": "A fresh product lookup succeeds.",
+          "note": "A refresh token only works while valid and supported. A refresh endpoint exists, but do not assume unattended refresh always works. Local authorization does not repair the live database. Reconnect is the user recovery path.",
+          "optional": false,
+          "next": "Continue with the next guide, or return to AliSync to confirm your result.",
+          "screenshot": {
+            "src": "guide-images/reconnectaliexpress.png",
+            "alt": "Authenticate AliExpress dialog with App Key, App Secret, callback URL and authorization code fields.",
+            "caption": "Reconnect AliExpress using the registered callback URL, authorize the intended account, then enter the returned code and choose Connect AliExpress. Click the screenshot to enlarge it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "title": "Choose a plan and product access",
+      "intro": "Each selected Shopify store has its own plan. Basic product access and full automation access are different.",
+      "steps": [
+        {
+          "id": "plans-01",
+          "title": "Review the current plan cards",
+          "page": "AliSync",
+          "source": null,
+          "action": "Open Plans & Product Access with the intended store selected. Read current prices, limits and features. Free includes a limited catalog and full features for the first eligible products; Growth allows selected full-access products; Pro covers all eligible products.",
+          "fields": "Nothing to copy for this step.",
+          "result": "You know which products support automation.",
+          "note": "Use the current cards for prices and allowances. This guide does not freeze subscription amounts.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/selectplan.png",
+            "alt": "AliSync Plans and Product Access page comparing Free, Growth and Pro plans.",
+            "caption": "Compare the current prices, product limits and features for the selected store before choosing a plan. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "plans-02",
+          "title": "Approve a plan or choose products",
+          "page": "AliSync",
+          "source": null,
+          "action": "Choose a plan and finish Shopify approval if requested. Return and check Current plan. On Growth, use the access controls to choose eligible products.",
+          "fields": "Nothing to copy for this step.",
+          "result": "The plan and product badges reflect the selected store.",
+          "note": "Clicking Choose does not activate a paid plan if Shopify approval is declined or incomplete.",
+          "optional": false,
+          "next": "Continue with the next guide, or return to AliSync to confirm your result.",
+          "screenshot": {
+            "src": "guide-images/selected_plan.png",
+            "alt": "Shopify plan selection showing Pro marked Current on a development store.",
+            "caption": "After selecting a plan, check the Current badge. This example shows a development store with free test pricing; check the actual charges and approval terms for your own store. Click the screenshot to enlarge it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "import",
+      "title": "Fetch and import products",
+      "intro": "A product ID identifies a listing; a SKU identifies one option combination, such as black / medium.",
+      "steps": [
+        {
+          "id": "import-01",
+          "title": "Fetch a listing",
+          "page": "AliSync",
+          "source": null,
+          "action": "Choose the store, open Fetch & Import, paste an AliExpress product ID or URL, then click Fetch Products.",
+          "fields": "Use a real listing URL or its numeric product ID, not an order ID or supplier store ID.",
+          "result": "Product cards appear.",
+          "note": "",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/fetch_n_import.png",
+            "alt": "Fetch and Import page showing multiple product IDs and three fetched product cards.",
+            "caption": "Enter AliExpress product IDs, one per line or comma-separated, then select Fetch Products. Review each returned card before importing. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "import-02",
+          "title": "Review before importing",
+          "page": "AliSync",
+          "source": null,
+          "action": "Check the title, images, variants, stock and supplier price. Different SKUs can have different prices.",
+          "fields": "Nothing to copy for this step.",
+          "result": "You recognize the exact listing and options.",
+          "note": "Sale price already includes the API discount. Do not subtract the discount percentage again. Welcome Deals or extra website offers may be absent.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/review_before_importing.png",
+            "alt": "Fetched product card with the title, supplier price, variant count and rating highlighted.",
+            "caption": "Review the product image, title, supplier price and variant count before selecting Import to Shopify. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "import-03",
+          "title": "Import one product first",
+          "page": "AliSync",
+          "source": null,
+          "action": "Click Import to Shopify for the intended card. Use Import All to Shopify only after checking every fetched card.",
+          "fields": "Nothing to copy for this step.",
+          "result": "Each card confirms success, a skip, or an actionable error.",
+          "note": "An import creates a Shopify listing; it does not buy from AliExpress. Check stock and plan access before retrying failures.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/imported_one_product.png",
+            "alt": "Product card displaying Imported and a View in Shopify link.",
+            "caption": "The Imported message confirms success. Use View in Shopify to open the created listing. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "import-04",
+          "title": "Confirm in both apps",
+          "page": "AliSync",
+          "source": null,
+          "action": "Find the item in Imported Products and in Shopify Admin. Check variants, selling prices and inventory.",
+          "fields": "Nothing to copy for this step.",
+          "result": "The intended listing is present in the correct store.",
+          "note": "If a request was uncertain, search first instead of importing repeatedly.",
+          "optional": false,
+          "next": "Continue with the next guide, or return to AliSync to confirm your result.",
+          "screenshot": {
+            "src": "guide-images/view_in_shopify1.png",
+            "alt": "Imported Products list showing the View in Shopify row action.",
+            "caption": "1. Find the product in Imported Products for the selected store, then select its View in Shopify action. Click the screenshot to enlarge it."
+          },
+          "additionalScreenshots": [
+            {
+              "src": "guide-images/view_in_shopify2.png",
+              "alt": "Imported product in Shopify Admin with title, description, images and Draft status.",
+              "caption": "2. Verify the listing in Shopify Admin, including its variants, prices and inventory. This example is a draft; review publishing settings before making it available. Click the screenshot to enlarge it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edit",
+      "title": "Edit products and match variants",
+      "intro": "Manage app imports under Imported Products. Existing Shopify products linked later are managed through Sync Old Products.",
+      "steps": [
+        {
+          "id": "edit-01",
+          "title": "Edit the listing",
+          "page": "AliSync",
+          "source": null,
+          "action": "Search Imported Products by title or ID and open its edit action. Review the title, description, rating and variant prices. Change only the intended fields and choose Save Changes.",
+          "fields": "Nothing to copy for this step.",
+          "result": "The result confirms whether updates reached Shopify.",
+          "note": "Ali Sale Price (Base) is supplier cost before your adjustments. It is not necessarily the customer-facing Shopify price.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/edit_product1.png",
+            "alt": "Imported Products list with the edit buttons highlighted in the Actions column.",
+            "caption": "Find the intended product in Imported Products and select its highlighted edit action to open Modify Product. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "edit-02",
+          "title": "Match each option",
+          "page": "AliSync",
+          "source": null,
+          "action": "Choose Map supplier variants in the editor. For each Shopify option, select the exact AliExpress size, color and other properties, then save.",
+          "fields": "Nothing to copy for this step.",
+          "result": "Variant links match the items being sold.",
+          "note": "Do not match by price or title alone. Similar variants may have different supplier SKUs.",
+          "optional": false,
+          "next": "Continue with the next guide, or return to AliSync to confirm your result.",
+          "screenshot": {
+            "src": "",
+            "alt": "Match each option — example with sensitive information hidden",
+            "caption": "Match each option. Hide secrets and customer information before adding this screenshot."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "title": "Price sync, adjustments and locks",
+      "intro": "Markup changes your Shopify selling price. It does not change the amount AliExpress charges you.",
+      "steps": [
+        {
+          "id": "pricing-01",
+          "title": "Apply an adjustment",
+          "page": "AliSync",
+          "source": null,
+          "action": "Open Increase or Decrease Product Price. Choose Fixed amount (USD) or Percentage, enter a signed amount and click Apply. Example: supplier cost 10 plus fixed 3 becomes 13; plus 20% becomes 12.",
+          "fields": "Enter positive or negative values; confirm the adjustment type before applying.",
+          "result": "Unlocked variants are recalculated and the rule is saved.",
+          "note": "The rule replaces earlier adjustments for unlocked variants, rather than repeatedly adding another increase. Full product access is required.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/price_adjustment.png",
+            "alt": "Increase or Decrease Product Price dialog with adjustment type, signed amount and Apply button.",
+            "caption": "Choose the adjustment type, enter a positive or negative amount, and select Apply. The adjustment replaces previous adjustments for unlocked variants and is reapplied on sync. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "pricing-02",
+          "title": "Set individual prices and locks",
+          "page": "AliSync",
+          "source": null,
+          "action": "Use the editor’s variant prices and available lock controls. Save and verify the result in Shopify.",
+          "fields": "Nothing to copy for this step.",
+          "result": "The selected price and lock state are saved.",
+          "note": "Automatic price updates skip locked prices. An unlocked price can change on a later sync.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/edit_varient.png",
+            "alt": "Modify Product dialog with variant prices and individual adjustment buttons highlighted.",
+            "caption": "Review each variant row and use its price field or adjustment button to change the intended variant price. Choose Save Changes when finished. Click the screenshot to enlarge it."
+          },
+          "additionalScreenshots": [
+            {
+              "src": "guide-images/varient_price_lock.png",
+              "alt": "Modify Product dialog with the variant Locks column highlighted and two price locks enabled.",
+              "caption": "Review the price lock for each variant separately. The example highlights the lock controls and shows enabled price locks on the first two rows. Save your changes and verify the result in Shopify. Click the screenshot to enlarge it."
+            }
+          ]
+        },
+        {
+          "id": "pricing-03",
+          "title": "Sync or apply in bulk",
+          "page": "AliSync",
+          "source": null,
+          "action": "Use Sync Price for one product. For Bulk Increase Price select only the intended rows and review the selected count.",
+          "fields": "Nothing to copy for this step.",
+          "result": "The result and Shopify variants confirm the update.",
+          "note": "Check full access, locks and connection errors. IllegalAccessToken requires AliExpress reconnection, not a different markup value.",
+          "optional": false,
+          "next": "Continue with the next guide, or return to AliSync to confirm your result.",
+          "screenshot": {
+            "src": "",
+            "alt": "Sync or apply in bulk — example with sensitive information hidden",
+            "caption": "Sync or apply in bulk. Hide secrets and customer information before adding this screenshot."
+          }
+        }
+      ]
+    },
+    {
+      "id": "stock",
+      "title": "Inventory and Awaiting Stock",
+      "intro": "OOS means out of stock. Missing supplier stock data is not proof that stock is zero.",
+      "steps": [
+        {
+          "id": "stock-01",
+          "title": "Inspect the queue",
+          "page": "AliSync",
+          "source": null,
+          "action": "Open Awaiting Stock, filter by status and expand variants. Fully OOS means every known option is out of stock; Partial OOS means only some are.",
+          "fields": "Nothing to copy for this step.",
+          "result": "You know which variants are affected.",
+          "note": "",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "",
+            "alt": "Inspect the queue — example with sensitive information hidden",
+            "caption": "Inspect the queue. Hide secrets and customer information before adding this screenshot."
+          }
+        },
+        {
+          "id": "stock-02",
+          "title": "Retry and check inventory",
+          "page": "AliSync",
+          "source": null,
+          "action": "Use Retry for a stock check. Existing products also have inventory sync actions. Check the response, last-check time and Shopify inventory.",
+          "fields": "Nothing to copy for this step.",
+          "result": "Verified stock can update the intended product.",
+          "note": "Background processing depends on server configuration. Queue-only products may not be editable until imported or mapped. Do not promise a restock date.",
+          "optional": false,
+          "next": "Continue with the next guide, or return to AliSync to confirm your result.",
+          "screenshot": {
+            "src": "",
+            "alt": "Retry and check inventory — example with sensitive information hidden",
+            "caption": "Retry and check inventory. Hide secrets and customer information before adding this screenshot."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mapping",
+      "title": "Sync Old Products",
+      "intro": "Link an existing Shopify listing to its supplier without importing a duplicate.",
+      "steps": [
+        {
+          "id": "mapping-01",
+          "title": "Add the supplier mapping",
+          "page": "AliSync",
+          "source": null,
+          "action": "Open Sync Old Products. Enter AliExpress product ID/URL, Shopify product ID/admin URL and an optional title. Select Add Mapping.",
+          "fields": "Use the Shopify product ID, not a variant or order ID.",
+          "result": "A mapping row appears in this store.",
+          "note": "Always verify the active store. Identical product titles do not prove identical product IDs.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/sync_old_product.png",
+            "alt": "Sync Old Products page with AliExpress and Shopify product fields and Add Mapping button.",
+            "caption": "Enter the AliExpress product ID or URL and the existing Shopify product ID or admin URL. Add an optional title, then choose Add Mapping. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "mapping-02",
+          "title": "Match variants and sync",
+          "page": "AliSync",
+          "source": null,
+          "action": "Open the mapping editor, match supplier variants, set an eligible tracking/pricing rule, then use a row sync action or Sync All Now.",
+          "fields": "Nothing to copy for this step.",
+          "result": "Shopify receives the intended updates.",
+          "note": "Full access is needed for automation tools. Check the result in Shopify before syncing a large catalog.",
+          "optional": false,
+          "next": "Continue with the next guide, or return to AliSync to confirm your result.",
+          "screenshot": {
+            "src": "guide-images/match_old_varient.png",
+            "alt": "Modify Mapping dialog showing Shopify variants paired with AliExpress variant dropdowns.",
+            "caption": "Match each Shopify variant to the exact supplier option, then choose Save variant mapping. Review any other edits before selecting Save Changes. Click the screenshot to enlarge it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "suppliers",
+      "title": "Remap suppliers and handle dead listings",
+      "intro": "A supplier warning may be temporary. Remapping changes the supplier listing while keeping the existing Shopify product.",
+      "steps": [
+        {
+          "id": "suppliers-01",
+          "title": "Verify a listing warning",
+          "page": "AliSync",
+          "source": null,
+          "action": "Open Dead Listings. Use Scan Dead listed products or Verify. Read the failure reason and confirmation status.",
+          "fields": "Nothing to copy for this step.",
+          "result": "You distinguish a temporary problem from confirmed unavailability.",
+          "note": "A failed API request alone does not prove a listing is permanently dead.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "",
+            "alt": "Verify a listing warning — example with sensitive information hidden",
+            "caption": "Verify a listing warning. Hide secrets and customer information before adding this screenshot."
+          }
+        },
+        {
+          "id": "suppliers-02",
+          "title": "Choose a replacement",
+          "page": "AliSync",
+          "source": null,
+          "action": "Use Remap to new AliExpress ID on the imported or mapped product. Enter the replacement listing ID/URL and choose Remap Listing or Remap as shown.",
+          "fields": "Choose the replacement only after reviewing its product and options.",
+          "result": "The supplier listing changes.",
+          "note": "Remapping changes the listing; variant mapping pairs individual options. They are different operations.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/remap.png",
+            "alt": "Remap to New AliExpress ID dialog showing the current ID, replacement listing field and Remap Listing button.",
+            "caption": "Check the current supplier ID, enter the replacement AliExpress product ID or URL, then choose Remap Listing. Review the resulting variant mappings, prices and inventory afterward. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "suppliers-03",
+          "title": "Verify the remap",
+          "page": "AliSync",
+          "source": null,
+          "action": "Open the editor and Map supplier variants. Check each new option and inspect prices, images and stock in Shopify.",
+          "fields": "Nothing to copy for this step.",
+          "result": "The replacement supplies the item you sell.",
+          "note": "A new listing can have different sizes, SKU IDs and prices.",
+          "optional": false,
+          "next": "Continue with the next guide, or return to AliSync to confirm your result.",
+          "screenshot": {
+            "src": "",
+            "alt": "Verify the remap — example with sensitive information hidden",
+            "caption": "Verify the remap. Hide secrets and customer information before adding this screenshot."
+          }
+        }
+      ]
+    },
+    {
+      "id": "orders",
+      "title": "Orders and AliExpress purchasing",
+      "intro": "Current Orders controls open the supplier website and copy individual address fields. They do not automatically place or pay for supplier orders.",
+      "steps": [
+        {
+          "id": "orders-01",
+          "title": "Sync and find an order",
+          "page": "AliSync",
+          "source": null,
+          "action": "Choose the correct store, open Orders and click Sync Shopify orders. Use search, supplier status, customer payment, Shopify fulfillment and date filters.",
+          "fields": "Nothing to copy for this step.",
+          "result": "Recent Shopify orders appear.",
+          "note": "Fix a reported connection or permission error before retrying after a cooldown. A 404 requires operator routing checks; repeated reconnects do not fix it.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "",
+            "alt": "Sync and find an order — example with sensitive information hidden",
+            "caption": "Sync and find an order. Hide secrets and customer information before adding this screenshot."
+          }
+        },
+        {
+          "id": "orders-02",
+          "title": "Open the correct supplier listing",
+          "page": "AliSync",
+          "source": null,
+          "action": "Open an order. Use Verify supplier if needed, choosing Ships from to match the supplier warehouse. Open in AliExpress appears when the item has a known supplier link.",
+          "fields": "Check the exact product, SKU, quantity and warehouse.",
+          "result": "The correct listing opens.",
+          "note": "A missing link can mean missing or conflicting mappings in this store. Match Shopify product IDs, not just titles. Website shipping may differ from the shipping API.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "",
+            "alt": "Open the correct supplier listing — example with sensitive information hidden",
+            "caption": "Open the correct supplier listing. Hide secrets and customer information before adding this screenshot."
+          }
+        },
+        {
+          "id": "orders-03",
+          "title": "Copy the address field by field",
+          "page": "AliSync",
+          "source": null,
+          "action": "In Ship to, use Copy beside recipient name, street, apartment, city, state, ZIP, country and phone fields. Paste each into its matching AliExpress field. Use Edit to correct the saved address if needed.",
+          "fields": "Nothing to copy for this step.",
+          "result": "The checkout address is the customer’s address.",
+          "note": "Opening the listing does not transfer the address. Verify phone country code separately. Edits here do not change Shopify or an existing supplier order.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "",
+            "alt": "Copy the address field by field — example with sensitive information hidden",
+            "caption": "Copy the address field by field. Hide secrets and customer information before adding this screenshot."
+          }
+        },
+        {
+          "id": "orders-04",
+          "title": "Check offers and pay on AliExpress",
+          "page": "AliSync",
+          "source": null,
+          "action": "Select the exact variant and quantity on the website. Confirm the account, recipient, shipping and final total before placing an order.",
+          "fields": "Nothing to copy for this step.",
+          "result": "You know the actual payable total.",
+          "note": "Welcome Deals depend on eligibility. API sale prices do not guarantee additional website offers. For testing only, stop before Place order or payment. Check for existing unpaid purchases to avoid duplicates.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "",
+            "alt": "Check offers and pay on AliExpress — example with sensitive information hidden",
+            "caption": "Check offers and pay on AliExpress. Hide secrets and customer information before adding this screenshot."
+          }
+        },
+        {
+          "id": "orders-05",
+          "title": "Link and refresh the purchase",
+          "page": "AliSync",
+          "source": null,
+          "action": "Use Link existing supplier order when available. Enter the AliExpress order ID and confirm the exact variant, quantity and recipient. After payment or shipping, use Refresh status.",
+          "fields": "Nothing to copy for this step.",
+          "result": "The verified supplier purchase is linked.",
+          "note": "Linking needs the original connected account and matching product/quantity, with supplier verification where requested. A Shopify paid order does not pay the supplier.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "",
+            "alt": "Link and refresh the purchase — example with sensitive information hidden",
+            "caption": "Link and refresh the purchase. Hide secrets and customer information before adding this screenshot."
+          }
+        },
+        {
+          "id": "orders-06",
+          "title": "Send tracking and inspect reports",
+          "page": "AliSync",
+          "source": null,
+          "action": "For eligible shipped items use Send tracking to Shopify. Review the customer-notification checkbox before confirming. Use Profit report for estimates and Refresh selected for chosen orders.",
+          "fields": "Nothing to copy for this step.",
+          "result": "Tracking is sent for the intended quantity.",
+          "note": "Shipped does not mean delivered. Reports exclude some fees and do not combine different currencies. Customer data requests are a privacy workflow, not ordinary order export.",
+          "optional": true,
+          "next": "Continue with the next guide, or return to AliSync to confirm your result.",
+          "screenshot": {
+            "src": "",
+            "alt": "Send tracking and inspect reports — example with sensitive information hidden",
+            "caption": "Send tracking and inspect reports. Hide secrets and customer information before adding this screenshot."
+          }
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "title": "Notifications and daily checks",
+      "intro": "Use Dashboard activity and alerts to decide what needs attention.",
+      "steps": [
+        {
+          "id": "notifications-01",
+          "title": "Review recent changes",
+          "page": "AliSync",
+          "source": null,
+          "action": "Open Dashboard for totals and sync activity; open Notifications or the bell for price, stock and supplier alerts. Filter, inspect related products and mark reviewed alerts as read.",
+          "fields": "Nothing to copy for this step.",
+          "result": "You know which changes need follow-up.",
+          "note": "",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "",
+            "alt": "Review recent changes — example with sensitive information hidden",
+            "caption": "Review recent changes. Hide secrets and customer information before adding this screenshot."
+          }
+        },
+        {
+          "id": "notifications-02",
+          "title": "Choose notification preferences",
+          "page": "AliSync",
+          "source": null,
+          "action": "Review in-app/email preferences, low-stock and price-change thresholds, minimum profit and available automation preferences. Save your choices.",
+          "fields": "Nothing to copy for this step.",
+          "result": "Future alerts follow your preferences.",
+          "note": "Email requires operator configuration. Review automatic stock restoration and price-pause options before enabling them.",
+          "optional": true,
+          "next": "Continue with the next guide, or return to AliSync to confirm your result.",
+          "screenshot": {
+            "src": "",
+            "alt": "Choose notification preferences — example with sensitive information hidden",
+            "caption": "Choose notification preferences. Hide secrets and customer information before adding this screenshot."
+          }
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "Settings and multiple stores",
+      "intro": "Check the store selector before every import, mapping, price update or order action.",
+      "steps": [
+        {
+          "id": "settings-01",
+          "title": "Switch or reconnect",
+          "page": "AliSync",
+          "source": null,
+          "action": "Use the top-right store selector and its settings control. Reconnect the failing platform from the account banner.",
+          "fields": "Nothing to copy for this step.",
+          "result": "The intended store and connection are active.",
+          "note": "Shopify connections and plans are store-specific. AliExpress credentials belong to the signed-in AliSync user; verify the intended account.",
+          "optional": false,
+          "next": "Continue to the next step below.",
+          "screenshot": {
+            "src": "guide-images/reconnectshopify.png",
+            "alt": "Authenticate Shopify dialog with store, Client ID and Client Secret fields.",
+            "caption": "Use the Shopify reconnect action for the selected store, check its credentials, and choose Save & Authenticate. Click the screenshot to enlarge it."
+          }
+        },
+        {
+          "id": "settings-02",
+          "title": "Use maintenance tools carefully",
+          "page": "AliSync",
+          "source": null,
+          "action": "In Settings, use Scan & Queue OOS Products, Backfill SKU Data or inventory sync when their descriptions match the problem. Read the result and allow background work to finish.",
+          "fields": "Nothing to copy for this step.",
+          "result": "Missing stock/SKU information can be checked.",
+          "note": "These tools do not grant permissions or repair expired credentials. Avoid repeated clicks while work is running.",
+          "optional": true,
+          "next": "Continue with the next guide, or return to AliSync to confirm your result.",
+          "screenshot": {
+            "src": "",
+            "alt": "Use maintenance tools carefully — example with sensitive information hidden",
+            "caption": "Use maintenance tools carefully. Hide secrets and customer information before adding this screenshot."
+          }
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    [
+      "API",
+      "A connection for apps to exchange information.",
+      "Supplied by the platform; nothing to paste.",
+      "Not a secret. Access may require approval."
+    ],
+    [
+      "API Key / App Key / Client ID",
+      "An identifier for a developer app.",
+      "Copy from app credentials into the matching AliSync key/ID field.",
+      "Not a password. Changes if you replace the app."
+    ],
+    [
+      "API Secret / App Secret / Client Secret",
+      "A private credential proving app ownership.",
+      "Copy from the same app into the matching AliSync secret field.",
+      "Sensitive. Never publish or commit it. Update AliSync after rotation."
+    ],
+    [
+      "Access token",
+      "A temporary permission pass for an authorized account.",
+      "AliSync obtains and stores it; no routine manual paste.",
+      "Sensitive; expires or can be revoked. Reconnect when directed."
+    ],
+    [
+      "Refresh token",
+      "A credential that may renew an access pass.",
+      "Returned by supported platform flows and stored on the backend.",
+      "Sensitive; can expire or be revoked. Renewal is not guaranteed."
+    ],
+    [
+      "Authorization code",
+      "A one-time value returned after AliExpress approval.",
+      "Copy only code from the callback into the AliSync code field.",
+      "Sensitive, short-lived and single-use."
+    ],
+    [
+      "Shopify store domain",
+      "Your permanent Shopify store address.",
+      "Copy the myshopify.com domain into Shopify store.",
+      "Not secret. Do not substitute the storefront domain."
+    ],
+    [
+      "Redirect / callback URL",
+      "Where authorization returns after approval.",
+      "Use the operator-confirmed URL in portal settings and AliSync.",
+      "Not secret; must match exactly. Update after routing changes."
+    ],
+    [
+      "Scopes / permissions",
+      "The actions an app is allowed to perform.",
+      "Configure in the app version; approve installation or update.",
+      "Not secret. Changes can require release and merchant approval."
+    ],
+    [
+      "Webhook",
+      "A notification sent between apps when data changes.",
+      "Configured by the operator; not a routine merchant input.",
+      "Signing secrets are sensitive. Manual sync is separate."
+    ],
+    [
+      "SKU / variant",
+      "One product option combination.",
+      "Match Shopify options to supplier options in the variant editor.",
+      "Not secret. Cheapest does not mean the correct variant."
+    ],
+    [
+      "Markup / margin",
+      "Markup changes selling price; margin compares revenue and cost.",
+      "Set markup in pricing tools; inspect estimates in order reports.",
+      "Neither changes what AliExpress charges."
+    ]
+  ],
+  "faq": [
+    [
+      "IllegalAccessToken",
+      "Reconnect AliExpress on the failing environment. Approve the intended account and retry one fetch. Same App Key/Secret does not mean the server token is valid."
+    ],
+    [
+      "Missing Shopify permissions",
+      "Add the named scopes to the correct app version, release, approve the update on the store, then reconnect. The operator must align backend requirements too."
+    ],
+    [
+      "shop_not_permitted",
+      "The manual credential flow requires the same Shopify organization. For another merchant use the supported installed-app flow, not borrowed credentials."
+    ],
+    [
+      "Callback mismatch or rejected code",
+      "Compare the exact callback including HTTPS and /app versus /api. Restart authorization for a fresh code. Ask the operator if the URL is unknown."
+    ],
+    [
+      "AliExpress InsufficientPermission",
+      "Identify the rejected API method and request access through the official portal. Reconnection does not grant unapproved APIs."
+    ],
+    [
+      "Why is the website price lower?",
+      "Extra coupons, Welcome Deals and account offers may not be exposed by the API. Compare the same SKU, quantity and address at website checkout. No manual field can force a lower AliExpress charge."
+    ],
+    [
+      "Empty orders or sync cooldown",
+      "Check store, filters, recent dates, order scopes and protected data access. Correct the error then wait for the retry time."
+    ],
+    [
+      "No Open in AliExpress button",
+      "The item needs a known supplier ID or unique mapping in this store. Compare Shopify product IDs. Ask the operator to check deployment if only live fails."
+    ],
+    [
+      "Error: [object Object] or Not Found",
+      "Ask the operator to inspect error rendering or API routing. Share only the failed request Response; omit headers, tokens, cookies and customer data."
+    ],
+    [
+      "Price update fails or appears unchanged",
+      "Check Full access, supplier authorization, Shopify write permission and price locks. Verify the correct variant in Shopify."
+    ],
+    [
+      "Do I paste a Shopify token?",
+      "Not in this manual Client ID/Secret flow. AliSync requests it on the backend. Legacy admin-created apps use a different setup."
+    ],
+    [
+      "Is customer payment supplier payment?",
+      "No. Shopify customer payment and AliExpress supplier payment are separate. Refresh status after a supplier payment; do not purchase twice."
+    ],
+    [
+      "Can anyone get immediate API access?",
+      "No. Developer approval, account eligibility and API-package approval may be required. Do not select an unrelated app type when your requested type is unavailable."
+    ]
+  ],
+  "scopes": [
+    [
+      "read_products / write_products",
+      "Read and update product listings and prices."
+    ],
+    [
+      "read_inventory / write_inventory",
+      "Read and adjust inventory."
+    ],
+    [
+      "read_locations",
+      "Find the Shopify inventory location."
+    ],
+    [
+      "read_orders",
+      "Read recent Shopify orders."
+    ],
+    [
+      "read_customers",
+      "Read approved customer data for orders."
+    ],
+    [
+      "read_merchant_managed_fulfillment_orders / write_merchant_managed_fulfillment_orders",
+      "Read merchant-managed fulfillment work and send supported tracking updates."
+    ],
+    [
+      "read_all_orders (optional)",
+      "Older order access where authorized; not needed for a recent test order."
+    ]
+  ],
+  "checklist": [
+    "I can sign in to AliSync.",
+    "The correct Shopify store is selected.",
+    "Shopify connection and permissions are approved.",
+    "AliExpress app access is approved.",
+    "The callback matches and the intended AliExpress account is connected.",
+    "I selected a plan for this store.",
+    "One fetch and import succeeded.",
+    "I verified Shopify variants, prices and stock."
+  ],
+  "examples": {
+    "Store domain": "your-store.myshopify.com",
+    "App name": "AliSync store connection",
+    "Scope example": "read_products,write_products,read_inventory,write_inventory,read_locations,read_orders,read_customers,read_merchant_managed_fulfillment_orders,write_merchant_managed_fulfillment_orders"
+  },
+  "demoVideo": {
+    "url": "https://www.youtube.com/watch?v=zpEC0U9D6g0",
+    "title": "Watch the AliSync demo",
+    "description": "See how to use AliSync in this video walkthrough, then follow the detailed steps below."
+  }
+}

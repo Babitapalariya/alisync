@@ -1,0 +1,35 @@
+function filterHowTo(value) {
+  const input = document.getElementById('guide-search');
+  input.value = value;
+  const query = value.trim().toLowerCase();
+  const cards = [...document.querySelectorAll('#pg-how-to-use .guide-searchable')];
+  let count = 0;
+  cards.forEach(card => {
+    card.hidden = !!query && !card.textContent.toLowerCase().includes(query);
+    if (!card.hidden) { count++; if (query) card.open = true; }
+  });
+  document.getElementById('guide-results').textContent = query ? `${count} matching sections` : 'Browse the guide or search for a feature or error.';
+}
+function toggleHowTo(expand) {
+  document.querySelectorAll('#pg-how-to-use .guide-searchable').forEach(card => { if (!card.hidden) card.open = expand; });
+}
+function updateGuideChecklist() {
+  const boxes = [...document.querySelectorAll('#pg-how-to-use .guide-checklist input')];
+  document.getElementById('guide-progress').textContent = `${boxes.filter(box => box.checked).length} of ${boxes.length} complete. This is your manual checklist, not a connection test.`;
+}
+async function copyGuideValue(button) {
+  try {
+    await navigator.clipboard.writeText(button.dataset.copy);
+    document.getElementById('guide-copy-status').textContent = 'Copied to clipboard.';
+  } catch (_) {
+    document.getElementById('guide-copy-status').textContent = 'Clipboard is unavailable. Select and copy the displayed text manually.';
+  }
+}
+function enlargeGuideImage(button) {
+  const source = button.querySelector('img');
+  const dialog = document.getElementById('guide-image-dialog');
+  dialog.querySelector('img').src = source.src;
+  dialog.querySelector('img').alt = source.alt;
+  dialog.querySelector('p').textContent = button.closest('figure').querySelector('figcaption').textContent;
+  dialog.showModal();
+}

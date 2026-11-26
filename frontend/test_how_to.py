@@ -1,0 +1,48 @@
+"""Render the embedded guide in Chrome without invoking account APIs."""
+import json, os, re, subprocess, tempfile
+from pathlib import Path
+root = Path(__file__).resolve().parent
+chrome = Path(os.environ.get('PROGRAMFILES', r'C:\Program Files')) / 'Google/Chrome/Application/chrome.exe'
+source = (root / 'index.html').read_text(encoding='utf-8')
+page = re.search(r'<div class="page" id="pg-how-to-use">[\s\S]*?(?=<div class="page" id="pg-orders">)', source).group()
+styles = '\n'.join(re.findall(r'<style[^>]*>[\s\S]*?</style>', source))
+jump = re.search(r'function jumpToTutorial\(id\)\{[\s\S]*?\n  \}', source).group()
+behavior = (root / 'how-to-use.js').read_text(encoding='utf-8')
+data = json.loads((root / 'how-to-use.json').read_text(encoding='utf-8'))
+assert len(re.findall('class="guide-step"', page)) == 51
+assert all('tutorial-' + s['id'] in page for s in data['sections'])
+assert len(re.findall(r'id="([^"]+)"', page)) == len(set(re.findall(r'id="([^"]+)"', page)))
+test = '''
+const checks=[];
+function check(name,ok){checks.push({name,ok});}
+filterHowTo('IllegalAccessToken');
+check('search finds FAQ',!document.getElementById('tutorial-faq').hidden);
+check('search hides unrelated sections',document.getElementById('tutorial-start').hidden);
+jumpToTutorial('shopify');
+check('navigation clears search',document.getElementById('tutorial-shopify').open && !document.getElementById('tutorial-shopify').hidden && document.getElementById('guide-search').value==='');
+toggleHowTo(true);
+check('expand all',[...document.querySelectorAll('.guide-searchable')].every(x=>x.open));
+check('no horizontal overflow',document.getElementById('pg-how-to-use').scrollWidth<=document.getElementById('pg-how-to-use').clientWidth);
+document.querySelector('.guide-checklist input').checked=true;updateGuideChecklist();
+check('checklist',document.getElementById('guide-progress').textContent.startsWith('1 of'));
+toggleHowTo(false);
+check('collapse all',[...document.querySelectorAll('.guide-searchable')].every(x=>!x.open));
+document.getElementById('tutorial-start').open=true;
+window.scrollTo(0,0);
+document.getElementById('test-results').textContent=JSON.stringify(checks);
+'''
+out=Path(tempfile.mkdtemp(prefix='alisync-guide-'))
+fixture=out/'guide.html'
+fixture.write_text(f'''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{styles}<style>body{{display:block;overflow:auto;height:auto;padding:20px}}#pg-how-to-use{{display:block;max-width:1200px;margin:auto}}#test-results{{display:none}}</style></head><body>{page}<pre id="test-results"></pre><script>{behavior}\n{jump}\n{test}</script></body></html>''',encoding='utf-8')
+for width,height in [(1440,1000),(390,844)]:
+    content=fixture.read_text(encoding='utf-8')
+    content=re.sub(r'<style id="test-width">.*?</style>', '', content)
+    content=content.replace('</head>',f'<style id="test-width">body{{width:{width}px;box-sizing:border-box}}.page{{animation:none!important}}</style></head>')
+    fixture.write_text(content,encoding='utf-8')
+    result=subprocess.run([str(chrome),'--headless','--disable-gpu','--no-first-run',f'--user-data-dir={out / str(width)}',f'--window-size={width},{height}','--force-device-scale-factor=1','--hide-scrollbars','--dump-dom',f'--screenshot={out / (str(width)+".png")}',fixture.as_uri()],capture_output=True,text=True,encoding='utf-8',timeout=45)
+    match=re.search(r'<pre id="test-results">(.*?)</pre>',result.stdout)
+    if not match: raise AssertionError(result.stderr[-2000:])
+    checks=json.loads(match.group(1))
+    assert all(x['ok'] for x in checks),checks
+    print(f'{width}x{height}: {len(checks)} browser checks passed')
+print(f'Screenshots: {out}')
