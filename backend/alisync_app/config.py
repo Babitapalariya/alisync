@@ -8,6 +8,10 @@ load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 
 class Settings:
+    PRO_TEST_USER_ID = os.getenv("PRO_TEST_USER_ID", "")
+    PRO_TEST_SHOP_DOMAIN = os.getenv("PRO_TEST_SHOP_DOMAIN", "")
+    PRO_TEST_UNTIL = os.getenv("PRO_TEST_UNTIL", "")
+    LOCAL_PRO_TEST_USER_ID = os.getenv("LOCAL_PRO_TEST_USER_ID", "")
     ALIEXPRESS_ORDER_CREATE_ENABLED = os.getenv("ALIEXPRESS_ORDER_CREATE_ENABLED", "false").lower() == "true"
     ORDER_SYNC_ENABLED = os.getenv("ORDER_SYNC_ENABLED", "true").lower() == "true"
     ORDER_AUTO_FULFILL = os.getenv("ORDER_AUTO_FULFILL", "false").lower() == "true"

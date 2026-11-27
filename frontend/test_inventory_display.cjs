@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const source=fs.readFileSync('frontend/index.html','utf8');
+const code=source.slice(source.indexOf('  function renderAliInventory('),source.indexOf('  async function refreshProductDetails('));
+const ctx={escapeHtml:s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),formatAliSalePrice:()=>'$1'};
+vm.createContext(ctx);vm.runInContext(code,ctx);
+const render=ctx.renderAliInventory;
+assert.match(render({total_stock:3418,stock_available:true}),/3,418/);
+assert.match(render({total_stock:'3418',stock_available:null}),/3,418/);
+assert.match(render({sku_inventory:[{stock:4},{stock:5}]}),/9 units total/);
+assert.match(render({sku_inventory:[{stock:4},{stock:null}]}),/across reported variants/);
+assert.match(render({total_stock:0,stock_available:false}),/Reported stock: 0/);
+assert.match(render({total_stock:null}),/not reported in this response/);
+assert.match(render({fetch_error:'IllegalAccessToken',total_stock:100}),/IllegalAccessToken/);
+assert.doesNotMatch(render({fetch_error:'IllegalAccessToken',total_stock:100}),/100 units/);
+assert.match(render({skus:[{stock:3,label:'<img src=x>'}]}),/&lt;img/);
+assert.match(render({sku_inventory:[{stock:''}]}),/not reported/);
+console.log('PASS: inventory counts, absent flags, zero, partial data, errors and escaping');

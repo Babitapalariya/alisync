@@ -2331,29 +2331,40 @@ async function syncInventoryFromModal() {
 }
 
 
+  function renderAliInventory(data){
+    const safe = value => escapeHtml(String(value ?? ''));
+    const number = value => value !== null && value !== undefined && String(value).trim() !== '' && Number.isFinite(Number(value)) && Number(value) >= 0 ? Number(value) : null;
+    if(data.fetch_error){
+      const error = typeof data.fetch_error === 'string' ? data.fetch_error : data.fetch_error.message || 'Live stock request failed.';
+      return `<div class="badge b-orange">Live AliExpress stock could not be loaded</div><p>${safe(error)}</p><p>Use Refresh Info to retry. If authorization expired, reconnect AliExpress on this website.</p>`;
+    }
+    const rows = (Array.isArray(data.sku_inventory) && data.sku_inventory.length ? data.sku_inventory : Array.isArray(data.skus) ? data.skus : []).map(row=>({...row, stock:number(row.stock)}));
+    const known=rows.filter(row=>row.stock!==null);
+    const total=number(data.total_stock);
+    if(total===null && !known.length) return '<div class="badge b-orange">Stock not reported in this response</div><p>This does not mean the product is out of stock. Use Refresh Info to check again.</p>';
+    const complete=rows.length>0 && known.length===rows.length;
+    const count=total!==null ? total : known.reduce((sum,row)=>sum+row.stock,0);
+    const label=count>0?'In stock':total!==null||complete?'Reported stock: 0':'Partial stock information';
+    let html=`<div><strong>${label}</strong> ? ${count.toLocaleString()} units ${total!==null||complete?'total':'across reported variants'}</div>`;
+    if(known.length) html+=`<details ${known.length<=4?'open':''}><summary>${known.length} reported SKU variants</summary><div style="max-height:220px;overflow:auto"><table style="width:100%"><thead><tr><th>Variant</th><th>Base price</th><th>Stock</th></tr></thead><tbody>${rows.map(row=>`<tr><td>${safe(row.attr||row.label||row.sku_id)}</td><td>${formatAliSalePrice(row.sale_price,row.currency||data.currency)}</td><td>${row.stock===null?'Not reported':row.stock.toLocaleString()}</td></tr>`).join('')}</tbody></table></div></details>`;
+    return html;
+  }
+
   async function refreshProductDetails(){
     const productId=document.getElementById("m-dbid").value, aliexpressId=document.getElementById("m-aeid").value;
     if(!productId) return;
     document.getElementById("modal-inventory-info").innerHTML=`<i class="ti ti-loader-2 spin"></i> Loading...`;
     try{
       const response=await fetch(`${API}/dashboard/products/${productId}/details`);
-      if(!response.ok) throw new Error(`HTTP ${response.status}`);
+      if(!response.ok){const error=await response.json().catch(()=>({}));throw new Error(typeof error.detail==="string"?error.detail:error.detail?.message||`HTTP ${response.status}`);}
       const data=await response.json();
     if (document.getElementById("m-dbid").value !== String(productId)) return;
     document.getElementById("m-ali-sale-price").innerHTML = formatAliSalePrice(data.ali_sale_price, data.currency);
-      const skus=data.sku_inventory||[], salesCount=data.sales_count, stockAvail=data.stock_available, totalStock=data.total_stock;
-      let inv="";
-      if(stockAvail===true&&totalStock>0){
-        inv=`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><span class="badge b-green"><i class="ti ti-package"></i> In stock</span><span style="font-weight:700;font-size:14px">${totalStock.toLocaleString()} units total</span></div>`;
-        const stocked=skus.filter(s=>s.stock!==null&&s.stock!==undefined);
-        if(stocked.length) inv+=`<details ${stocked.length<=4?"open":""}><summary style="cursor:pointer;font-size:12px;color:var(--t2);font-weight:600">${stocked.length} SKU variant${stocked.length!==1?"s":""}</summary><div style="max-height:160px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;margin-top:6px"><table style="font-size:12px;width:100%;border-collapse:collapse"><thead style="background:var(--bg)"><tr><th style="text-align:left;padding:6px 10px;color:var(--t3);font-weight:600;border-bottom:1px solid var(--border)">Variant</th><th style="text-align:right;padding:6px 10px;color:var(--t3);font-weight:600;border-bottom:1px solid var(--border)" title="AliExpress API sale price before adjustments">Base Price</th><th style="text-align:right;padding:6px 10px;color:var(--t3);font-weight:600;border-bottom:1px solid var(--border)">Stock</th></tr></thead><tbody>${stocked.map((s,i)=>`<tr style="background:${i%2===0?"transparent":"var(--bg)"}"><td style="padding:5px 10px;color:var(--t2)">${s.attr||s.sku_id||"—"}</td><td style="padding:5px 10px;text-align:right;font-family:var(--mono);white-space:nowrap">${formatAliSalePrice(s.sale_price, s.currency || data.currency)}</td><td style="padding:5px 10px;text-align:right;font-family:var(--mono);font-weight:600;color:${s.stock>0?"var(--green)":"var(--red)"}">${s.stock??"—"}</td></tr>`).join("")}</tbody></table></div></details>`;
-      }else{
-        inv=`<div style="background:var(--orange-bg);border:1px solid var(--orange-border);border-radius:10px;padding:12px 14px"><div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:10px"><i class="ti ti-info-circle" style="color:var(--orange);font-size:16px;flex-shrink:0;margin-top:1px"></i><div><div style="font-weight:700;color:var(--orange);font-size:13px;margin-bottom:3px">Stock not reported by AliExpress</div><div style="font-size:12px;color:#92400e">DS API doesn't expose inventory — this does NOT mean it's out of stock.</div></div></div><div style="display:flex;flex-wrap:wrap;gap:8px">${salesCount?`<div style="background:rgba(245,158,11,.15);border-radius:7px;padding:5px 10px;font-size:12px;display:flex;align-items:center;gap:5px"><i class="ti ti-shopping-cart" style="color:var(--orange)"></i><strong>${Number(salesCount).toLocaleString()}+</strong><span style="color:#92400e">orders</span></div>`:""}<a href="https://www.aliexpress.com/item/${aliexpressId}.html" target="_blank" style="background:rgba(245,158,11,.15);border-radius:7px;padding:5px 10px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;color:#92400e"><i class="ti ti-external-link" style="color:var(--orange)"></i>Check on AliExpress</a></div></div>`;
-      }
+      let inv=renderAliInventory(data);
       if(data.last_shipment_fetch) inv+=`<div style="margin-top:8px;font-size:10px;color:var(--t3)"><i class="ti ti-clock" style="font-size:11px"></i> Last updated: ${new Date(data.last_shipment_fetch).toLocaleString()}</div>`;
       document.getElementById("modal-inventory-info").innerHTML=inv;
     }catch(error){
-      document.getElementById("modal-inventory-info").innerHTML=`<span style="color:var(--red);font-size:12px">${error.message}</span>`;
+      document.getElementById("modal-inventory-info").innerHTML=`<span style="color:var(--red);font-size:12px">${escapeHtml(String(error.message))}</span>`;
     }
   }
 
@@ -3659,24 +3670,16 @@ async function refreshMappingDetails(){
   document.getElementById("mm-inventory-info").innerHTML = `<i class="ti ti-loader-2 spin"></i> Loading...`;
   try{
     const response = await fetch(`${API}/mappings/${mappingId}/details`);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if(!response.ok){const error=await response.json().catch(()=>({}));throw new Error(typeof error.detail==="string"?error.detail:error.detail?.message||`HTTP ${response.status}`);}
     const data = await response.json();
     if (document.getElementById("mm-dbid").value !== String(mappingId)) return;
     document.getElementById("mm-ali-sale-price").innerHTML = formatAliSalePrice(data.ali_sale_price, data.currency);
-    const skus = data.sku_inventory || [], salesCount = data.orders, stockAvail = data.stock_available, totalStock = data.total_stock;
-    let inv = "";
-    if (stockAvail === true && totalStock > 0) {
-      inv = `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><span class="badge b-green"><i class="ti ti-package"></i> In stock</span><span style="font-weight:700;font-size:14px">${totalStock.toLocaleString()} units total</span></div>`;
-      const stocked = skus.filter(s => s.stock !== null && s.stock !== undefined);
-      if (stocked.length) inv += `<details ${stocked.length <= 4 ? "open" : ""}><summary style="cursor:pointer;font-size:12px;color:var(--t2);font-weight:600">${stocked.length} SKU variant${stocked.length !== 1 ? "s" : ""}</summary><div style="max-height:160px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;margin-top:6px"><table style="font-size:12px;width:100%;border-collapse:collapse"><thead style="background:var(--bg)"><tr><th style="text-align:left;padding:6px 10px;color:var(--t3);font-weight:600;border-bottom:1px solid var(--border)">Variant</th><th style="text-align:right;padding:6px 10px;color:var(--t3);font-weight:600;border-bottom:1px solid var(--border)" title="AliExpress API sale price before adjustments">Base Price</th><th style="text-align:right;padding:6px 10px;color:var(--t3);font-weight:600;border-bottom:1px solid var(--border)">Stock</th></tr></thead><tbody>${stocked.map((s, i) => `<tr style="background:${i % 2 === 0 ? "transparent" : "var(--bg)"}"><td style="padding:5px 10px;color:var(--t2)">${s.attr || s.sku_id || "—"}</td><td style="padding:5px 10px;text-align:right;font-family:var(--mono);white-space:nowrap">${formatAliSalePrice(s.sale_price, s.currency || data.currency)}</td><td style="padding:5px 10px;text-align:right;font-family:var(--mono);font-weight:600;color:${s.stock > 0 ? "var(--green)" : "var(--red)"}">${s.stock ?? "—"}</td></tr>`).join("")}</tbody></table></div></details>`;
-    } else {
-      inv = `<div style="background:var(--orange-bg);border:1px solid var(--orange-border);border-radius:10px;padding:12px 14px"><div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:10px"><i class="ti ti-info-circle" style="color:var(--orange);font-size:16px;flex-shrink:0;margin-top:1px"></i><div><div style="font-weight:700;color:var(--orange);font-size:13px;margin-bottom:3px">Stock not reported by AliExpress</div><div style="font-size:12px;color:#92400e">DS API doesn't expose inventory — this does NOT mean it's out of stock.</div></div></div><div style="display:flex;flex-wrap:wrap;gap:8px">${salesCount ? `<div style="background:rgba(245,158,11,.15);border-radius:7px;padding:5px 10px;font-size:12px;display:flex;align-items:center;gap:5px"><i class="ti ti-shopping-cart" style="color:var(--orange)"></i><strong>${Number(salesCount).toLocaleString()}+</strong><span style="color:#92400e">orders</span></div>` : ""}<a href="https://www.aliexpress.com/item/${aliexpressId}.html" target="_blank" style="background:rgba(245,158,11,.15);border-radius:7px;padding:5px 10px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;color:#92400e"><i class="ti ti-external-link" style="color:var(--orange)"></i>Check on AliExpress</a></div></div>`;
-    }
+    const inv=renderAliInventory(data);
     document.getElementById("mm-inventory-info").innerHTML = inv;
   } catch(error){
     if (document.getElementById("mm-dbid").value !== String(mappingId)) return;
     document.getElementById("mm-ali-sale-price").textContent = "Unavailable";
-    document.getElementById("mm-inventory-info").innerHTML = `<span style="color:var(--red);font-size:12px">${error.message}</span>`;
+    document.getElementById("mm-inventory-info").innerHTML = `<span style="color:var(--red);font-size:12px">${escapeHtml(String(error.message))}</span>`;
   }
 }
 

@@ -2,6 +2,40 @@
 from fastapi import HTTPException
 from .models import User, Product, Mapping, PlanProduct
 from .config import get_settings
+from urllib.parse import urlparse
+from datetime import datetime, timezone
+
+
+def pro_test_access(shop):
+    """Operator-configured, expiring test grant for exactly one user and store."""
+    if local_pro_test(shop):
+        return True
+    settings = get_settings()
+    user_id = str(getattr(settings, "PRO_TEST_USER_ID", "")).strip()
+    domain = str(getattr(settings, "PRO_TEST_SHOP_DOMAIN", "")).strip().lower()
+    until = str(getattr(settings, "PRO_TEST_UNTIL", "")).strip()
+    if not (user_id and domain and until and shop.is_active):
+        return False
+    if user_id != str(shop.user_id) or domain != str(getattr(shop, "shop_domain", "")).lower():
+        return False
+    try:
+        expiry = datetime.fromisoformat(until.replace("Z", "+00:00"))
+        return expiry.tzinfo is not None and expiry > datetime.now(timezone.utc)
+    except ValueError:
+        return False
+
+
+def local_pro_test(shop):
+    """Explicit local-only entitlement; never persist a fabricated paid subscription."""
+    settings = get_settings()
+    target = str(getattr(settings, "LOCAL_PRO_TEST_USER_ID", "")).strip()
+    loopback = {"localhost", "127.0.0.1", "::1"}
+    try:
+        return bool(target and target == str(shop.user_id) and shop.is_active
+                    and urlparse(settings.FRONTEND_URL).hostname in loopback
+                    and urlparse(settings.MYSQL_URL).hostname in loopback)
+    except (ValueError, AttributeError):
+        return False
 
 PLANS = {
     "free": {"name": "Free", "price": 0, "max_imported_products": 25, "full_feature_products": 5,
@@ -24,6 +58,8 @@ def account(db, user_id, lock=False):
 
 
 def plan_name(shop):
+    if pro_test_access(shop):
+        return "pro"
     if not shop.is_active or (shop.shopify_client_id and shop.shopify_client_id != get_settings().SHOPIFY_CLIENT_ID):
         return "free"
     name = shop.plan_name
@@ -119,7 +155,9 @@ def subscription_summary(db, user, shop):
                 getattr(entity, "original_title", None) or getattr(entity, "shopify_product_title", None) or entity.title,
                 "full_access": full, "selected": selected.get((entity.shop_id, entity.aliexpress_id), False)})
     db.commit()
-    return {"plan": name, "shop_id": shop.id, "shop_domain": shop.shop_domain, "status": shop.subscription_status, "billing_enabled": get_settings().BILLING_ENABLED,
+    return {"plan": name, "shop_id": shop.id, "shop_domain": shop.shop_domain, "status": "active" if pro_test_access(shop) else shop.subscription_status, "billing_enabled": False if pro_test_access(shop) else get_settings().BILLING_ENABLED,
+            "test_access": pro_test_access(shop),
+            "local_test_access": local_pro_test(shop),
             "payment_required": False, "is_active": True, "plans": PLANS,
             "limits": PLANS[name], "usage": {"sourced_products": len(rows),
             "full_feature_products": len(rows) if name == "pro" else min(5, len(rows)) if name == "free" else sum(bool(r.full_access) for r in rows)}, "products": products}

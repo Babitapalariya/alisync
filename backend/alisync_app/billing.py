@@ -6,7 +6,7 @@ from fastapi import HTTPException
 
 from .config import get_settings
 from .shop_context import ensure_shopify_access_token
-from .subscriptions import PLANS
+from .subscriptions import PLANS, pro_test_access
 
 
 def billing_error(errors, fallback):
@@ -86,6 +86,8 @@ def reconcile_managed(db, shop, allow_partial):
 
 def reconcile(db, shop, *, allow_partial=False):
     """Shopify billing belongs to the selected installation, never the account."""
+    if pro_test_access(shop):
+        return []
     connection_error = None
     if shop.shopify_client_id and shop.shopify_client_id != get_settings().SHOPIFY_CLIENT_ID:
         connection_error = "Reconnect this store using the AliSync Partner app"
