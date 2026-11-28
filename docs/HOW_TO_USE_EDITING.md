@@ -110,3 +110,4 @@ Shopify manual Client ID/Secret setup is for an app and store in the same organi
 - guide-step-aliexpress-02: sections[2].steps[1].additionalScreenshots[4].src ? guide-images/aliespress_create_app_6.png
 - guide-step-import-04: sections[4].steps[3].additionalScreenshots[0].src ? guide-images/view_in_shopify2.png
 - guide-step-pricing-02: sections[6].steps[1].additionalScreenshots[0].src ? guide-images/varient_price_lock.png
+- guide-step-orders-03: sections[10].steps[2].additionalScreenshots[0].src ? guide-images/order2.png

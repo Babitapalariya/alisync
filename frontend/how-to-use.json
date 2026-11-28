@@ -857,9 +857,9 @@
           "optional": false,
           "next": "Continue to the next step below.",
           "screenshot": {
-            "src": "",
-            "alt": "Sync and find an order — example with sensitive information hidden",
-            "caption": "Sync and find an order. Hide secrets and customer information before adding this screenshot."
+            "src": "guide-images/order.png",
+            "alt": "AliSync Orders page showing Sync Shopify orders, filters and View order actions.",
+            "caption": "Select the correct store, sync Shopify orders, and use the filters to find an order. Choose View order to inspect its items. Click the screenshot to enlarge it."
           }
         },
         {
@@ -874,9 +874,9 @@
           "optional": false,
           "next": "Continue to the next step below.",
           "screenshot": {
-            "src": "",
-            "alt": "Open the correct supplier listing — example with sensitive information hidden",
-            "caption": "Open the correct supplier listing. Hide secrets and customer information before adding this screenshot."
+            "src": "guide-images/check_order_in_ali.png",
+            "alt": "Order details with Open in AliExpress and AliExpress orders links highlighted.",
+            "caption": "Open in AliExpress opens the supplier product listing. AliExpress orders opens your account order list. Check that the intended AliExpress account is signed in. Click the screenshot to enlarge it."
           }
         },
         {
@@ -891,10 +891,17 @@
           "optional": false,
           "next": "Continue to the next step below.",
           "screenshot": {
-            "src": "",
-            "alt": "Copy the address field by field — example with sensitive information hidden",
-            "caption": "Copy the address field by field. Hide secrets and customer information before adding this screenshot."
-          }
+            "src": "guide-images/copy_order_address.png",
+            "alt": "Ship to panel with individual Copy buttons for recipient and address fields.",
+            "caption": "Copy each customer address field separately and paste it into the matching AliExpress checkout field. Review the recipient and destination before placing the order. Click the screenshot to enlarge it."
+          },
+          "additionalScreenshots": [
+            {
+              "src": "guide-images/order2.png",
+              "alt": "Order details showing supplier actions, Activity and the Ship to panel.",
+              "caption": "The Ship to panel is beside the order activity and supplier actions. Use Edit if the saved address needs correcting; opening the product link does not transfer this address automatically. Click the screenshot to enlarge it."
+            }
+          ]
         },
         {
           "id": "orders-04",
@@ -925,9 +932,9 @@
           "optional": false,
           "next": "Continue to the next step below.",
           "screenshot": {
-            "src": "",
-            "alt": "Link and refresh the purchase — example with sensitive information hidden",
-            "caption": "Link and refresh the purchase. Hide secrets and customer information before adding this screenshot."
+            "src": "guide-images/oder_tracking.png",
+            "alt": "Order Activity panel showing Shopify order received and supplier verification events.",
+            "caption": "The Activity panel records order events such as receipt and supplier verification. These entries alone do not confirm shipment or delivery; check the linked supplier order status and tracking separately. Click the screenshot to enlarge it."
           }
         },
         {
