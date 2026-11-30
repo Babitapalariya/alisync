@@ -514,6 +514,12 @@ def _parse_product(raw: dict, ship_to_country: str = "US") -> dict:
         "store_id":     store.get("store_id") or product.get("store_id"),
         "store_name":   store.get("store_name") or product.get("store_name"),
 
+        # Supplier HTML is returned as data, not rendered here. Consumers must
+        # sanitize it before displaying it or publishing it to a storefront.
+        "description": product.get("detail") or None,
+        "description_format": "html" if product.get("detail") else None,
+        "mobile_description": product.get("mobile_detail") or None,
+
         # Pricing
         **pricing,
         **display,
@@ -525,6 +531,15 @@ def _parse_product(raw: dict, ship_to_country: str = "US") -> dict:
         # Ratings & Sales
         "avg_rating":    product.get("avg_evaluation_rating"),
         "review_count":  product.get("evaluation_count"),
+        # DS product.get exposes aggregate reviews only. Null items means
+        # unavailable, rather than claiming that this product has no reviews.
+        "reviews": {
+            "average_rating": product.get("avg_evaluation_rating"),
+            "total_count": product.get("evaluation_count"),
+            "items": None,
+            "items_status": "not_provided_by_upstream",
+            "source": "aliexpress.ds.product.get",
+        },
         "orders":        product.get("sales_count"),
 
         # Variants / SKUs (collapsed to match the product detail page,
