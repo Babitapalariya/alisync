@@ -4,13 +4,34 @@ from .models import User, Product, Mapping, PlanProduct
 from .config import get_settings
 from urllib.parse import urlparse
 from datetime import datetime, timezone
+import json
 
 
 def pro_test_access(shop):
-    """Operator-configured, expiring test grant for exactly one user and store."""
+    """Operator-configured, expiring grants scoped to exact user/store pairs."""
     if local_pro_test(shop):
         return True
     settings = get_settings()
+    if not shop.is_active:
+        return False
+    try:
+        grants = json.loads(getattr(settings, "PRO_TEST_GRANTS", "") or "[]")
+    except (ValueError, TypeError):
+        grants = []
+    if isinstance(grants, list):
+        for grant in grants:
+            if not isinstance(grant, dict):
+                continue
+            if (str(grant.get("user_id", "")) != str(shop.user_id)
+                    or str(grant.get("shop_domain", "")).strip().lower()
+                    != str(getattr(shop, "shop_domain", "")).lower()):
+                continue
+            try:
+                expiry = datetime.fromisoformat(str(grant.get("until", "")).replace("Z", "+00:00"))
+                if expiry.tzinfo is not None and expiry > datetime.now(timezone.utc):
+                    return True
+            except (ValueError, TypeError):
+                continue
     user_id = str(getattr(settings, "PRO_TEST_USER_ID", "")).strip()
     domain = str(getattr(settings, "PRO_TEST_SHOP_DOMAIN", "")).strip().lower()
     until = str(getattr(settings, "PRO_TEST_UNTIL", "")).strip()

@@ -8,6 +8,7 @@ load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 
 class Settings:
+    PRO_TEST_GRANTS = os.getenv("PRO_TEST_GRANTS", "")
     PRO_TEST_USER_ID = os.getenv("PRO_TEST_USER_ID", "")
     PRO_TEST_SHOP_DOMAIN = os.getenv("PRO_TEST_SHOP_DOMAIN", "")
     PRO_TEST_UNTIL = os.getenv("PRO_TEST_UNTIL", "")
