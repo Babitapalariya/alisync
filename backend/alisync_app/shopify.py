@@ -5,6 +5,7 @@ reading a single global SHOPIFY_STORE / token.
 """
 
 import re
+import json
 import time
 import requests
 from fastapi import HTTPException
@@ -460,14 +461,38 @@ def build_supplier_options(skus: list):
         first = skus[0]["options"]
         keys = [str(o["id"]) for o in first]
         names = [o["name"] for o in first]
-        if len(keys) > 3 or len(set(keys)) != len(keys) or len(set(names)) != len(names):
-            raise HTTPException(400, "Supplier options must have up to three distinct names")
+        if len(set(keys)) != len(keys) or len(set(names)) != len(names):
+            raise HTTPException(400, "Supplier options must have distinct names and IDs")
         values = []
         for sku in skus:
             by_id = {str(o["id"]): o["value"] for o in sku["options"]}
             if set(by_id) != set(keys) or len(sku["options"]) != len(keys):
                 raise HTTPException(400, "Supplier option groups differ between variants")
             values.append([by_id[key] for key in keys])
+        if len(keys) > 3:
+            # Remove a fixed logistics dimension first, not customer-facing
+            # selectors such as Color or Valve length. A varying warehouse
+            # remains an option so distinct supplier SKUs cannot collapse.
+            selected = [i for i in range(len(keys))
+                        if not (keys[i] == "200007763"
+                                and len({row[i] for row in values}) == 1)]
+            if len(selected) > 3:
+                varying = [i for i in selected if len({row[i] for row in values}) > 1]
+                constants = [i for i in selected if i not in varying]
+                keep = set(varying + constants[:max(0, 3 - len(varying))])
+                selected = [i for i in selected if i in keep]
+            names = [names[i] for i in selected]
+            values = [[row[i] for i in selected] for row in values]
+            if len(names) > 3:
+                # Shopify supports three option groups. Bundle additional
+                # dimensions without generating non-existent combinations.
+                extra_names = names[2:]
+                names = names[:2] + [" / ".join(extra_names)]
+                values = [row[:2] + [" / ".join(
+                    f"{name}: {value}" for name, value in zip(extra_names, row[2:]))]
+                    for row in values]
+            if any(len(name) > 255 for name in names):
+                raise HTTPException(400, "Combined supplier option name exceeds 255 characters")
     if any(not v or len(v) > 255 for row in values for v in row):
         raise HTTPException(400, "Supplier option values must contain 1 to 255 characters")
     if len({tuple(row) for row in values}) != len(values):
@@ -499,6 +524,14 @@ def normalize_aliexpress_product(product: dict) -> dict:
         sku_id = str(sku.get("sku_id") or "").strip()
         if sku_id and sku_id.lower() != "none":
             v["sku"] = sku_id
+        if sku.get("options"):
+            v["metafields"] = [{
+                "namespace": "aliexpress", "key": "supplier_options",
+                "type": "json", "value": json.dumps({
+                    "sku_id": sku_id, "sku_attr": sku.get("sku_attr"),
+                    "options": sku["options"],
+                }),
+            }]
         v.update({f"option{i}": value for i, value in enumerate(values, 1)})
         variants.append(v)
     if not variants:

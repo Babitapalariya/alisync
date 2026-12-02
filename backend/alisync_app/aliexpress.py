@@ -219,6 +219,12 @@ def _filter_skus_by_ship_location(skus: list, ship_to_country: str) -> list:
     if not skus:
         return skus
 
+    # Named options identify exact supplier combinations. Keep warehouse
+    # variants intact instead of deleting the last option or substituting
+    # another warehouse's price/stock based on a display label.
+    if any(sku.get("options") for sku in skus):
+        return skus
+
     target_name = COUNTRY_CODE_TO_NAME.get((ship_to_country or "US").upper())
     if not target_name:
         return skus  # unrecognized country code — can't safely filter

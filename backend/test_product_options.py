@@ -39,7 +39,7 @@ class OptionImportTests(unittest.TestCase):
         self.assertEqual(rows[1], ['AB0102', 'L'])
 
     def test_incomplete_duplicate_and_excess_options_rejected(self):
-        for kind in ('missing', 'duplicate', 'excess'):
+        for kind in ('missing', 'duplicate'):
             skus = copy.deepcopy(self.skus)
             if kind == 'missing': skus[1]['options'].pop()
             if kind == 'duplicate': skus[1]['options'] = copy.deepcopy(skus[0]['options'])
@@ -68,9 +68,44 @@ class OptionImportTests(unittest.TestCase):
             s['options'].append(dict(id='200007763', name='Ships From', value=country))
             skus.append(s)
         result = ns['_filter_skus_by_ship_location'](skus, 'US')
-        self.assertEqual(len(result), 1)
-        self.assertEqual([o['name'] for o in result[0]['options']], ['Color', 'Size'])
+        self.assertEqual(len(result), 2)
+        self.assertEqual([o['name'] for o in result[0]['options']], ['Color', 'Size', 'Ships From'])
         self.assertEqual(len(skus[0]['options']), 3)
+
+    def test_constants_removed_and_original_specs_preserved(self):
+        for sku in self.skus:
+            sku['options'] += [dict(id='a', name='Valve', value='Presta'),
+                               dict(id='b', name='Width', value='32-47C')]
+        payload = shopify.normalize_aliexpress_product({'skus': self.skus})
+        self.assertEqual([o['name'] for o in payload['options']], ['Color', 'Size', 'Valve'])
+        self.assertIn('Presta', payload['variants'][0]['metafields'][0]['value'])
+        self.assertEqual([v['sku'] for v in payload['variants']], ['1', '2', '3'])
+
+    def test_four_varying_dimensions_combined_without_extra_variants(self):
+        for i, sku in enumerate(self.skus):
+            sku['options'] += [dict(id='a', name='Valve', value=str(i)),
+                               dict(id='b', name='Width', value=str(i + 10))]
+        payload = shopify.normalize_aliexpress_product({'skus': self.skus})
+        self.assertEqual(len(payload['options']), 3)
+        self.assertEqual(len(payload['variants']), 3)
+        self.assertEqual(payload['variants'][1]['option3'], 'Valve: 1 / Width: 11')
+
+    def test_fixed_warehouse_removed_before_customer_options(self):
+        skus = []
+        for i, size in enumerate(['MTB 26', 'MTB 27.5', 'MTB 29']):
+            skus.append(dict(sku_id=str(i), stock=i, sale_price='19.99', options=[
+                dict(id='14', name='Color', value='2 pcs MTB Version'),
+                dict(id='919', name='Wheel Size', value=size),
+                dict(id='200007763', name='Ships From', value='United States'),
+                dict(id='235562924', name='Valve length', value='45mm')]))
+        skus[1]['options'].reverse()
+        payload = shopify.normalize_aliexpress_product({'skus': skus})
+        self.assertEqual([o['name'] for o in payload['options']],
+                         ['Color', 'Wheel Size', 'Valve length'])
+        self.assertEqual(len(payload['variants']), 3)
+        self.assertEqual(payload['variants'][1]['option2'], 'MTB 27.5')
+        self.assertEqual(payload['variants'][1]['option3'], '45mm')
+        self.assertIn('United States', payload['variants'][1]['metafields'][0]['value'])
 
 
 
