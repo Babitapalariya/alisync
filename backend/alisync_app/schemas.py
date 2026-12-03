@@ -77,7 +77,7 @@ class TokenRequest(BaseModel):
 
 class AliExpressCredentialRequest(BaseModel):
     app_key: str = Field(min_length=1, max_length=255)
-    app_secret: str = Field(min_length=1, max_length=1000)
+    app_secret: str = Field(default="", max_length=1000)
     redirect_uri: str = Field(min_length=8, max_length=1000)
 
 

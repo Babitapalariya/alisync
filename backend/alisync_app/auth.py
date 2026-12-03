@@ -31,6 +31,10 @@ def get_latest_token(db: Session, shop_id: int | None = None) -> AliExpressToken
     )
     if not token:
         raise HTTPException(409, "Connect an AliExpress account first")
+    from .aliexpress_refresh import needs_refresh, renew_token
+    if needs_refresh(token):
+        renew_token(db, user_id)
+        db.refresh(token)
     return token
 
 

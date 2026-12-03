@@ -364,6 +364,7 @@ def connection_status(shop_id: int | None = None, db: Session = Depends(get_db),
         selected = shops[0]
     ali_token = db.query(AliExpressToken).filter(AliExpressToken.user_id == user.id).first()
     ali_credentials = db.query(AliExpressCredential).filter(AliExpressCredential.user_id == user.id).first()
+    from .aliexpress_refresh import needs_refresh
     return {
         "shopify": {
             "connected": bool(selected and selected.access_token),
@@ -375,6 +376,8 @@ def connection_status(shop_id: int | None = None, db: Session = Depends(get_db),
             "shops_count": len(shops),
         },
         "aliexpress": {
+            "refresh_due": bool(ali_token and needs_refresh(ali_token)),
+            "app_key": ali_credentials.app_key if ali_credentials else None,
             "connected": bool(ali_token and ali_token.access_token),
             "account_id": ali_token.account_id if ali_token else None,
             "account_label": ali_token.account_label if ali_token else None,
@@ -556,12 +559,17 @@ def save_aliexpress_credentials(payload: AliExpressCredentialRequest, db: Sessio
     if not redirect_uri.startswith("https://") and not redirect_uri.startswith("http://localhost"):
         raise HTTPException(400, "Callback URL must use HTTPS (localhost is allowed for development)")
     row = db.query(AliExpressCredential).filter(AliExpressCredential.user_id == user.id).first()
+    secret = (payload.app_secret or "").strip()
+    if not secret and (not row or row.app_key != payload.app_key.strip()):
+        raise HTTPException(400, "App secret is required for new or changed AliExpress App ID")
     if not row:
         row = AliExpressCredential(user_id=user.id, app_key=payload.app_key.strip(),
-            app_secret_encrypted=encrypt_secret(payload.app_secret), redirect_uri=redirect_uri)
+            app_secret_encrypted=encrypt_secret(secret), redirect_uri=redirect_uri)
         db.add(row)
     else:
-        row.app_key = payload.app_key.strip(); row.app_secret_encrypted = encrypt_secret(payload.app_secret)
+        row.app_key = payload.app_key.strip()
+        if secret:
+            row.app_secret_encrypted = encrypt_secret(secret)
         row.redirect_uri = redirect_uri
     db.commit()
     return {"message": "AliExpress credentials saved", "app_key_hint": "***" + row.app_key[-4:],
@@ -614,24 +622,10 @@ def aliexpress_callback(code: str, state: str, db: Session = Depends(get_db)):
 
 
 @router.post("/refresh-token")
-def refresh_aliexpress_token(db: Session = Depends(get_db), user: User = Depends(current_user)):
-    token = db.query(AliExpressToken).filter(AliExpressToken.user_id == user.id).first()
-    if not token or not token.refresh_token:
-        raise HTTPException(404, "No refresh token found. Visit /app/login first.")
-    credentials = db.query(AliExpressCredential).filter(AliExpressCredential.user_id == user.id).first()
-    if not credentials:
-        raise HTTPException(404, "AliExpress credentials are not configured")
-    response = requests.post("https://oauth.aliexpress.com/token", data={"grant_type": "refresh_token",
-        "client_id": credentials.app_key, "client_secret": decrypt_secret(credentials.app_secret_encrypted),
-        "refresh_token": token.refresh_token}, timeout=30)
-    if not response.ok:
-        raise HTTPException(502, f"AliExpress refresh failed: {response.text}")
-    data = response.json()
-    if data.get("user_id") and str(data["user_id"]) != token.account_id:
-        token.account_id = None; token.account_label = None; token.oauth_app_key = None
-    token.access_token = data.get("access_token") or token.access_token
-    token.refresh_token = data.get("refresh_token") or token.refresh_token; token.expires_in = data.get("expires_in")
-    db.commit()
+def refresh_aliexpress_token(force: bool = False, db: Session = Depends(get_db), user: User = Depends(current_user)):
+    from .aliexpress_refresh import renew_token
+    renew_token(db, user.id, force=force)
+    token = db.query(AliExpressToken).filter_by(user_id=user.id).populate_existing().first()
     return {"message": "AliExpress token refreshed", "expires_in": token.expires_in}
 
 

@@ -1087,6 +1087,18 @@
       if(activeShopId)options.headers.set("X-Shop-ID",activeShopId);
     }
     const response=await nativeFetch(input,options);
+    if(!response.ok&&url.startsWith(API)){
+      const body=await response.clone().json().catch(()=>({}));
+      const detail=body.detail;
+      const message=typeof detail==='string'?detail:(detail?.message||'');
+      if(message.startsWith('AliExpress authorization expired')||detail?.aliexpress_error_code==='IllegalAccessToken'){
+        const now=Date.now();
+        if(!window.aliExpiryNoticeAt||now-window.aliExpiryNoticeAt>30000){
+          window.aliExpiryNoticeAt=now;
+          showToast('AliExpress connection expired. Use Reconnect AliExpress on the dashboard.','err');
+        }
+      }
+    }
     if(response.status===401&&tenantToken&&url.startsWith(API)&&!url.includes("/auth/")){
       const error=await response.clone().json().catch(()=>({}));
       if(["Authentication required","Invalid or expired AliSync session","User account is unavailable"].includes(error.detail)){
@@ -1280,10 +1292,33 @@
     loadNotificationSummary();
     refreshConnectionStatus();
   }
+  let aliRenewalPending=false;
+  let aliRenewalLastAttempt=0;
+  async function maintainAliExpressConnection(){
+    if(!tenantToken||aliRenewalPending||document.hidden)return;
+    aliRenewalPending=true;
+    try{
+      const status=await tenantJson('/connections/status');
+      if(!status.aliexpress?.refresh_due||Date.now()-aliRenewalLastAttempt<60000)return;
+      aliRenewalLastAttempt=Date.now();
+      showToast('AliExpress token is expiring or expired. Refreshing your connection...','info');
+      await tenantJson('/refresh-token',{method:'POST'});
+      showToast('AliExpress connection refreshed successfully.','ok');
+      await refreshConnectionStatus();
+    }catch(error){
+      const message=error.message||'AliExpress refresh failed';
+      showToast(message,'err');
+      const summary=document.getElementById('connection-summary');
+      if(summary)summary.textContent=message;
+    }finally{aliRenewalPending=false;}
+  }
+  setInterval(()=>{if(connectionStatus)maintainAliExpressConnection();},60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&connectionStatus)maintainAliExpressConnection();});
   async function refreshConnectionStatus(){
     const summary=document.getElementById("connection-summary"),shopBtn=document.getElementById("connect-shopify-btn"),aliBtn=document.getElementById("connect-aliexpress-btn");
     try{const suffix=activeShopId?`?shop_id=${encodeURIComponent(activeShopId)}`:"",status=await tenantJson("/connections/status"+suffix),shop=status.shopify,ali=status.aliexpress;
       connectionStatus=status;
+      if(ali.refresh_due&&!aliRenewalPending)maintainAliExpressConnection();
       const onboardingShopBtn=document.getElementById("onboarding-shopify-btn"),onboardingAliBtn=document.getElementById("onboarding-aliexpress-btn"),continueBtn=document.getElementById("onboarding-continue-btn");
       onboardingShopBtn.disabled=shop.connected;onboardingShopBtn.className=`btn ${shop.connected?"btn-success":"btn-primary"}`;onboardingShopBtn.innerHTML=shop.connected?`<i class="ti ti-circle-check"></i> Shopify Connected`:`<i class="ti ti-brand-shopify"></i> Connect Shopify`;
       onboardingAliBtn.disabled=ali.connected;onboardingAliBtn.className=`btn ${ali.connected?"btn-success":"btn-warn"}`;onboardingAliBtn.innerHTML=ali.connected?`<i class="ti ti-circle-check"></i> AliExpress Connected`:`<i class="ti ti-brand-aliexpress"></i> Connect AliExpress`;
@@ -1326,35 +1361,40 @@
   }
 
   async function connectAliExpressFromDashboard(){
-    openAliExpressCredentials();
-    if(!connectionStatus?.aliexpress?.credentials_configured)return;
-    const authWindow=window.open('about:blank','_blank');
-    const button=document.getElementById('save-ali-credentials');
-    button.disabled=true;
-    try{
-      const data=await tenantJson('/login');
-      if(!data.auth_url)throw new Error('AliExpress login URL was not returned');
-      if(!authWindow)throw new Error('Allow popups for AliSync, then click Reconnect AliExpress again.');
-      authWindow.location=data.auth_url;
-      document.getElementById('ali-code-step').style.display='block';
-      button.textContent='Authorization opened';
-      showToast('Authorize AliExpress in the new tab. If given a code, paste it here.','info');
-    }catch(error){
-      if(authWindow)authWindow.close();
-      document.getElementById('ali-credential-error').textContent=error.message;
-    }finally{button.disabled=false;}
+    await openAliExpressCredentials();
   }
-  function openAliExpressCredentials(){
+  async function openAliExpressCredentials(){
+    try{connectionStatus=await tenantJson('/connections/status');}
+    catch(error){showToast('Could not load your saved credentials: '+error.message,'err');return;}
+
     const local=["localhost","127.0.0.1"].includes(location.hostname);
-    document.getElementById("ali-credential-redirect").value=local?"":`${location.origin}/app/aliexpress/callback`;
+    const saved=connectionStatus?.aliexpress;
+    document.getElementById('ali-credential-key').value=saved?.app_key||'';
+    const secret=document.getElementById('ali-credential-secret');
+    secret.value='';
+    secret.placeholder=saved?.credentials_configured?'Saved securely - leave blank to reuse':'Enter App Secret';
+    secret.required=!saved?.credentials_configured;
+    document.getElementById('ali-credential-redirect').value=saved?.redirect_uri||(local?'':`${location.origin}/app/aliexpress/callback`);
+    for(const id of ['ali-credential-key','ali-credential-secret','ali-credential-redirect']){
+      document.getElementById(id).oninput=()=>{
+        document.getElementById('ali-authorization-code').value='';
+        document.getElementById('ali-code-step').style.display='none';
+        const reuse=!!saved?.credentials_configured&&document.getElementById('ali-credential-key').value.trim()===saved.app_key;
+        secret.required=!reuse;
+        secret.placeholder=reuse?'Saved securely - leave blank to reuse':'Enter App Secret for this App ID';
+        const button=document.getElementById('save-ali-credentials');
+        button.disabled=false;button.textContent='Save & Authenticate';
+      };
+    }
     document.getElementById("ali-credential-error").textContent="";document.getElementById("ali-authorization-code").value="";document.getElementById("ali-code-step").style.display="none";const codeBtn=document.getElementById('submit-ali-code');codeBtn.disabled=false;codeBtn.textContent='Connect AliExpress';const saveBtn=document.getElementById("save-ali-credentials");saveBtn.disabled=false;saveBtn.innerHTML=`<i class="ti ti-lock"></i> Save & Authenticate`;document.getElementById("aliexpress-credentials-modal").classList.add("open")
   }
   function closeAliExpressCredentials(){document.getElementById("aliexpress-credentials-modal").classList.remove("open")}
   async function saveAliExpressCredentialsAndLogin(){
     const app_key=document.getElementById("ali-credential-key").value.trim(),app_secret=document.getElementById("ali-credential-secret").value.trim(),redirect_uri=document.getElementById("ali-credential-redirect").value.trim(),error=document.getElementById("ali-credential-error"),btn=document.getElementById("save-ali-credentials");
-    if(!app_key||!app_secret||!redirect_uri){error.textContent="All three fields are required.";return}
+    const reuseSecret=connectionStatus?.aliexpress?.credentials_configured&&app_key===connectionStatus.aliexpress.app_key;
+    if(!app_key||(!app_secret&&!reuseSecret)||!redirect_uri){error.textContent='App ID, redirect URL and an App Secret for a new or changed App ID are required.';return}
     btn.disabled=true;error.textContent="";const authWindow=window.open("about:blank","_blank");
-    try{await tenantJson("/aliexpress/credentials",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({app_key,app_secret,redirect_uri})});const data=await tenantJson("/login");if(!data.auth_url)throw new Error("AliExpress login URL was not returned");if(authWindow)authWindow.location=data.auth_url;else window.open(data.auth_url,"_blank");document.getElementById("ali-code-step").style.display="block";btn.innerHTML=`<i class="ti ti-check"></i> Authorization opened`;showToast("Authorize in the new tab, then paste the code here","info")}
+    try{await tenantJson("/aliexpress/credentials",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({app_key,app_secret,redirect_uri})});connectionStatus=await tenantJson('/connections/status');const data=await tenantJson("/login");if(!data.auth_url)throw new Error("AliExpress login URL was not returned");if(authWindow)authWindow.location=data.auth_url;else window.open(data.auth_url,"_blank");document.getElementById("ali-code-step").style.display="block";btn.innerHTML=`<i class="ti ti-check"></i> Authorization opened`;showToast("Authorize in the new tab, then paste the code here","info")}
     catch(e){if(authWindow)authWindow.close();error.textContent=e.message;btn.disabled=false}
   }
   async function submitAliExpressCode(){
