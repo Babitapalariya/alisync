@@ -3,10 +3,16 @@ from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 from fastapi import HTTPException
-from alisync_app.aliexpress_refresh import needs_refresh, renew_token
+from alisync_app.aliexpress_refresh import needs_refresh, renew_token, reconnect_error
 
 
 class RefreshTests(unittest.TestCase):
+    def test_failure_reasons_are_distinct(self):
+        for reason in ['refresh_token_missing', 'app_mismatch', 'identity_missing', 'account_mismatch']:
+            error = reconnect_error(reason)
+            self.assertEqual(error.detail['reason'], reason)
+            self.assertEqual(error.detail['code'], 'aliexpress_reconnect_required')
+        self.assertIn('Provider code: InvalidRefreshToken', reconnect_error(provider_code='InvalidRefreshToken').detail['message'])
     def test_expiry_boundary(self):
         now = datetime.now(timezone.utc)
         for age, expected in [(0, False), (3600, True), (3400, True)]:

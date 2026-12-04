@@ -1091,11 +1091,11 @@
       const body=await response.clone().json().catch(()=>({}));
       const detail=body.detail;
       const message=typeof detail==='string'?detail:(detail?.message||'');
-      if(message.startsWith('AliExpress authorization expired')||detail?.aliexpress_error_code==='IllegalAccessToken'){
+      if(detail?.code==='aliexpress_reconnect_required'||message.startsWith('AliExpress authorization expired')||detail?.aliexpress_error_code==='IllegalAccessToken'){
         const now=Date.now();
         if(!window.aliExpiryNoticeAt||now-window.aliExpiryNoticeAt>30000){
           window.aliExpiryNoticeAt=now;
-          showToast('AliExpress connection expired. Use Reconnect AliExpress on the dashboard.','err');
+          showToast(message||'AliExpress connection needs reauthorization. Use Reconnect AliExpress on the dashboard.','err');
         }
       }
     }

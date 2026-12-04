@@ -1,5 +1,6 @@
 """Renew the current user's AliExpress token without committing caller changes."""
 from datetime import datetime, timedelta, timezone
+import re
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 from iop.base import IopClient, IopRequest
@@ -17,9 +18,23 @@ def needs_refresh(token):
     return updated + timedelta(seconds=token.expires_in) <= datetime.now(timezone.utc) + timedelta(minutes=5)
 
 
-def reconnect_error():
-    return HTTPException(409, "AliExpress authorization expired or could not be renewed. "
-                         "Click Reconnect AliExpress on the dashboard to continue.")
+def reconnect_error(reason="refresh_rejected", provider_code=None):
+    messages = {
+        "token_missing": "No AliExpress authorization is saved.",
+        "credentials_missing": "AliExpress app credentials are missing.",
+        "refresh_token_missing": "This AliExpress authorization has no saved refresh token.",
+        "app_mismatch": "The saved token belongs to a different AliExpress App Key.",
+        "identity_missing": "AliExpress refresh did not return the account identity needed to verify the connection.",
+        "account_mismatch": "AliExpress refresh returned a different account; the saved connection was not changed.",
+        "invalid_expiry": "AliExpress refresh returned an invalid token lifetime.",
+        "refresh_rejected": "AliExpress did not return a renewed access token.",
+    }
+    message = messages[reason]
+    if provider_code:
+        message += f" Provider code: {provider_code}."
+    return HTTPException(409, {"code": "aliexpress_reconnect_required", "reason": reason,
+        "provider_code": provider_code,
+        "message": message + " Reconnect AliExpress using the matching app credentials."})
 
 
 def renew_token(db, user_id, force=False):
@@ -27,14 +42,16 @@ def renew_token(db, user_id, force=False):
         with renewal.begin():
             token = renewal.query(AliExpressToken).filter_by(user_id=user_id).with_for_update().first()
             if not token:
-                raise reconnect_error()
+                raise reconnect_error("token_missing")
             if not force and not needs_refresh(token):
                 return
             credentials = renewal.query(AliExpressCredential).filter_by(user_id=user_id).first()
-            if not credentials or not token.refresh_token:
-                raise reconnect_error()
+            if not credentials:
+                raise reconnect_error("credentials_missing")
+            if not token.refresh_token:
+                raise reconnect_error("refresh_token_missing")
             if token.oauth_app_key and token.oauth_app_key != credentials.app_key:
-                raise reconnect_error()
+                raise reconnect_error("app_mismatch")
             try:
                 client = IopClient(get_settings().ALIEXPRESS_API_URL, credentials.app_key,
                                    decrypt_secret(credentials.app_secret_encrypted))
@@ -44,15 +61,20 @@ def renew_token(db, user_id, force=False):
             except Exception:
                 raise HTTPException(502, "AliExpress token refresh is temporarily unavailable. Try again shortly.") from None
             if not isinstance(data, dict) or not data.get('access_token'):
-                raise reconnect_error()
+                # Never return the raw OAuth body, which can contain secrets.
+                code = str(data.get('code') or data.get('error_code') or '') if isinstance(data, dict) else ''
+                code = code if re.fullmatch(r'[A-Za-z0-9_.-]{1,80}', code) else None
+                raise reconnect_error(provider_code=code)
+            if token.account_id and not data.get('user_id'):
+                raise reconnect_error("identity_missing")
             if token.account_id and str(data.get('user_id') or '') != str(token.account_id):
-                raise reconnect_error()
+                raise reconnect_error("account_mismatch")
             try:
                 expires = int(data['expires_in'])
                 if expires <= 0:
                     raise ValueError()
             except (KeyError, TypeError, ValueError):
-                raise reconnect_error()
+                raise reconnect_error("invalid_expiry")
             token.access_token = data['access_token']
             token.refresh_token = data.get('refresh_token') or token.refresh_token
             token.expires_in = expires
