@@ -32,7 +32,8 @@ logger.addHandler(handler)
 
 P_SDK_VERSION = "iop-sdk-python-20220609"
 
-P_APPKEY = "533788"
+# Protocol parameter name; the value comes from the current user's credentials.
+P_APPKEY = "app_key"
 P_ACCESS_TOKEN = "session"
 P_TIMESTAMP = "timestamp"
 P_SIGN = "sign"
