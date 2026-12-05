@@ -1086,7 +1086,15 @@
       if(shopifyEmbedded)options.headers.set("X-Shopify-Session-Token",await embeddedToken());
       if(activeShopId)options.headers.set("X-Shop-ID",activeShopId);
     }
-    const response=await nativeFetch(input,options);
+    let response=await nativeFetch(input,options);
+    // Retry only a session rejection that happens before the endpoint runs.
+    if(shopifyEmbedded&&url.startsWith(API)&&response.status===401){
+      const rejected=await response.clone().json().catch(()=>({}));
+      if(rejected.detail==='Invalid or expired Shopify session'){
+        options.headers.set('X-Shopify-Session-Token',await embeddedToken());
+        response=await nativeFetch(input,options);
+      }
+    }
     if(!response.ok&&url.startsWith(API)){
       const body=await response.clone().json().catch(()=>({}));
       const detail=body.detail;

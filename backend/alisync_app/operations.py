@@ -725,6 +725,16 @@ def start_scheduler():
     try:
         scheduler = BackgroundScheduler()
         scheduler.add_listener(_job_listener, EVENT_JOB_EXECUTED | EVENT_JOB_ERROR)
+        from .aliexpress_refresh import refresh_tokens_background
+        from .shopify_exchange import refresh_shopify_tokens_background
+        scheduler.add_job(refresh_tokens_background, trigger=IntervalTrigger(minutes=1),
+                          id="aliexpress_token_refresh", replace_existing=True,
+                          next_run_time=datetime.now(timezone.utc), misfire_grace_time=60,
+                          coalesce=True, max_instances=1)
+        scheduler.add_job(refresh_shopify_tokens_background, trigger=IntervalTrigger(seconds=30),
+                          id="shopify_token_refresh", replace_existing=True,
+                          next_run_time=datetime.now(timezone.utc), misfire_grace_time=60,
+                          coalesce=True, max_instances=1)
         scheduler.add_job(sync_all_tracked_products, trigger=IntervalTrigger(hours=1),
                            id="price_sync_job", replace_existing=True, misfire_grace_time=3600)
         scheduler.add_job(sync_all_mapped_products_background, trigger=IntervalTrigger(hours=1),

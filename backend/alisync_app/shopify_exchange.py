@@ -1,11 +1,31 @@
 """Server-side expiring offline token exchange and refresh."""
 from datetime import datetime, timedelta, timezone
+import logging
 
 import requests
 from fastapi import HTTPException
 
 from .config import get_settings
 from .security import encrypt_secret, decrypt_secret
+
+
+def refresh_shopify_tokens_background():
+    """Maintain active connections even with the dashboard closed."""
+    from .database import SessionLocal
+    from .models import Shop
+    from .shop_context import ensure_shopify_access_token
+
+    with SessionLocal() as db:
+        shop_ids = [row.id for row in db.query(Shop.id).filter(Shop.is_active == True).all()]
+    for shop_id in shop_ids:
+        try:
+            with SessionLocal() as db:
+                shop = db.query(Shop).filter(Shop.id == shop_id, Shop.is_active == True).with_for_update().first()
+                if not shop or shop.uninstalled_at:
+                    continue
+                ensure_shopify_access_token(shop, db)
+        except Exception:
+            logging.getLogger(__name__).warning('Shopify background renewal failed for shop %s', shop_id)
 
 
 def is_fresh(expiry):

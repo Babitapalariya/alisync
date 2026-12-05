@@ -1,12 +1,33 @@
 """Renew the current user's AliExpress token without committing caller changes."""
 from datetime import datetime, timedelta, timezone
 import re
+import logging
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 from iop.base import IopClient, IopRequest
 from .config import get_settings
 from .models import AliExpressToken, AliExpressCredential
 from .security import decrypt_secret
+
+
+def refresh_tokens_background():
+    """Renew due tokens without requiring an open browser."""
+    from .database import SessionLocal
+
+    with SessionLocal() as db:
+        candidates = db.query(AliExpressToken.user_id, AliExpressToken.updated_at,
+                              AliExpressToken.expires_in).all()
+    for candidate in candidates:
+        if not needs_refresh(candidate):
+            continue
+        try:
+            with SessionLocal() as db:
+                # Renewal rechecks expiry under the existing row lock.
+                renew_token(db, candidate.user_id)
+        except Exception:
+            # Never log credentials or raw provider responses; continue other users.
+            logging.getLogger(__name__).warning(
+                'AliExpress background renewal failed for user %s', candidate.user_id)
 
 
 def needs_refresh(token):
