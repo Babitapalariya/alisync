@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
 <meta name="shopify-api-key" content="709747a001a04e3869b20b70574ccd10">
 <meta name="shopify-disabled-features" content="fetch">
 <script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script>
@@ -474,6 +475,46 @@
 <!-- END GENERATED HOW TO USE CSS -->
 </head>
 <body>
+<style>
+body.ali-code-page > :not(#ali-code-screen){display:none!important}
+#ali-code-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#eeebff,#f7fafc,#e6faf4)}
+#ali-code-screen article{width:100%;max-width:600px;background:white;border-radius:24px;padding:36px;box-shadow:0 16px 55px #20145a18}
+#ali-code-screen h1{margin:20px 0 12px;font-size:28px}
+#ali-code-screen p{line-height:1.7;margin:12px 0;color:#52627a}
+#ali-code-screen textarea{width:100%;min-height:100px;padding:16px;border:1px solid #d8ddec;border-radius:12px;font:14px monospace;resize:vertical;margin:10px 0}
+#ali-code-screen button{width:100%;padding:15px;border:0;border-radius:12px;background:#6959ef;color:white;font:700 16px sans-serif;cursor:pointer}
+</style>
+<script id="ali-code-callback">
+function isAliExpressCodePage(pathname,search){
+  const params=new URLSearchParams(search);
+  // This only selects a display screen; it never authenticates or exchanges a code.
+  // Preserve Shopify and Google callback handling.
+  if(params.has('shop')||params.has('hmac')||/\/auth\/google(?:\/|$)/.test(pathname))return false;
+  return Boolean(params.get('code'))||/^\/(?:auth|app)\/aliexpress\/callback\/?$/.test(pathname);
+}
+window.aliCodeCallbackPage=isAliExpressCodePage(location.pathname,location.search);
+if(window.aliCodeCallbackPage){
+  document.body.classList.add('ali-code-page');
+  const params=new URLSearchParams(location.search);
+  const code=params.get('code')||'';
+  const screen=document.createElement('main');screen.id='ali-code-screen';
+  screen.innerHTML='<article><strong>AliSync · AliExpress connection</strong><h1 id="ali-code-title"></h1><p id="ali-code-help"></p><label for="ali-copy-value">Authorization code</label><textarea id="ali-copy-value" readonly autocomplete="off" spellcheck="false"></textarea><button type="button" id="ali-copy-button">Copy code</button><p id="ali-copy-status" role="status" aria-live="polite"></p><p>Return to your original AliSync tab, paste this code into <strong>Enter authorization code</strong>, then click <strong>Connect AliExpress</strong>. You can close this tab afterwards.</p></article>';
+  document.body.appendChild(screen);
+  document.getElementById('ali-code-title').textContent=code?'Your authorization code is ready':'No authorization code received';
+  document.getElementById('ali-code-help').textContent=code?'Copy the code below to complete your connection. You do not need to sign in again on this page.':'Return to AliSync and start AliExpress authorization again.';
+  const field=document.getElementById('ali-copy-value');field.value=code;
+  const button=document.getElementById('ali-copy-button');button.disabled=!code;
+  button.addEventListener('click',async()=>{
+    let copied=false;
+    try{await navigator.clipboard.writeText(code);copied=true}catch{
+      field.focus();field.select();
+      try{copied=document.execCommand('copy')}catch{}
+    }
+    document.getElementById('ali-copy-status').textContent=copied?'Copied! Return to AliSync and paste the code.':'Code selected. Use your device’s Copy option, or press Ctrl+C / Command+C.';
+    button.textContent=copied?'Copied!':'Copy code';
+  });
+}
+</script>
 
 <div class="auth-gate" id="tenant-gate">
   <div class="auth-card" id="account-panel">
@@ -3841,6 +3882,7 @@ function refreshCurrentSearch() {
     else {showAuthView("login");tenantMessage("tenant-auth-message",googleError);}
   }
   async function initializeAppSession(){
+    if(window.aliCodeCallbackPage)return;
     if(shopifyEmbedded){
       try{
         const sessionUrl=["localhost","127.0.0.1"].includes(location.hostname)
