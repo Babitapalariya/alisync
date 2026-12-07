@@ -5,6 +5,23 @@ from unittest.mock import patch
 
 
 class BackgroundRefreshTests(unittest.TestCase):
+    def test_diagnostics_without_scheduler_or_expiry(self):
+        from alisync_app.aliexpress_refresh import refresh_diagnostics
+        with patch.dict('sys.modules', {'alisync_app.operations': None}):
+            result = refresh_diagnostics(None)
+        self.assertFalse(result['scheduler_running'])
+        self.assertFalse(result['job_registered'])
+        self.assertIsNone(result['access_token_expires_at'])
+
+    def test_diagnostics_reports_expiry_without_secrets(self):
+        from alisync_app.aliexpress_refresh import refresh_diagnostics
+        token = SimpleNamespace(updated_at=datetime(2026, 12, 5), expires_in=86400,
+                                refresh_token='secret-not-for-output')
+        result = refresh_diagnostics(token)
+        self.assertEqual(result['access_token_expires_at'], '2026-12-06T00:00:00+00:00')
+        self.assertEqual(result['refresh_due_at'], '2026-12-05T23:55:00+00:00')
+        self.assertNotIn(token.refresh_token, str(result))
+
     @patch('alisync_app.aliexpress_refresh.renew_token')
     @patch('alisync_app.database.SessionLocal')
     def test_ali_skips_fresh_and_continues_after_failure(self, sessions, renew):

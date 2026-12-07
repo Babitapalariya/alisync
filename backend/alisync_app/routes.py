@@ -364,7 +364,7 @@ def connection_status(shop_id: int | None = None, db: Session = Depends(get_db),
         selected = shops[0]
     ali_token = db.query(AliExpressToken).filter(AliExpressToken.user_id == user.id).first()
     ali_credentials = db.query(AliExpressCredential).filter(AliExpressCredential.user_id == user.id).first()
-    from .aliexpress_refresh import needs_refresh
+    from .aliexpress_refresh import needs_refresh, refresh_diagnostics
     return {
         "shopify": {
             "connected": bool(selected and selected.access_token),
@@ -376,6 +376,7 @@ def connection_status(shop_id: int | None = None, db: Session = Depends(get_db),
             "shops_count": len(shops),
         },
         "aliexpress": {
+            "automatic_refresh": refresh_diagnostics(ali_token),
             "refresh_due": bool(ali_token and needs_refresh(ali_token)),
             "app_key": ali_credentials.app_key if ali_credentials else None,
             "connected": bool(ali_token and ali_token.access_token),

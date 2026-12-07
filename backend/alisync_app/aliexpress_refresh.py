@@ -2,12 +2,36 @@
 from datetime import datetime, timedelta, timezone
 import re
 import logging
+import sys
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 from iop.base import IopClient, IopRequest
 from .config import get_settings
 from .models import AliExpressToken, AliExpressCredential
 from .security import decrypt_secret
+
+
+def refresh_diagnostics(token):
+    """Non-secret expiry and scheduler details for the authenticated account."""
+    operations = sys.modules.get('alisync_app.operations')
+    scheduler = getattr(operations, 'scheduler', None)
+    job = scheduler.get_job('aliexpress_token_refresh') if scheduler else None
+    expiry = None
+    if token and token.updated_at is not None and token.expires_in is not None:
+        updated = token.updated_at
+        if updated.tzinfo is None:
+            updated = updated.replace(tzinfo=timezone.utc)
+        expiry = updated + timedelta(seconds=token.expires_in)
+    return {
+        'server_time_utc': datetime.now(timezone.utc).isoformat(),
+        'access_token_expires_at': expiry.isoformat() if expiry else None,
+        'refresh_due_at': (expiry-timedelta(minutes=5)).isoformat() if expiry else None,
+        'refresh_token_saved': bool(token and token.refresh_token),
+        'scheduler_running': bool(scheduler and scheduler.running),
+        'job_registered': bool(job),
+        'next_check_at': str(getattr(job, 'next_run_time', None)) if job else None,
+        'scheduler_scope': 'current_backend_process',
+    }
 
 
 def refresh_tokens_background():
@@ -24,6 +48,16 @@ def refresh_tokens_background():
             with SessionLocal() as db:
                 # Renewal rechecks expiry under the existing row lock.
                 renew_token(db, candidate.user_id)
+        except HTTPException as exc:
+            detail = exc.detail if isinstance(exc.detail, dict) else {}
+            # Only log allowlisted codes, never raw provider messages or tokens.
+            reason = str(detail.get('reason', 'request_failed'))
+            provider = str(detail.get('provider_code') or 'none')
+            reason = reason if re.fullmatch(r'[A-Za-z0-9_.-]{1,80}', reason) else 'unknown'
+            provider = provider if re.fullmatch(r'[A-Za-z0-9_.-]{1,80}', provider) else 'unknown'
+            logging.getLogger(__name__).warning(
+                'AliExpress background renewal failed user=%s status=%s reason=%s provider=%s',
+                candidate.user_id, exc.status_code, reason, provider)
         except Exception:
             # Never log credentials or raw provider responses; continue other users.
             logging.getLogger(__name__).warning(
