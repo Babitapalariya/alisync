@@ -420,19 +420,19 @@
         },
         {
           "id": "aliexpress-08",
-          "title": "Paste the authorization code",
+          "title": "Copy and paste the authorization code",
           "page": "AliSync → authorization-code field",
           "source": "ali_portal",
-          "action": "At the callback, copy only the code value shown or the value after code= in the URL. Return to AliSync, paste it in the authorization-code field and click Connect AliExpress.",
-          "fields": "Paste only the code, not the entire URL or the state value.",
+          "action": "After approving AliExpress access, the callback page shows Your authorization code is ready. Click Copy code. Return to your original AliSync tab, paste the copied value into Enter authorization code, then click Connect AliExpress. You do not need to sign in again on the code page.",
+          "fields": "Copy your own newly generated code, not the example in this screenshot. Paste only the code, not the full callback URL or state value.",
           "result": "AliSync reports the connected account.",
-          "note": "The code is short-lived and single-use. If it has expired or been used, restart authorization. Never expose a real code in a screenshot.",
+          "note": "The code is short-lived and single-use. If expired or already used, start authorization again. If your registered callback opens another website without a Copy code button, copy only the value after code= and before & in its URL. If copying is blocked, select the displayed code and use your device?s Copy option.",
           "optional": false,
           "next": "Continue to the next step below.",
           "screenshot": {
-            "src": "",
-            "alt": "Paste the authorization code — example with sensitive information hidden",
-            "caption": "Paste the authorization code. Hide secrets and customer information before adding this screenshot."
+            "src": "guide-images/authorization_code.png",
+            "alt": "AliSync authorization callback showing the authorization code field and Copy code button.",
+            "caption": "Click Copy code, return to your original AliSync tab, paste your own code and choose Connect AliExpress."
           }
         },
         {
