@@ -4,7 +4,7 @@ Edit frontend/how-to-use.json for all text, official URLs and screenshot metadat
 
 ## Screenshots
 
-Screenshot slots without a source remain placeholders. Supplied screenshots are embedded as-is; no screenshots are fabricated. Put sanitized PNG/JPEG/WebP files in frontend/guide-images, then set the specified step's screenshot.src to guide-images/filename.png. Edit screenshot.alt and screenshot.caption. The build embeds images into index.html; click an image to enlarge it. Keep files small. Never include secrets, access tokens or customer information.
+Screenshot slots without a source are omitted from the public guide; the step instructions remain visible. Supplied screenshots are embedded as-is; no screenshots are fabricated. Put sanitized PNG/JPEG/WebP files in frontend/guide-images, then set the specified step's screenshot.src to guide-images/filename.png. Edit screenshot.alt and screenshot.caption. The build embeds images into index.html; click an image to enlarge it. Keep files small. Never include secrets, access tokens or customer information.
 
 | Section | Step / page anchor | JSON location | Screenshot |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Screenshot slots without a source remain placeholders. Supplied screenshots are 
 | Connect AliExpress | guide-step-aliexpress-05 | sections[2].steps[4].screenshot.src | Register the callback URL |
 | Connect AliExpress | guide-step-aliexpress-06 | sections[2].steps[5].screenshot.src | Save and open authorization |
 | Connect AliExpress | guide-step-aliexpress-07 | sections[2].steps[6].screenshot.src | Choose the intended buying account |
-| Connect AliExpress | guide-step-aliexpress-08 | sections[2].steps[7].screenshot.src | Paste the authorization code |
+| Connect AliExpress | guide-step-aliexpress-08 | sections[2].steps[7].screenshot.src | Copy and paste the authorization code |
 | Connect AliExpress | guide-step-aliexpress-09 | sections[2].steps[8].screenshot.src | Test a supplier product |
 | Connect AliExpress | guide-step-aliexpress-10 | sections[2].steps[9].screenshot.src | Recover an expired connection |
 | Choose a plan and product access | guide-step-plans-01 | sections[3].steps[0].screenshot.src | Review the current plan cards |
@@ -111,3 +111,28 @@ Shopify manual Client ID/Secret setup is for an app and store in the same organi
 - guide-step-import-04: sections[4].steps[3].additionalScreenshots[0].src ? guide-images/view_in_shopify2.png
 - guide-step-pricing-02: sections[6].steps[1].additionalScreenshots[0].src ? guide-images/varient_price_lock.png
 - guide-step-orders-03: sections[10].steps[2].additionalScreenshots[0].src ? guide-images/order2.png
+
+## Optional screenshots not yet supplied
+
+These are optional: empty screenshot boxes are hidden in the public guide.
+
+| Section | Step | Where to capture |
+|---|---|---|
+| Connect Shopify | Enable approved customer data access | Shopify app configuration → protected customer data |
+| Connect Shopify | Test Shopify | AliSync |
+| Connect AliExpress | Review API access | AliExpress app → API permissions (verify portal label) |
+| Connect AliExpress | Find App Key and App Secret | AliExpress application credentials — verify portal label |
+| Connect AliExpress | Register the callback URL | AliSync → Authenticate AliExpress and AliExpress app settings |
+| Connect AliExpress | Choose the intended buying account | AliExpress authorization page |
+| Connect AliExpress | Test a supplier product | AliSync → Fetch & Import |
+| Edit products and match variants | Match each option | AliSync |
+| Price sync, adjustments and locks | Sync or apply in bulk | AliSync |
+| Inventory and Awaiting Stock | Inspect the queue | AliSync |
+| Inventory and Awaiting Stock | Retry and check inventory | AliSync |
+| Remap suppliers and handle dead listings | Verify a listing warning | AliSync |
+| Remap suppliers and handle dead listings | Verify the remap | AliSync |
+| Orders and AliExpress purchasing | Check offers and pay on AliExpress | AliSync |
+| Orders and AliExpress purchasing | Send tracking and inspect reports | AliSync |
+| Notifications and daily checks | Review recent changes | AliSync |
+| Notifications and daily checks | Choose notification preferences | AliSync |
+| Settings and multiple stores | Use maintenance tools carefully | AliSync |
