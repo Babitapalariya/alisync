@@ -174,14 +174,12 @@ def _record_supplier_check(entity, confirmed_signal: bool, failure_reason: str |
 
 def _record_supplier_error(entity, reason: str) -> str:
     entity.last_verification_at = datetime.now(timezone.utc)
-    entity.verification_attempts = (entity.verification_attempts or 0) + 1
+    # Authentication, rate-limit and network errors are not missing listings.
+    # Reset the missing-response streak so mixed failures cannot confirm death.
+    entity.verification_attempts = 0
     entity.last_failure_reason = reason[:2000]
-    if entity.verification_attempts >= DEAD_CONFIRMATION_CHECKS:
-        entity.supplier_status = "confirmed_dead"
-        entity.is_dead_listing = True
-    else:
-        entity.is_dead_listing = False
-        entity.supplier_status = "sync_warning" if entity.verification_attempts == 1 else "supplier_unavailable"
+    entity.is_dead_listing = False
+    entity.supplier_status = "supplier_unavailable"
     return entity.supplier_status
 
 
@@ -1467,11 +1465,15 @@ def scan_dead_listings(background_tasks: BackgroundTasks, db: Session = Depends(
                     dead = is_listing_dead(raw)
                     prod = inner_db.query(ImportedProduct).filter(ImportedProduct.id == snap["id"]).first()
                     if prod:
-                        prod.is_dead_listing = dead
+                        if dead and not is_definitively_missing(raw):
+                            _record_supplier_error(prod, "Product data exists but purchasable pricing is unavailable; verify supplier availability")
+                        else:
+                            _record_supplier_check(prod, dead)
+                        dead = prod.supplier_status == "confirmed_dead"
                         inner_db.commit()
                     if dead:
                         dead_count += 1
-                        if prod and prod.shopify_product_id:
+                        if prod and prod.shopify_product_id and prod.auto_inventory_sync:
                             try:
                                 zeroed = set_product_out_of_stock(inner_shop, prod.shopify_product_id)
                                 if zeroed:
@@ -1916,11 +1918,15 @@ def scan_dead_mappings(background_tasks: BackgroundTasks, db: Session = Depends(
                     dead = is_listing_dead(raw)
                     m = inner_db.query(ProductMapping).filter(ProductMapping.id == snap["id"]).first()
                     if m:
-                        m.is_dead_listing = dead
+                        if dead and not is_definitively_missing(raw):
+                            _record_supplier_error(m, "Product data exists but purchasable pricing is unavailable; verify supplier availability")
+                        else:
+                            _record_supplier_check(m, dead)
+                        dead = m.supplier_status == "confirmed_dead"
                         inner_db.commit()
                     if dead:
                         dead_count += 1
-                        if snap["shopify_product_id"]:
+                        if m and m.auto_inventory_sync and snap["shopify_product_id"]:
                             try:
                                 zeroed = set_product_out_of_stock(inner_shop, snap["shopify_product_id"])
                                 if zeroed:
