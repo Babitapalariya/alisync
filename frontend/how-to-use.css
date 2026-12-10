@@ -36,10 +36,19 @@
 #pg-how-to-use .guide-copy-row code{white-space:normal;overflow-wrap:anywhere;word-break:break-word}
 #pg-how-to-use [hidden]{display:none!important}
 #guide-image-dialog{border:0;border-radius:16px;padding:20px;width:min(1000px,92vw);max-height:90vh;margin:auto;box-sizing:border-box}
-#guide-image-dialog::backdrop{background:#101329b8}
+#guide-image-dialog::backdrop{background:rgba(16,19,41,.45)}
 #guide-image-dialog img{max-width:100%;height:auto;display:block;margin-top:12px}
 @media(max-width:900px){#pg-how-to-use .guide-layout{grid-template-columns:1fr}#pg-how-to-use .guide-nav{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:2px}#pg-how-to-use .guide-nav a{padding:7px}#pg-how-to-use .guide-hero{padding:24px}}
 @media(max-width:540px){#pg-how-to-use .guide-step dl{grid-template-columns:1fr;gap:4px}#pg-how-to-use .guide-step dd{margin-bottom:10px}#pg-how-to-use .tutorial-body{padding:16px}#pg-how-to-use .guide-hero h3{font-size:24px}#pg-how-to-use .guide-copy-row{align-items:start}#pg-how-to-use .guide-hero{padding:20px}#pg-how-to-use th,#pg-how-to-use td{padding:8px}}
 
 #pg-how-to-use .guide-preparation{padding:20px;background:var(--indigo-bg);border:1px solid var(--indigo-border);border-radius:12px;margin-top:18px}#pg-how-to-use .guide-preparation h5{font-size:15px;margin:0 0 10px}#pg-how-to-use .guide-preparation ul{padding-left:22px;margin:0}#pg-how-to-use .guide-preparation li{margin:8px 0}
 #pg-how-to-use .guide-video{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px;margin:0 0 24px;border:1px solid var(--indigo-border);border-radius:16px;background:var(--card)}#pg-how-to-use .guide-video h3{font-size:19px;margin:0 0 8px}#pg-how-to-use .guide-video p{color:var(--t2);line-height:1.7;margin:0}#pg-how-to-use .guide-video .btn{flex-shrink:0;text-decoration:none}
+
+#pg-how-to-use .guide-step-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+#pg-how-to-use .guide-step-split .guide-shot{margin-top:0}
+.guide-step-copy ol{padding-left:22px;line-height:1.8}
+.guide-step-copy p{margin:12px 0;line-height:1.7}
+@media(max-width:760px){#pg-how-to-use .guide-step-split{grid-template-columns:minmax(0,1fr)}}
+
+#pg-how-to-use .guide-step > .guide-step-split{margin:20px 0 28px}
+#pg-how-to-use .guide-step-copy h5{font-size:15px;margin:0 0 8px}

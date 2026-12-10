@@ -28,8 +28,10 @@ async function copyGuideValue(button) {
 function enlargeGuideImage(button) {
   const source = button.querySelector('img');
   const dialog = document.getElementById('guide-image-dialog');
+  // Use the same image-only popup for every step, including split layouts.
+  dialog.classList.remove('guide-full-step');
+  dialog.querySelectorAll('.guide-expanded-copy').forEach(node=>node.remove());
   dialog.querySelector('img').src = source.src;
   dialog.querySelector('img').alt = source.alt;
-  dialog.querySelector('p').textContent = button.closest('figure').querySelector('figcaption').textContent;
   dialog.showModal();
 }

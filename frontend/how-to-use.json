@@ -15,95 +15,51 @@
     {
       "id": "start",
       "title": "Start here",
-      "intro": "Your path from an empty account to your first product. An API is a secure way for apps to exchange information. Credentials identify the app; permissions limit what it may do. You do not need to write code.",
+      "intro": "",
       "steps": [
         {
           "id": "start-01",
-          "title": "Prepare your accounts",
-          "page": "AliSync",
-          "source": null,
-          "action": "Before connecting your accounts, check that you have the following ready.",
-          "fields": "Nothing to copy for this step.",
-          "result": "You know the store and buying account to connect.",
-          "note": "App keys are not account passwords. Do not share secrets or customer details in screenshots.",
-          "optional": false,
-          "next": "Continue to Sign in to AliSync below.",
-          "screenshot": null,
+          "title": "Before you start",
+          "checklistOnly": true,
           "preparation": [
             "You have a Shopify store and can sign in to Shopify Admin.",
             "You have permission to install apps on that store.",
             "You can sign in to the AliExpress account you intend to purchase from."
-          ]
+          ],
+          "screenshot": null
         },
         {
           "id": "start-02",
-          "title": "Sign in to AliSync",
-          "page": "AliSync",
-          "source": null,
-          "action": "Register, verify your email and sign in. If Google sign-in is offered, it signs you into AliSync; it does not connect Shopify or AliExpress.",
-          "fields": "Enter your email and password only in the sign-in form.",
-          "result": "Your account setup or dashboard opens.",
-          "note": "",
-          "optional": false,
-          "next": "Continue to the next step below.",
+          "title": "1. Install AliSync and create your account",
+          "compact": true,
+          "action": "Install AliSync from the Shopify App Store and open it. Click Create account, enter your details and complete registration.",
           "screenshot": {
-            "src": "guide-images/signin.png",
-            "alt": "AliSync sign-in screen with email address, password, Continue and Continue with Google options.",
-            "caption": "Sign in to AliSync with your email and password, or use Continue with Google. Click the screenshot to enlarge it."
-          },
-          "additionalScreenshots": [
-            {
-              "src": "guide-images/register.png",
-              "alt": "AliSync Create your account form with email, contact number, password and confirmation fields.",
-              "caption": "New to AliSync? Choose Create account and complete the registration form. Existing users can choose Sign in. Click the screenshot to enlarge it."
-            }
-          ]
+            "src": "guide-images/register.png",
+            "alt": "AliSync Create your account form with email, contact number, password and confirmation fields.",
+            "caption": "Create your AliSync account."
+          }
         },
         {
           "id": "start-03",
-          "title": "Choose your connection route",
-          "page": "AliSync",
-          "source": null,
-          "action": "If you opened the installed AliSync app inside Shopify Admin, follow its connection status first. Use the manual Shopify guide when AliSync asks for your own app credentials.",
-          "fields": "Nothing to copy for this step.",
-          "result": "You follow the right setup route.",
-          "note": "The manual Client ID/Secret flow requires the Shopify app and store to belong to the same organization. Other merchants need the operator-provided installed-app authorization route.",
-          "optional": false,
-          "next": "Continue to the next step below.",
+          "title": "2. Sign in",
+          "compact": true,
+          "action": "Enter your AliSync email and password, then click Continue. Your dashboard will open.",
           "screenshot": {
-            "src": "guide-images/shopify_ali_authenticate.png",
-            "alt": "AliSync dashboard showing the Account connections banner with Authenticate Shopify and Authenticate AliExpress buttons.",
-            "caption": "Check Account connections on the dashboard. Use Authenticate Shopify or Authenticate AliExpress for the platform that still needs connecting. Click the screenshot to enlarge it."
+            "src": "guide-images/signin.png",
+            "alt": "AliSync sign-in screen with email address, password, Continue and Continue with Google options.",
+            "caption": "Sign in with your AliSync email and password."
           }
         },
         {
           "id": "start-04",
-          "title": "Complete one test journey",
-          "page": "AliSync",
-          "source": null,
-          "action": "Follow Shopify setup, AliExpress setup, plan selection and first import. Use the checklist to track your own progress.",
-          "fields": "Nothing to copy for this step.",
-          "result": "One product is correctly imported before you try bulk actions.",
-          "note": "Checklist ticks are reminders, not automatic verification of your connections.",
-          "optional": false,
-          "next": "Continue with the next guide, or return to AliSync to confirm your result.",
+          "title": "3. Connect your accounts",
+          "compact": true,
+          "action": "After signing up or signing in, you will be redirected to your dashboard. Under Account connections, use the buttons to connect Shopify and AliExpress. Follow the setup steps below for each account.",
           "screenshot": {
-            "src": "guide-images/fetchproduct.png",
-            "alt": "AliSync Fetch & Import showing a fetched product and Import to Shopify button.",
-            "caption": "1. Fetch a product: enter its AliExpress ID in Fetch & Import, then select Fetch Products and review the result. Click the screenshot to enlarge it."
-          },
-          "additionalScreenshots": [
-            {
-              "src": "guide-images/importedtoshopify.png",
-              "alt": "AliSync Imported Products showing the newly imported product.",
-              "caption": "2. Import to Shopify: select Import to Shopify, then confirm the product appears in Imported Products for the selected store. Click the screenshot to enlarge it."
-            },
-            {
-              "src": "guide-images/view_in_shopify.png",
-              "alt": "Shopify Admin product page showing the imported title, description and images.",
-              "caption": "3. Verify in Shopify: open the imported product and check its title, images, variants, prices and stock. The example is a draft; review publishing settings before making it available. Click the screenshot to enlarge it."
-            }
-          ]
+            "src": "guide-images/shopify_ali_authenticate.png",
+            "alt": "AliSync dashboard showing the Account connections banner with Authenticate Shopify and Authenticate AliExpress buttons.",
+            "caption": "Connect Shopify and AliExpress from your dashboard."
+          }
         }
       ]
     },
@@ -114,7 +70,7 @@
       "steps": [
         {
           "id": "shopify-01",
-          "title": "Find the permanent store domain",
+          "title": "Save your Shopify store domain",
           "page": "Shopify Admin → Settings → Domains",
           "source": "shopify_admin",
           "action": "Open the correct store in Shopify Admin. Look in Settings → Domains for its myshopify.com domain.",
@@ -122,16 +78,63 @@
           "result": "You have the correct store domain.",
           "note": "",
           "optional": false,
-          "next": "Continue to the next step below.",
+          "next": "Next, open Shopify Dev Dashboard and create an app.",
           "screenshot": {
             "src": "guide-images/shopifydomain.png",
             "alt": "Shopify Settings Domains page showing the store myshopify.com domain and Connected status.",
-            "caption": "In Shopify Admin, open Settings > Domains and copy your own myshopify.com domain into the Shopify store field in AliSync. Click the screenshot to enlarge it."
-          }
+            "caption": "Save your myshopify.com domain for later."
+          },
+          "visual": true,
+          "instructions": [
+            "Open Shopify Admin > Settings > Domains.",
+            "Copy your myshopify.com store domain and keep it saved. You will need it later to connect your store with AliSync."
+          ]
+        },
+        {
+          "id": "shopify-open-dev",
+          "title": "Open Shopify Dev Dashboard",
+          "visual": true,
+          "instructions": [
+            "Open your Shopify Admin.",
+            "Click Settings in the bottom-left corner.",
+            "Click Apps, then Develop apps.",
+            "Click Build apps in Dev Dashboard."
+          ],
+          "next": "The Shopify Dev Dashboard opens.",
+          "screenshot": null,
+          "panels": [
+            {
+              "title": "Click Settings",
+              "text": "Open Shopify Admin and click Settings in the bottom-left corner.",
+              "screenshot": {
+                "src": "guide-images/click_on_setting.png",
+                "alt": "Click Settings in Shopify.",
+                "caption": "Click Settings. Click the image to enlarge."
+              }
+            },
+            {
+              "title": "Click Apps",
+              "text": "In Settings, click Apps in the left menu.",
+              "screenshot": {
+                "src": "guide-images/click_on_app.png",
+                "alt": "Click Apps in Shopify.",
+                "caption": "Click Apps. Click the image to enlarge."
+              }
+            },
+            {
+              "title": "Click Develop apps",
+              "text": "Click Develop apps in the top-right corner. On the next page, choose Build apps in Dev Dashboard.",
+              "screenshot": {
+                "src": "guide-images/click_devlop_app.png",
+                "alt": "Click Develop apps in Shopify.",
+                "caption": "Click Develop apps. Click the image to enlarge."
+              }
+            }
+          ]
         },
         {
           "id": "shopify-02",
-          "title": "Create the developer app",
+          "title": "Create an app",
           "page": "Shopify Dev Dashboard → Apps",
           "source": "shopify_create",
           "action": "Open the Dev Dashboard in the organization that owns your store. Choose Create app → Start from Dev Dashboard, enter a recognizable app name, then Create.",
@@ -139,12 +142,44 @@
           "result": "The app configuration opens.",
           "note": "If app creation is unavailable, ask the organization owner for access. Legacy “reveal Admin API token once” tutorials do not describe this flow.",
           "optional": false,
-          "next": "Continue to the next step below.",
-          "screenshot": {
-            "src": "guide-images/shopifycreateapp.png",
-            "alt": "Shopify Dev Dashboard Apps page with the Create app button in the top-right corner.",
-            "caption": "Open Apps in the Shopify Dev Dashboard, then select Create app. Click the screenshot to enlarge it."
-          }
+          "next": "Your app is created. Continue below to configure the app version and required permissions.",
+          "screenshot": null,
+          "visual": true,
+          "instructions": [
+            "Click Apps in the left menu.",
+            "Click Create app in the top-right corner.",
+            "Select Start from Dev Dashboard.",
+            "Enter AliSync as the app name and click Create."
+          ],
+          "panels": [
+            {
+              "title": "Open Apps in Dev Dashboard",
+              "text": "In Shopify Dev Dashboard, click Apps in the left menu.",
+              "screenshot": {
+                "src": "guide-images/click_on_apps.png",
+                "alt": "Open Apps in Dev Dashboard in Shopify.",
+                "caption": "Open Apps in Dev Dashboard. Click the image to enlarge."
+              }
+            },
+            {
+              "title": "Click Create app",
+              "text": "Click Create app in the top-right corner. Choose Start from Dev Dashboard if that option appears.",
+              "screenshot": {
+                "src": "guide-images/click_on_create_app.png",
+                "alt": "Click Create app in Shopify.",
+                "caption": "Click Create app. Click the image to enlarge."
+              }
+            },
+            {
+              "title": "Name your app",
+              "text": "Enter AliSync in App name. Complete the app configuration described below, then click Create app.",
+              "screenshot": {
+                "src": "guide-images/create_an_app.png",
+                "alt": "Name your app in Shopify.",
+                "caption": "Name your app. Click the image to enlarge."
+              }
+            }
+          ]
         },
         {
           "id": "shopify-03",

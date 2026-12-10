@@ -9,7 +9,7 @@ styles = '\n'.join(re.findall(r'<style[^>]*>[\s\S]*?</style>', source))
 jump = re.search(r'function jumpToTutorial\(id\)\{[\s\S]*?\n  \}', source).group()
 behavior = (root / 'how-to-use.js').read_text(encoding='utf-8')
 data = json.loads((root / 'how-to-use.json').read_text(encoding='utf-8'))
-assert len(re.findall('class="guide-step"', page)) == 51
+assert len(re.findall(r'class="guide-step(?: |")', page)) == sum(len(s['steps']) for s in data['sections'])
 assert all('tutorial-' + s['id'] in page for s in data['sections'])
 assert len(re.findall(r'id="([^"]+)"', page)) == len(set(re.findall(r'id="([^"]+)"', page)))
 test = '''
@@ -27,6 +27,12 @@ document.querySelector('.guide-checklist input').checked=true;updateGuideCheckli
 check('checklist',document.getElementById('guide-progress').textContent.startsWith('1 of'));
 toggleHowTo(false);
 check('collapse all',[...document.querySelectorAll('.guide-searchable')].every(x=>!x.open));
+for(const selector of ['.guide-step-split .guide-shot button','#tutorial-shopify .guide-shot button']){
+ const button=document.querySelector(selector);enlargeGuideImage(button);
+ const dialog=document.getElementById('guide-image-dialog');
+ check('image only popup '+selector,dialog.open && dialog.querySelector('img').src===button.querySelector('img').src && !dialog.querySelector('p,.guide-expanded-copy,.guide-step-copy') && !dialog.classList.contains('guide-full-step'));
+ dialog.close();
+}
 document.getElementById('tutorial-start').open=true;
 window.scrollTo(0,0);
 document.getElementById('test-results').textContent=JSON.stringify(checks);

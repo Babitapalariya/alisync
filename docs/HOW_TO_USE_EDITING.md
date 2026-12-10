@@ -8,18 +8,17 @@ Screenshot slots without a source are omitted from the public guide; the step in
 
 | Section | Step / page anchor | JSON location | Screenshot |
 |---|---|---|---|
-| Start here | guide-step-start-02 | sections[0].steps[1].screenshot.src | Sign in to AliSync |
-| Start here | guide-step-start-03 | sections[0].steps[2].screenshot.src | Choose your connection route |
-| Start here | guide-step-start-04 | sections[0].steps[3].screenshot.src | Complete one test journey |
-| Connect Shopify | guide-step-shopify-01 | sections[1].steps[0].screenshot.src | Find the permanent store domain |
-| Connect Shopify | guide-step-shopify-02 | sections[1].steps[1].screenshot.src | Create the developer app |
-| Connect Shopify | guide-step-shopify-03 | sections[1].steps[2].screenshot.src | Configure an app version |
-| Connect Shopify | guide-step-shopify-04 | sections[1].steps[3].screenshot.src | Choose the required permissions |
-| Connect Shopify | guide-step-shopify-05 | sections[1].steps[4].screenshot.src | Release and install |
-| Connect Shopify | guide-step-shopify-06 | sections[1].steps[5].screenshot.src | Copy the app credentials |
-| Connect Shopify | guide-step-shopify-07 | sections[1].steps[6].screenshot.src | Save and authenticate |
-| Connect Shopify | guide-step-shopify-08 | sections[1].steps[7].screenshot.src | Enable approved customer data access |
-| Connect Shopify | guide-step-shopify-09 | sections[1].steps[8].screenshot.src | Test Shopify |
+| Start here | guide-step-start-02 | sections[0].steps[1].screenshot.src | 1. Install AliSync and create your account |
+| Start here | guide-step-start-03 | sections[0].steps[2].screenshot.src | 2. Sign in |
+| Start here | guide-step-start-04 | sections[0].steps[3].screenshot.src | 3. Connect your accounts |
+| Connect Shopify | guide-step-shopify-01 | sections[1].steps[0].screenshot.src | Save your Shopify store domain |
+| Connect Shopify | guide-step-shopify-03 | sections[1].steps[3].screenshot.src | Configure an app version |
+| Connect Shopify | guide-step-shopify-04 | sections[1].steps[4].screenshot.src | Choose the required permissions |
+| Connect Shopify | guide-step-shopify-05 | sections[1].steps[5].screenshot.src | Release and install |
+| Connect Shopify | guide-step-shopify-06 | sections[1].steps[6].screenshot.src | Copy the app credentials |
+| Connect Shopify | guide-step-shopify-07 | sections[1].steps[7].screenshot.src | Save and authenticate |
+| Connect Shopify | guide-step-shopify-08 | sections[1].steps[8].screenshot.src | Enable approved customer data access |
+| Connect Shopify | guide-step-shopify-09 | sections[1].steps[9].screenshot.src | Test Shopify |
 | Connect AliExpress | guide-step-aliexpress-01 | sections[2].steps[0].screenshot.src | Register or sign in |
 | Connect AliExpress | guide-step-aliexpress-02 | sections[2].steps[1].screenshot.src | Create the appropriate application |
 | Connect AliExpress | guide-step-aliexpress-03 | sections[2].steps[2].screenshot.src | Review API access |
@@ -62,7 +61,7 @@ Screenshot slots without a source are omitted from the public guide; the step in
 ## Structure
 
 - Start here (4 steps)
-- Connect Shopify (9 steps)
+- Connect Shopify (10 steps)
 - Connect AliExpress (10 steps)
 - Choose a plan and product access (2 steps)
 - Fetch and import products (4 steps)
@@ -98,11 +97,17 @@ Reviewed 19 November 2026 against the current frontend/backend and official Shop
 
 Shopify manual Client ID/Secret setup is for an app and store in the same organization; other merchants use the installed-app authorization flow. Protected customer data and older-order access require applicable approvals. AliExpress web offers are not guaranteed through the API; current Orders instructions use the product link and separate address copying.
 
+## Sequential screenshot panels
+
+- Click Settings: sections[1].steps[1].panels[0].screenshot.src — guide-images/click_on_setting.png
+- Click Apps: sections[1].steps[1].panels[1].screenshot.src — guide-images/click_on_app.png
+- Click Develop apps: sections[1].steps[1].panels[2].screenshot.src — guide-images/click_devlop_app.png
+- Open Apps in Dev Dashboard: sections[1].steps[2].panels[0].screenshot.src — guide-images/click_on_apps.png
+- Click Create app: sections[1].steps[2].panels[1].screenshot.src — guide-images/click_on_create_app.png
+- Name your app: sections[1].steps[2].panels[2].screenshot.src — guide-images/create_an_app.png
+
 ## Additional screenshots
 
-- guide-step-start-02: sections[0].steps[1].additionalScreenshots[0].src ? guide-images/register.png
-- guide-step-start-04: sections[0].steps[3].additionalScreenshots[0].src ? guide-images/importedtoshopify.png
-- guide-step-start-04: sections[0].steps[3].additionalScreenshots[1].src ? guide-images/view_in_shopify.png
 - guide-step-aliexpress-02: sections[2].steps[1].additionalScreenshots[0].src ? guide-images/aliespress_create_app_2.png
 - guide-step-aliexpress-02: sections[2].steps[1].additionalScreenshots[1].src ? guide-images/aliespress_create_app_3.png
 - guide-step-aliexpress-02: sections[2].steps[1].additionalScreenshots[2].src ? guide-images/aliespress_create_app_4.png
