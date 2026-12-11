@@ -55,3 +55,6 @@
 
 #pg-how-to-use .guide-permissions code{overflow-wrap:anywhere;white-space:normal}
 #pg-how-to-use .guide-permissions li{margin-bottom:12px}
+
+#pg-how-to-use .guide-banner .guide-shot{max-width:820px;margin:0 auto 20px}
+#pg-how-to-use .guide-banner img{width:100%;height:auto;max-height:none;object-fit:contain}

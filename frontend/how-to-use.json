@@ -123,7 +123,7 @@
             },
             {
               "title": "Click Develop apps",
-              "text": "Click Develop apps at the top-right. On the next page, click Build apps in Dev Dashboard to open Dev Dashboard.",
+              "text": "Click Develop apps, then Build apps in Dev Dashboard if shown. You can also open https://dev.shopify.com/dashboard directly.",
               "screenshot": {
                 "src": "guide-images/click_devlop_app.png",
                 "alt": "Click Develop apps in Shopify.",
@@ -154,7 +154,7 @@
           "panels": [
             {
               "title": "Open Apps in Dev Dashboard",
-              "text": "In Dev Dashboard, click Apps in the left menu to open your app list.",
+              "text": "Select the organization that owns your store, then click Apps in the left menu.",
               "screenshot": {
                 "src": "guide-images/click_on_apps.png",
                 "alt": "Open Apps in Dev Dashboard in Shopify.",
@@ -172,7 +172,7 @@
             },
             {
               "title": "Name your app",
-              "text": "Enter AliSync in App name. Complete the app configuration described below, then click Create app.",
+              "text": "Enter AliSync as the app name and click Create. The app configuration opens; continue to Versions below.",
               "screenshot": {
                 "src": "guide-images/create_an_app.png",
                 "alt": "Name your app in Shopify.",
@@ -194,11 +194,12 @@
             "caption": "Configure an app version. Click image to enlarge."
           },
           "instructions": [
-            "Open your app in Dev Dashboard and click Versions in the left menu.",
-            "Click Create version to open the configuration form.",
-            "Enter the App URL and redirect settings for your installation. Stay on this form and continue to permissions below."
+            "Click Versions > Create version, unless the version form is already open.",
+            "Set App URL to https://alisync.retradviews.com/. For this standalone manual connection, uncheck Embed app in Shopify admin.",
+            "Choose the latest stable Webhooks API version.",
+            "For this manual credentials method, leave Redirect URLs empty and Use legacy install flow unchecked. Continue to Scopes below."
           ],
-          "tip": "Use live URLs for a live app; ask your app administrator if unsure.",
+          "tip": "These settings are for your own app and store in the same organization. Keep the existing configuration for an embedded AliSync App Store installation.",
           "visual": true
         },
         {
@@ -217,7 +218,7 @@
             "In the version form, find Scopes and click Select scopes. The permissions window opens.",
             "Search for each permission listed below and select it. Click Done when finished to return to the version form."
           ],
-          "tip": "Write access includes matching read access. read_all_orders is optional for orders older than 60 days and needs approval. Customer data may need separate approval. If AliSync reports another missing scope, add that exact scope.",
+          "tip": "Write access includes matching read access. read_all_orders is optional for orders older than 60 days and needs approval. Customer data may need separate approval. write_publications is only needed if your installation manages sales-channel publishing; it is not required by the current integration.",
           "visual": true,
           "permissions": [
             [
@@ -259,10 +260,10 @@
             "caption": "Release and install. Click image to enlarge."
           },
           "instructions": [
-            "After choosing permissions, click Release in the version form and confirm if prompted.",
-            "Return to Apps. Open the three-dot menu beside your app and click Install app.",
-            "Choose your store, then click Install on the approval page.",
-            "Return to Dev Dashboard and open the same app to copy its credentials."
+            "Click Release. If asked for a version name, enter AliSync V1 and click Release again.",
+            "Open Overview or Home, find Installs and click Install app. You can also use the app list three-dot menu.",
+            "Choose the same store whose domain you saved. Review permissions and click Install.",
+            "After installation, return to Dev Dashboard > your app > Settings."
           ],
           "tip": "After changing permissions, approve the update in your store too.",
           "visual": true
@@ -280,9 +281,9 @@
             "caption": "Click the copy icon beside each credential. Click image to enlarge."
           },
           "instructions": [
-            "In Dev Dashboard, open your app and click Settings. The credentials page opens.",
-            "Click the copy icon beside Client ID, then the copy icon beside Client secret. Paste each into its matching field in AliSync.",
-            "Return to your AliSync dashboard and click Authenticate Shopify or Reconnect Shopify."
+            "Under Settings > Credentials, click the copy icon beside Client ID.",
+            "Copy Client secret separately; reveal it only if needed. Keep it private.",
+            "Return to AliSync and open Authenticate Shopify or Reconnect Shopify."
           ],
           "tip": "Keep the secret private; it is not your Shopify password.",
           "visual": true
@@ -300,10 +301,10 @@
             "caption": "Save and authenticate. Click image to enlarge."
           },
           "instructions": [
-            "In the Authenticate Shopify form, enter your saved myshopify.com domain.",
-            "Paste Client ID and Client Secret from the app you installed.",
-            "Click Save & Authenticate. Wait for the connection result.",
-            "When Shopify shows connected, continue to Connect AliExpress below."
+            "Open https://alisync.retradviews.com/ and go to the Shopify connection form.",
+            "Enter your-store.myshopify.com, then paste your Client ID and Client Secret.",
+            "Click Save & Authenticate and wait for Shopify Connected.",
+            "Continue to Connect AliExpress below."
           ],
           "tip": "",
           "visual": true
@@ -1382,5 +1383,10 @@
     "url": "https://www.youtube.com/watch?v=zpEC0U9D6g0",
     "title": "Watch the AliSync demo",
     "description": "See how to use AliSync in this video walkthrough, then follow the detailed steps below."
+  },
+  "banner": {
+    "src": "guide-images/AliSync_banner.png",
+    "alt": "AliSync workflow: connect AliExpress and Shopify, import products, adjust selling prices and sync inventory.",
+    "caption": "Workflow illustration. Prices are examples; profit is not guaranteed. Available automation depends on your plan and settings."
   }
 }
