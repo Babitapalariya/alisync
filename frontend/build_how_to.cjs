@@ -29,7 +29,10 @@ function stepHTML(step, index) {
   identifier(step.id);
   if (step.panels) return `<article class="guide-step" id="guide-step-${step.id}"><h4>${index + 1}. ${esc(step.title)}</h4>${step.panels.map(panel=>`<div class="guide-step-split"><div class="guide-step-copy"><h5>${esc(panel.title)}</h5><p>${esc(panel.text)}</p></div><div>${screenshot({title:panel.title,screenshot:panel.screenshot})}</div></div>`).join('')}</article>`;
   if (step.checklistOnly) return `<article class="guide-step" id="guide-step-${step.id}">${screenshot(step)}</article>`;
-  if (step.compact || step.visual) return `<article class="guide-step guide-step-split" id="guide-step-${step.id}"><div class="guide-step-copy"><h4>${step.visual ? `${index + 1}. ` : ''}${esc(step.title)}</h4>${step.instructions ? `<ol>${step.instructions.map(item=>`<li>${esc(item)}</li>`).join('')}</ol>` : `<p>${esc(step.action)}</p>`}${step.next ? `<p>${esc(step.next)}</p>` : ''}</div><div>${screenshot(step)}</div></article>`;
+  if (step.compact || step.visual) {
+    const media = screenshot(step);
+    return `<article class="guide-step${media ? ' guide-step-split' : ''}" id="guide-step-${step.id}"><div class="guide-step-copy"><h4>${step.visual ? `${index + 1}. ` : ''}${esc(step.title)}</h4>${step.instructions ? `<ol>${step.instructions.map(item=>`<li>${esc(item)}</li>`).join('')}</ol>` : `<p>${esc(step.action)}</p>`}${step.tip ? `<p class="guide-note">${esc(step.tip)}</p>` : ''}${step.next ? `<p>${esc(step.next)}</p>` : ''}</div>${media ? `<div>${media}</div>` : ''}</article>`;
+  }
   return `<article class="guide-step" id="guide-step-${step.id}"><h4>${index + 1}. ${esc(step.title)} <span class="guide-tag">${step.optional ? 'Optional' : 'Required for this flow'}</span></h4><dl><dt>Where</dt><dd>${esc(step.page)} ${step.source ? link(step.source) : ''}</dd><dt>What to do</dt><dd>${esc(step.action)}</dd><dt>Enter / copy</dt><dd>${esc(step.fields)}</dd><dt>Success looks like</dt><dd>${esc(step.result)}</dd><dt>Next</dt><dd>${esc(step.next)}</dd></dl>${step.note ? `<p class="guide-note">${esc(step.note)}</p>` : ''}${screenshot(step)}</article>`;
 }
 const card = (id, title, body, open = false) => `<details class="tutorial-card guide-searchable" id="tutorial-${id}"${open ? ' open' : ''}><summary>${esc(title)}</summary><div class="tutorial-body">${body}</div></details>`;

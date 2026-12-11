@@ -20,7 +20,6 @@ Screenshot slots without a source are omitted from the public guide; the step in
 | Connect Shopify | guide-step-shopify-08 | sections[1].steps[8].screenshot.src | Enable approved customer data access |
 | Connect Shopify | guide-step-shopify-09 | sections[1].steps[9].screenshot.src | Test Shopify |
 | Connect AliExpress | guide-step-aliexpress-01 | sections[2].steps[0].screenshot.src | Register or sign in |
-| Connect AliExpress | guide-step-aliexpress-02 | sections[2].steps[1].screenshot.src | Create the appropriate application |
 | Connect AliExpress | guide-step-aliexpress-03 | sections[2].steps[2].screenshot.src | Review API access |
 | Connect AliExpress | guide-step-aliexpress-04 | sections[2].steps[3].screenshot.src | Find App Key and App Secret |
 | Connect AliExpress | guide-step-aliexpress-05 | sections[2].steps[4].screenshot.src | Register the callback URL |
@@ -105,14 +104,15 @@ Shopify manual Client ID/Secret setup is for an app and store in the same organi
 - Open Apps in Dev Dashboard: sections[1].steps[2].panels[0].screenshot.src — guide-images/click_on_apps.png
 - Click Create app: sections[1].steps[2].panels[1].screenshot.src — guide-images/click_on_create_app.png
 - Name your app: sections[1].steps[2].panels[2].screenshot.src — guide-images/create_an_app.png
+- 1. Open App Console: sections[2].steps[1].panels[0].screenshot.src — guide-images/aliespress_create_app_1.png
+- 2. Click Create: sections[2].steps[1].panels[1].screenshot.src — guide-images/aliespress_create_app_2.png
+- 3. Choose Drop Shipping: sections[2].steps[1].panels[2].screenshot.src — guide-images/aliespress_create_app_3.png
+- 4. Enter your app details: sections[2].steps[1].panels[3].screenshot.src — guide-images/aliespress_create_app_4.png
+- 5. Review and submit: sections[2].steps[1].panels[4].screenshot.src — guide-images/aliespress_create_app_5.png
+- 6. Open your app overview: sections[2].steps[1].panels[5].screenshot.src — guide-images/aliespress_create_app_6.png
 
 ## Additional screenshots
 
-- guide-step-aliexpress-02: sections[2].steps[1].additionalScreenshots[0].src ? guide-images/aliespress_create_app_2.png
-- guide-step-aliexpress-02: sections[2].steps[1].additionalScreenshots[1].src ? guide-images/aliespress_create_app_3.png
-- guide-step-aliexpress-02: sections[2].steps[1].additionalScreenshots[2].src ? guide-images/aliespress_create_app_4.png
-- guide-step-aliexpress-02: sections[2].steps[1].additionalScreenshots[3].src ? guide-images/aliespress_create_app_5.png
-- guide-step-aliexpress-02: sections[2].steps[1].additionalScreenshots[4].src ? guide-images/aliespress_create_app_6.png
 - guide-step-import-04: sections[4].steps[3].additionalScreenshots[0].src ? guide-images/view_in_shopify2.png
 - guide-step-pricing-02: sections[6].steps[1].additionalScreenshots[0].src ? guide-images/varient_price_lock.png
 - guide-step-orders-03: sections[10].steps[2].additionalScreenshots[0].src ? guide-images/order2.png
