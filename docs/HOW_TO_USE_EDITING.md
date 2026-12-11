@@ -17,8 +17,6 @@ Screenshot slots without a source are omitted from the public guide; the step in
 | Connect Shopify | guide-step-shopify-05 | sections[1].steps[5].screenshot.src | Release and install |
 | Connect Shopify | guide-step-shopify-06 | sections[1].steps[6].screenshot.src | Copy the app credentials |
 | Connect Shopify | guide-step-shopify-07 | sections[1].steps[7].screenshot.src | Save and authenticate |
-| Connect Shopify | guide-step-shopify-08 | sections[1].steps[8].screenshot.src | Enable approved customer data access |
-| Connect Shopify | guide-step-shopify-09 | sections[1].steps[9].screenshot.src | Test Shopify |
 | Connect AliExpress | guide-step-aliexpress-01 | sections[2].steps[0].screenshot.src | Register or sign in |
 | Connect AliExpress | guide-step-aliexpress-03 | sections[2].steps[2].screenshot.src | Review API access |
 | Connect AliExpress | guide-step-aliexpress-04 | sections[2].steps[3].screenshot.src | Find App Key and App Secret |
@@ -28,6 +26,7 @@ Screenshot slots without a source are omitted from the public guide; the step in
 | Connect AliExpress | guide-step-aliexpress-08 | sections[2].steps[7].screenshot.src | Copy and paste the authorization code |
 | Connect AliExpress | guide-step-aliexpress-09 | sections[2].steps[8].screenshot.src | Test a supplier product |
 | Connect AliExpress | guide-step-aliexpress-10 | sections[2].steps[9].screenshot.src | Recover an expired connection |
+| Connect AliExpress | guide-step-shopify-09 | sections[2].steps[10].screenshot.src | Test Shopify |
 | Choose a plan and product access | guide-step-plans-01 | sections[3].steps[0].screenshot.src | Review the current plan cards |
 | Choose a plan and product access | guide-step-plans-02 | sections[3].steps[1].screenshot.src | Approve a plan or choose products |
 | Fetch and import products | guide-step-import-01 | sections[4].steps[0].screenshot.src | Fetch a listing |
@@ -60,8 +59,8 @@ Screenshot slots without a source are omitted from the public guide; the step in
 ## Structure
 
 - Start here (4 steps)
-- Connect Shopify (10 steps)
-- Connect AliExpress (10 steps)
+- Connect Shopify (8 steps)
+- Connect AliExpress (11 steps)
 - Choose a plan and product access (2 steps)
 - Fetch and import products (4 steps)
 - Edit products and match variants (2 steps)
@@ -123,13 +122,12 @@ These are optional: empty screenshot boxes are hidden in the public guide.
 
 | Section | Step | Where to capture |
 |---|---|---|
-| Connect Shopify | Enable approved customer data access | Shopify app configuration → protected customer data |
-| Connect Shopify | Test Shopify | AliSync |
 | Connect AliExpress | Review API access | AliExpress app → API permissions (verify portal label) |
 | Connect AliExpress | Find App Key and App Secret | AliExpress application credentials — verify portal label |
 | Connect AliExpress | Register the callback URL | AliSync → Authenticate AliExpress and AliExpress app settings |
 | Connect AliExpress | Choose the intended buying account | AliExpress authorization page |
 | Connect AliExpress | Test a supplier product | AliSync → Fetch & Import |
+| Connect AliExpress | Test Shopify | AliSync |
 | Edit products and match variants | Match each option | AliSync |
 | Price sync, adjustments and locks | Sync or apply in bulk | AliSync |
 | Inventory and Awaiting Stock | Inspect the queue | AliSync |

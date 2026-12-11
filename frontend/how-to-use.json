@@ -105,7 +105,7 @@
           "panels": [
             {
               "title": "Click Settings",
-              "text": "Open Shopify Admin and click Settings in the bottom-left corner.",
+              "text": "In Shopify Admin, click Settings at the bottom-left. The store settings page opens.",
               "screenshot": {
                 "src": "guide-images/click_on_setting.png",
                 "alt": "Click Settings in Shopify.",
@@ -114,7 +114,7 @@
             },
             {
               "title": "Click Apps",
-              "text": "In Settings, click Apps in the left menu.",
+              "text": "Click Apps in the left menu. Your installed apps page opens.",
               "screenshot": {
                 "src": "guide-images/click_on_app.png",
                 "alt": "Click Apps in Shopify.",
@@ -123,7 +123,7 @@
             },
             {
               "title": "Click Develop apps",
-              "text": "Click Develop apps in the top-right corner. On the next page, choose Build apps in Dev Dashboard.",
+              "text": "Click Develop apps at the top-right. On the next page, click Build apps in Dev Dashboard to open Dev Dashboard.",
               "screenshot": {
                 "src": "guide-images/click_devlop_app.png",
                 "alt": "Click Develop apps in Shopify.",
@@ -154,7 +154,7 @@
           "panels": [
             {
               "title": "Open Apps in Dev Dashboard",
-              "text": "In Shopify Dev Dashboard, click Apps in the left menu.",
+              "text": "In Dev Dashboard, click Apps in the left menu to open your app list.",
               "screenshot": {
                 "src": "guide-images/click_on_apps.png",
                 "alt": "Open Apps in Dev Dashboard in Shopify.",
@@ -163,7 +163,7 @@
             },
             {
               "title": "Click Create app",
-              "text": "Click Create app in the top-right corner. Choose Start from Dev Dashboard if that option appears.",
+              "text": "Click Create app at the top-right. If asked, select Start from Dev Dashboard to open the app form.",
               "screenshot": {
                 "src": "guide-images/click_on_create_app.png",
                 "alt": "Click Create app in Shopify.",
@@ -194,8 +194,9 @@
             "caption": "Configure an app version. Click image to enlarge."
           },
           "instructions": [
-            "Open your app > Versions > Create version.",
-            "Enter the App URL and redirect settings supplied for your AliSync installation."
+            "Open your app in Dev Dashboard and click Versions in the left menu.",
+            "Click Create version to open the configuration form.",
+            "Enter the App URL and redirect settings for your installation. Stay on this form and continue to permissions below."
           ],
           "tip": "Use live URLs for a live app; ask your app administrator if unsure.",
           "visual": true
@@ -206,18 +207,44 @@
           "page": "App version → access settings",
           "source": "shopify_scopes",
           "optional": false,
-          "next": "",
+          "next": "Next: release this version and install it on your store.",
           "screenshot": {
             "src": "guide-images/shopifypermission.png",
             "alt": "Shopify Select scopes dialog with read_inventory and write_inventory selected.",
             "caption": "Choose the required permissions. Click image to enlarge."
           },
           "instructions": [
-            "Choose the permissions listed in Shopify permissions below.",
-            "Add any missing permissions reported by AliSync, then click Done."
+            "In the version form, find Scopes and click Select scopes. The permissions window opens.",
+            "Search for each permission listed below and select it. Click Done when finished to return to the version form."
           ],
-          "tip": "The screenshot shows inventory permissions only.",
-          "visual": true
+          "tip": "Write access includes matching read access. read_all_orders is optional for orders older than 60 days and needs approval. Customer data may need separate approval. If AliSync reports another missing scope, add that exact scope.",
+          "visual": true,
+          "permissions": [
+            [
+              "read_products, write_products",
+              "View/import products and update prices."
+            ],
+            [
+              "read_inventory, write_inventory",
+              "Read and update product stock."
+            ],
+            [
+              "read_locations",
+              "Find your store inventory location."
+            ],
+            [
+              "read_orders",
+              "Sync recent Shopify orders."
+            ],
+            [
+              "read_customers",
+              "Read approved customer details for orders."
+            ],
+            [
+              "read_merchant_managed_fulfillment_orders, write_merchant_managed_fulfillment_orders",
+              "Read fulfillment orders and send supported tracking updates."
+            ]
+          ]
         },
         {
           "id": "shopify-05",
@@ -232,8 +259,10 @@
             "caption": "Release and install. Click image to enlarge."
           },
           "instructions": [
-            "Release the version, then choose Install app.",
-            "Select your store and approve installation."
+            "After choosing permissions, click Release in the version form and confirm if prompted.",
+            "Return to Apps. Open the three-dot menu beside your app and click Install app.",
+            "Choose your store, then click Install on the approval page.",
+            "Return to Dev Dashboard and open the same app to copy its credentials."
           ],
           "tip": "After changing permissions, approve the update in your store too.",
           "visual": true
@@ -246,13 +275,14 @@
           "optional": false,
           "next": "",
           "screenshot": {
-            "src": "guide-images/shopifyappcredential.png",
-            "alt": "Shopify app Settings showing Client ID and masked Client secret in the Credentials panel.",
-            "caption": "Copy the app credentials. Click image to enlarge."
+            "src": "guide-images/shopify_credential.png",
+            "alt": "Shopify app Settings with the copy buttons beside Client ID and masked Client secret highlighted.",
+            "caption": "Click the copy icon beside each credential. Click image to enlarge."
           },
           "instructions": [
-            "Open your app > Settings.",
-            "Copy Client ID and Client secret from the same app."
+            "In Dev Dashboard, open your app and click Settings. The credentials page opens.",
+            "Click the copy icon beside Client ID, then the copy icon beside Client secret. Paste each into its matching field in AliSync.",
+            "Return to your AliSync dashboard and click Authenticate Shopify or Reconnect Shopify."
           ],
           "tip": "Keep the secret private; it is not your Shopify password.",
           "visual": true
@@ -270,49 +300,12 @@
             "caption": "Save and authenticate. Click image to enlarge."
           },
           "instructions": [
-            "In AliSync, open Connect Shopify or Reconnect Shopify.",
-            "Enter your saved store domain, Client ID and Client Secret.",
-            "Click Save & Authenticate and check that Shopify is connected."
+            "In the Authenticate Shopify form, enter your saved myshopify.com domain.",
+            "Paste Client ID and Client Secret from the app you installed.",
+            "Click Save & Authenticate. Wait for the connection result.",
+            "When Shopify shows connected, continue to Connect AliExpress below."
           ],
           "tip": "",
-          "visual": true
-        },
-        {
-          "id": "shopify-08",
-          "title": "Enable approved customer data access",
-          "page": "Shopify app configuration → protected customer data",
-          "source": "shopify_data",
-          "optional": false,
-          "next": "",
-          "screenshot": {
-            "src": "",
-            "alt": "Enable approved customer data access — example with sensitive information hidden",
-            "caption": "Enable approved customer data access. Hide secrets and customer information before adding this screenshot."
-          },
-          "instructions": [
-            "For customer names, addresses and phone numbers, ask the app owner to enable approved customer data access."
-          ],
-          "tip": "This is separate from app permissions.",
-          "visual": true
-        },
-        {
-          "id": "shopify-09",
-          "title": "Test Shopify",
-          "page": "AliSync",
-          "source": null,
-          "optional": false,
-          "next": "",
-          "screenshot": {
-            "src": "",
-            "alt": "Test Shopify — example with sensitive information hidden",
-            "caption": "Test Shopify. Hide secrets and customer information before adding this screenshot."
-          },
-          "instructions": [
-            "Select your store and import one test product.",
-            "Check its variants, prices and inventory in Shopify.",
-            "For Orders, sync a recent Shopify order."
-          ],
-          "tip": "Older orders may need additional permissions.",
           "visual": true
         }
       ]
@@ -475,8 +468,9 @@
             "caption": "Save and open authorization. Click image to enlarge."
           },
           "instructions": [
-            "In AliSync, enter App Key, App Secret and Registered callback URL.",
-            "Click Save & Authenticate and allow the new tab."
+            "On your AliSync dashboard, click Authenticate AliExpress or Reconnect AliExpress.",
+            "Enter App Key, App Secret and the exact Registered callback URL.",
+            "Click Save & Authenticate. An AliExpress authorization tab opens; allow pop-ups if blocked."
           ],
           "tip": "",
           "visual": true
@@ -494,8 +488,8 @@
             "caption": "Choose the intended buying account. Hide secrets and customer information before adding this screenshot."
           },
           "instructions": [
-            "Check the AliExpress account shown in the new tab.",
-            "Switch accounts if needed, then approve access."
+            "In the new AliExpress tab, sign in to the intended buying account.",
+            "Approve the authorization request. Your registered callback page opens with the code."
           ],
           "tip": "Your AliSync email and AliExpress buying account can be different.",
           "visual": true
@@ -556,6 +550,26 @@
             "Check your app credentials, authorize the correct account and enter a new code."
           ],
           "tip": "Automatic renewal needs a valid refresh token. Reconnect if renewal fails.",
+          "visual": true
+        },
+        {
+          "id": "shopify-09",
+          "title": "Test Shopify",
+          "page": "AliSync",
+          "source": null,
+          "optional": false,
+          "next": "",
+          "screenshot": {
+            "src": "",
+            "alt": "Test Shopify — example with sensitive information hidden",
+            "caption": "Test Shopify. Hide secrets and customer information before adding this screenshot."
+          },
+          "instructions": [
+            "Select your store and import one test product.",
+            "Check its variants, prices and inventory in Shopify.",
+            "For Orders, sync a recent Shopify order."
+          ],
+          "tip": "Older orders may need additional permissions.",
           "visual": true
         }
       ]

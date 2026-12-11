@@ -52,3 +52,6 @@
 
 #pg-how-to-use .guide-step > .guide-step-split{margin:20px 0 28px}
 #pg-how-to-use .guide-step-copy h5{font-size:15px;margin:0 0 8px}
+
+#pg-how-to-use .guide-permissions code{overflow-wrap:anywhere;white-space:normal}
+#pg-how-to-use .guide-permissions li{margin-bottom:12px}
