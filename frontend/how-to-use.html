@@ -1,0 +1,1138 @@
+<!-- Edit guide steps here; search for a title or guide-step ID.
+     Run node frontend/build_how_to.cjs to update the bundled app.
+     CSS: how-to-use.css | Behavior: how-to-use.js -->
+<div class="page" id="pg-how-to-use">
+  <div class="pg-header">
+    <div>
+      <h2>How to Use</h2>
+      <p>Setup, everyday tasks and answers in one place.</p>
+    </div>
+    <button type="button" class="btn btn-sm" id="tutorial-return-setup" hidden onclick="this.hidden=true;enterAdminWithoutConnections()">Back to account setup</button></div>
+  <div class="guide-banner">
+    <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: What AliSync does"><img loading="lazy" src="guide-images/AliSync_banner.png" alt="AliSync workflow: connect AliExpress and Shopify, import products, adjust selling prices and sync inventory."></button>
+      <figcaption>Workflow illustration. Prices are examples; profit is not guaranteed. Available automation depends on your plan and settings.</figcaption>
+    </figure>
+  </div>
+  <div class="guide-hero">
+    <h3>Connect. Import. Manage.</h3>
+    <p>Connect your accounts, import AliExpress products and manage Shopify prices and inventory. Start below.</p>
+    <button class="btn" type="button" onclick="jumpToTutorial('start')">Start setup</button></div>
+  <section class="guide-video" aria-labelledby="guide-video-title">
+    <div>
+      <h3 id="guide-video-title">Watch the AliSync demo</h3>
+      <p>See how to use AliSync in this video walkthrough, then follow the detailed steps below.</p>
+    </div>
+    <a class="btn btn-primary" href="https://www.youtube.com/watch?v=zpEC0U9D6g0" target="_blank" rel="noopener noreferrer">Watch on YouTube ?</a></section>
+  <div class="guide-layout">
+    <nav class="guide-nav" aria-label="Guide sections"><a href="#tutorial-start" onclick="jumpToTutorial('start');return false">Start here</a><a href="#tutorial-shopify" onclick="jumpToTutorial('shopify');return false">Connect Shopify</a><a href="#tutorial-aliexpress" onclick="jumpToTutorial('aliexpress');return false">Connect AliExpress</a><a href="#tutorial-plans" onclick="jumpToTutorial('plans');return false">Choose a plan and product access</a><a href="#tutorial-import" onclick="jumpToTutorial('import');return false">Fetch and import products</a><a href="#tutorial-edit" onclick="jumpToTutorial('edit');return false">Edit products and match variants</a><a href="#tutorial-pricing" onclick="jumpToTutorial('pricing');return false">Price sync, adjustments and locks</a><a href="#tutorial-stock" onclick="jumpToTutorial('stock');return false">Inventory and Awaiting Stock</a><a href="#tutorial-mapping" onclick="jumpToTutorial('mapping');return false">Sync Old Products</a><a href="#tutorial-suppliers" onclick="jumpToTutorial('suppliers');return false">Remap suppliers and handle dead listings</a><a href="#tutorial-orders" onclick="jumpToTutorial('orders');return false">Orders and AliExpress purchasing</a><a href="#tutorial-notifications" onclick="jumpToTutorial('notifications');return false">Notifications and daily checks</a><a href="#tutorial-settings" onclick="jumpToTutorial('settings');return false">Settings and multiple stores</a><a href="#tutorial-checklist" onclick="jumpToTutorial('checklist');return false">Setup checklist</a><a href="#tutorial-glossary" onclick="jumpToTutorial('glossary');return false">Credential glossary</a><a href="#tutorial-scopes" onclick="jumpToTutorial('scopes');return false">Shopify permissions</a><a href="#tutorial-faq" onclick="jumpToTutorial('faq');return false">Troubleshooting &amp; FAQ</a><a href="#tutorial-reference" onclick="jumpToTutorial('reference');return false">Examples &amp; official links</a></nav>
+    <div class="guide-main">
+      <div class="guide-toolbar"><input type="search" id="guide-search" aria-label="Search the guide" placeholder="Search setup, pricing, orders or an error…" oninput="filterHowTo(this.value)"><button type="button" class="btn btn-sm" onclick="toggleHowTo(true)">Expand all</button><button type="button" class="btn btn-sm" onclick="toggleHowTo(false)">Collapse all</button></div>
+      <p id="guide-results" role="status">Browse the guide or search for a feature or error.</p>
+      <p id="guide-copy-status" role="status"></p>
+      <details class="tutorial-card guide-searchable" id="tutorial-start" open>
+        <summary>01. Start here</summary>
+        <div class="tutorial-body">
+          <p></p>
+          <article class="guide-step" id="guide-step-start-01">
+            <div class="guide-preparation">
+              <h5>Before you start</h5>
+              <ul>
+                <li>You have a Shopify store and can sign in to Shopify Admin.</li>
+                <li>You have permission to install apps on that store.</li>
+                <li>You can sign in to the AliExpress account you intend to purchase from.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-start-02">
+            <div class="guide-step-copy">
+              <h4>1. Install AliSync and create your account</h4>
+              <p>Install AliSync from the Shopify App Store and open it. Click Create account, enter your details and complete registration.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 1. Install AliSync and create your account"><img loading="lazy" src="guide-images/register.png" alt="AliSync Create your account form with email, contact number, password and confirmation fields."></button>
+                <figcaption>1. Install AliSync and create your account. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-start-03">
+            <div class="guide-step-copy">
+              <h4>2. Sign in</h4>
+              <p>Enter your AliSync email and password, then click Continue. Your dashboard will open.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 2. Sign in"><img loading="lazy" src="guide-images/signin.png" alt="AliSync sign-in screen with email address, password, Continue and Continue with Google options."></button>
+                <figcaption>2. Sign in. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-start-04">
+            <div class="guide-step-copy">
+              <h4>3. Connect your accounts</h4>
+              <p>After signing up or signing in, you will be redirected to your dashboard. Under Account connections, use the buttons to connect Shopify and AliExpress. Follow the setup steps below for each account.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 3. Connect your accounts"><img loading="lazy" src="guide-images/shopify_ali_authenticate.png" alt="AliSync dashboard showing the Account connections banner with Authenticate Shopify and Authenticate AliExpress buttons."></button>
+                <figcaption>3. Connect your accounts. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="tutorial-card guide-searchable" id="tutorial-shopify">
+        <summary>02. Connect Shopify</summary>
+        <div class="tutorial-body">
+          <p>Manual setup for your own Shopify app. If Shopify is already connected, continue to Connect AliExpress.</p>
+          <article class="guide-step guide-step-split" id="guide-step-shopify-01">
+            <div class="guide-step-copy">
+              <h4>1. Save your Shopify store domain</h4>
+              <ol>
+                <li>Open Shopify Admin &gt; Settings &gt; Domains.</li>
+                <li>Copy your myshopify.com store domain and keep it saved. You will need it later to connect your store with AliSync.</li>
+              </ol>
+              <p>Next, open Shopify Dev Dashboard and create an app.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Save your Shopify store domain"><img loading="lazy" src="guide-images/shopifydomain.png" alt="Shopify Settings Domains page showing the store myshopify.com domain and Connected status."></button>
+                <figcaption>Save your Shopify store domain. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step" id="guide-step-shopify-open-dev">
+            <h4>2. Open Shopify Dev Dashboard</h4>
+            <div class="guide-step-split">
+              <div class="guide-step-copy">
+                <h5>Click Settings</h5>
+                <p>In Shopify Admin, click Settings at the bottom-left. The store settings page opens.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Click Settings"><img loading="lazy" src="guide-images/click_on_setting.png" alt="Click Settings in Shopify."></button>
+                  <figcaption>Click Settings. Click the image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step-split">
+              <div class="guide-step-copy">
+                <h5>Click Apps</h5>
+                <p>Click Apps in the left menu. Your installed apps page opens.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Click Apps"><img loading="lazy" src="guide-images/click_on_app.png" alt="Click Apps in Shopify."></button>
+                  <figcaption>Click Apps. Click the image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step-split">
+              <div class="guide-step-copy">
+                <h5>Click Develop apps</h5>
+                <p>Click Develop apps, then Build apps in Dev Dashboard if shown. You can also open <a href="https://dev.shopify.com/dashboard" target="_blank" rel="noopener noreferrer">https://dev.shopify.com/dashboard</a> directly.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Click Develop apps"><img loading="lazy" src="guide-images/click_devlop_app.png" alt="Click Develop apps in Shopify."></button>
+                  <figcaption>Click Develop apps. Click the image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+          <article class="guide-step" id="guide-step-shopify-02">
+            <h4>3. Create an app</h4>
+            <div class="guide-step-split">
+              <div class="guide-step-copy">
+                <h5>Open Apps in Dev Dashboard</h5>
+                <p>Select the organization that owns your store, then click Apps in the left menu.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Open Apps in Dev Dashboard"><img loading="lazy" src="guide-images/click_on_apps.png" alt="Open Apps in Dev Dashboard in Shopify."></button>
+                  <figcaption>Open Apps in Dev Dashboard. Click the image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step-split">
+              <div class="guide-step-copy">
+                <h5>Click Create app</h5>
+                <p>Click Create app at the top-right. If asked, select Start from Dev Dashboard to open the app form.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Click Create app"><img loading="lazy" src="guide-images/click_on_create_app.png" alt="Click Create app in Shopify."></button>
+                  <figcaption>Click Create app. Click the image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step-split">
+              <div class="guide-step-copy">
+                <h5>Name your app</h5>
+                <p>Enter any app name you prefer (AliSync is just an example). App URL cannot be blank. If you have no app URL, use <a href="https://shopify.dev/apps/default-app-home" target="_blank" rel="noopener noreferrer">https://shopify.dev/apps/default-app-home</a> for this non-embedded manual connection. Check Embed app in Shopify admin, then select permissions below before creating the app.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Name your app"><img loading="lazy" src="guide-images/create_an_app1.png" alt="Shopify Create an app form highlighting required App name and App URL fields."></button>
+                  <figcaption>Choose your own app name and enter an App URL. Click image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step-split">
+              <div class="guide-step-copy">
+                <h5>Select scopes</h5>
+                <p>On the same Create an app page, scroll to API access &gt; Scopes. Click Select from list to open the permissions window.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Select scopes"><img loading="lazy" src="guide-images/click_on_select_scop.png" alt="Create an app page highlighting Select from list under API access and Scopes."></button>
+                  <figcaption>Click Select from list. Click image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step-split">
+              <div class="guide-step-copy">
+                <h5>Select permissions and create the app</h5>
+                <p>Search and select the permissions listed here. Click Done to return to the form, then click Create app at the top-right. For an existing app, release the updated version and approve the permission update on your store.</p>
+                <div class="guide-permissions">
+                  <h5>Permissions to enable</h5>
+                  <ul>
+                    <li><code>read_products, write_products</code><br>View/import products and update prices.</li>
+                    <li><code>read_inventory, write_inventory</code><br>Read and update product stock.</li>
+                    <li><code>read_locations</code><br>Find your store inventory location.</li>
+                    <li><code>read_orders</code><br>Sync recent Shopify orders.</li>
+                    <li><code>read_customers</code><br>Read approved customer details for orders.</li>
+                    <li><code>read_merchant_managed_fulfillment_orders, write_merchant_managed_fulfillment_orders</code><br>Read fulfillment orders and send supported tracking updates.</li>
+                  </ul>
+                </div>
+                <p class="guide-note">Write access includes matching read access. read_all_orders is optional for orders older than 60 days and needs approval. Customer data may need separate approval. write_publications is only needed if your installation manages sales-channel publishing; it is not required by the current integration.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Select permissions and create the app"><img loading="lazy" src="guide-images/select_multiple_scope.png" alt="Select scopes dialog with permission checkboxes, search and the Done button highlighted."></button>
+                  <figcaption>Select the required scopes, click Done, then Create app. Click image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-shopify-03">
+            <div class="guide-step-copy">
+              <h4>4. Configure an app version</h4>
+              <ol>
+                <li>Click Versions &gt; Create version, unless the version form is already open.</li>
+                <li>App URL cannot be blank. Use <a href="https://alisync.retradviews.com/" target="_blank" rel="noopener noreferrer">https://alisync.retradviews.com/</a> for AliSync, or <a href="https://shopify.dev/apps/default-app-home" target="_blank" rel="noopener noreferrer">https://shopify.dev/apps/default-app-home</a> if you have no app URL. Uncheck Embed app in Shopify admin for this standalone manual connection.</li>
+                <li>Choose the latest stable Webhooks API version.</li>
+                <li>For this manual credentials method, leave Redirect URLs empty and Use legacy install flow unchecked. Use the permissions listed in the Select scopes flow above.</li>
+              </ol>
+              <p class="guide-note">These settings are for your own app and store in the same organization. Keep the existing configuration for an embedded AliSync App Store installation.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Configure an app version"><img loading="lazy" src="guide-images/shopify_app_create_version.png" alt="Shopify Dev Dashboard Versions page with Create version highlighted in the top-right corner."></button>
+                <figcaption>Configure an app version. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-shopify-05">
+            <div class="guide-step-copy">
+              <h4>5. Release and install</h4>
+              <ol>
+                <li>Click Release. If asked for a version name, enter AliSync V1 and click Release again.</li>
+                <li>Open Overview or Home, find Installs and click Install app. You can also use the app list three-dot menu.</li>
+                <li>Choose the same store whose domain you saved. Review permissions and click Install.</li>
+                <li>After installation, return to Dev Dashboard &gt; your app &gt; Settings.</li>
+              </ol>
+              <p class="guide-note">After changing permissions, approve the update in your store too.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Release and install"><img loading="lazy" src="guide-images/install_shopify_app.png" alt="Shopify Dev Dashboard Apps list with the app menu open and Install app available."></button>
+                <figcaption>Release and install. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-shopify-06">
+            <div class="guide-step-copy">
+              <h4>6. Copy the app credentials</h4>
+              <ol>
+                <li>Under Settings &gt; Credentials, click the copy icon beside Client ID.</li>
+                <li>Copy Client secret separately; reveal it only if needed. Keep it private.</li>
+                <li>Return to AliSync and open Authenticate Shopify or Reconnect Shopify.</li>
+              </ol>
+              <p class="guide-note">Keep the secret private; it is not your Shopify password.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Copy the app credentials"><img loading="lazy" src="guide-images/shopify_credential.png" alt="Shopify app Settings with the copy buttons beside Client ID and masked Client secret highlighted."></button>
+                <figcaption>Click the copy icon beside each credential. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-shopify-07">
+            <div class="guide-step-copy">
+              <h4>7. Save and authenticate</h4>
+              <ol>
+                <li>Open <a href="https://alisync.retradviews.com/" target="_blank" rel="noopener noreferrer">https://alisync.retradviews.com/</a> and go to the Shopify connection form.</li>
+                <li>Enter your-store.myshopify.com, then paste your Client ID and Client Secret.</li>
+                <li>Click Save &amp; Authenticate and wait for Shopify Connected.</li>
+                <li>Continue to Connect AliExpress below.</li>
+              </ol>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Save and authenticate"><img loading="lazy" src="guide-images/connect_shopify.png" alt="Authenticate Shopify form with Shopify store, Client ID, Client Secret and Save &amp; Authenticate."></button>
+                <figcaption>Save and authenticate. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="tutorial-card guide-searchable" id="tutorial-aliexpress">
+        <summary>03. Connect AliExpress</summary>
+        <div class="tutorial-body">
+          <p>Create your AliExpress app, then authorize the account you want to use.</p>
+          <article class="guide-step guide-step-split" id="guide-step-aliexpress-01">
+            <div class="guide-step-copy">
+              <h4>1. Register or sign in</h4>
+              <ol>
+                <li>Open <a href="https://openservice.aliexpress.com/" target="_blank" rel="noopener noreferrer">https://openservice.aliexpress.com/</a> and sign in.</li>
+                <li>Complete any developer registration checks requested.</li>
+              </ol>
+              <p class="guide-note">Use the AliExpress account you intend to connect.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Register or sign in"><img loading="lazy" src="guide-images/aliexpress_login.png" alt="AliExpress Register/Sign in dialog with email or phone number and sign-in options."></button>
+                <figcaption>Register or sign in. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step" id="guide-step-aliexpress-02">
+            <h4>2. Create the appropriate application</h4>
+            <div class="guide-step-split">
+              <div class="guide-step-copy">
+                <h5>1. Open App Console</h5>
+                <p>Sign in to your AliExpress Partner account at <a href="https://openservice.aliexpress.com/" target="_blank" rel="noopener noreferrer">https://openservice.aliexpress.com/</a>, then open App Console.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 1. Open App Console"><img loading="lazy" src="guide-images/aliespress_create_app_1.png" alt="AliExpress Open Platform home with App Console menu highlighted."></button>
+                  <figcaption>Open App Console. Click image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step-split">
+              <div class="guide-step-copy">
+                <h5>2. Click Create</h5>
+                <p>Click Create to start a new application.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 2. Click Create"><img loading="lazy" src="guide-images/aliespress_create_app_2.png" alt="AliExpress App Console with the Create button highlighted."></button>
+                  <figcaption>Click Create. Click image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step-split">
+              <div class="guide-step-copy">
+                <h5>3. Choose Drop Shipping</h5>
+                <p>Find Drop Shipping and click Create App. If unavailable, contact AliExpress support.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 3. Choose Drop Shipping"><img loading="lazy" src="guide-images/aliespress_create_app_3.png" alt="Select App Category page showing Drop Shipping with Create App."></button>
+                  <figcaption>Choose Drop Shipping. Click image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step-split">
+              <div class="guide-step-copy">
+                <h5>4. Enter your app details</h5>
+                <p>Add App Name, Callback URL and App Description, then upload your logo. Use the exact callback URL for your AliSync installation.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 4. Enter your app details"><img loading="lazy" src="guide-images/aliespress_create_app_4.png" alt="Drop Shipping app form with App Name, Callback URL, App Description and App Logo fields."></button>
+                  <figcaption>Enter your app details. Click image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step-split">
+              <div class="guide-step-copy">
+                <h5>5. Review and submit</h5>
+                <p>Check your app details and callback URL, then click Submit. Use your own values, not the example in the image.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 5. Review and submit"><img loading="lazy" src="guide-images/aliespress_create_app_5.png" alt="Completed AliExpress app information example with Submit button."></button>
+                  <figcaption>Review and submit. Click image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step-split">
+              <div class="guide-step-copy">
+                <h5>6. Open your app overview</h5>
+                <p>After the success message, click Overview. Continue below to check API access; creating an app does not grant every permission.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 6. Open your app overview"><img loading="lazy" src="guide-images/aliespress_create_app_6.png" alt="AliExpress confirmation that the app was created successfully, with Overview and Back to App List buttons."></button>
+                  <figcaption>Open your app overview. Click image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+          <article class="guide-step" id="guide-step-aliexpress-03">
+            <div class="guide-step-copy">
+              <h4>3. Review API access</h4>
+              <ol>
+                <li>Check that your app has access to product lookup, shipping quotes and supplier-order status.</li>
+              </ol>
+              <p class="guide-note">API access depends on AliExpress approval.</p>
+            </div>
+          </article>
+          <article class="guide-step" id="guide-step-aliexpress-04">
+            <div class="guide-step-copy">
+              <h4>4. Find App Key and App Secret</h4>
+              <ol>
+                <li>Open your approved app settings.</li>
+                <li>Copy App Key and App Secret.</li>
+              </ol>
+              <p class="guide-note">Keep the secret private. These are not your account password.</p>
+            </div>
+          </article>
+          <article class="guide-step" id="guide-step-aliexpress-05">
+            <div class="guide-step-copy">
+              <h4>5. Register the callback URL</h4>
+              <ol>
+                <li>Find Registered callback URL in the AliSync connection form.</li>
+                <li>Save exactly the same URL in your AliExpress app settings.</li>
+              </ol>
+              <p class="guide-note">The full URL must match. Ask your app administrator if it is blank.</p>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-aliexpress-06">
+            <div class="guide-step-copy">
+              <h4>6. Save and open authorization</h4>
+              <ol>
+                <li>On your AliSync dashboard, click Authenticate AliExpress or Reconnect AliExpress.</li>
+                <li>Enter App Key, App Secret and the exact Registered callback URL.</li>
+                <li>Click Save &amp; Authenticate. An AliExpress authorization tab opens; allow pop-ups if blocked.</li>
+              </ol>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Save and open authorization"><img loading="lazy" src="guide-images/authenticate_ali.png" alt="Authenticate AliExpress form with App Key, App Secret, Registered callback URL and Save &amp; Authenticate."></button>
+                <figcaption>Save and open authorization. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step" id="guide-step-aliexpress-07">
+            <div class="guide-step-copy">
+              <h4>7. Choose the intended buying account</h4>
+              <ol>
+                <li>In the new AliExpress tab, sign in to the intended buying account.</li>
+                <li>Approve the authorization request. Your registered callback page opens with the code.</li>
+              </ol>
+              <p class="guide-note">Your AliSync email and AliExpress buying account can be different.</p>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-aliexpress-08">
+            <div class="guide-step-copy">
+              <h4>8. Copy and paste the authorization code</h4>
+              <ol>
+                <li>On the callback page, click Copy code.</li>
+                <li>Return to AliSync and paste it into Enter authorization code.</li>
+                <li>Click Connect AliExpress.</li>
+              </ol>
+              <p class="guide-note">Codes expire and work once. If Copy code is unavailable, copy the URL value after code= and before &amp;.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Copy and paste the authorization code"><img loading="lazy" src="guide-images/authorization_code.png" alt="AliSync authorization callback showing the authorization code field and Copy code button."></button>
+                <figcaption>Copy and paste the authorization code. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step" id="guide-step-aliexpress-09">
+            <div class="guide-step-copy">
+              <h4>9. Test a supplier product</h4>
+              <ol>
+                <li>Open Fetch &amp; Import.</li>
+                <li>Paste a product URL or ID, click Fetch Products and check the result.</li>
+              </ol>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-aliexpress-10">
+            <div class="guide-step-copy">
+              <h4>10. Recover an expired connection</h4>
+              <ol>
+                <li>If authorization expires, use Reconnect AliExpress on the affected website.</li>
+                <li>Check your app credentials, authorize the correct account and enter a new code.</li>
+              </ol>
+              <p class="guide-note">Automatic renewal needs a valid refresh token. Reconnect if renewal fails.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Recover an expired connection"><img loading="lazy" src="guide-images/reconnectaliexpress.png" alt="Authenticate AliExpress dialog with App Key, App Secret, callback URL and authorization code fields."></button>
+                <figcaption>Recover an expired connection. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step" id="guide-step-shopify-09">
+            <div class="guide-step-copy">
+              <h4>11. Test Shopify</h4>
+              <ol>
+                <li>Select your store and import one test product.</li>
+                <li>Check its variants, prices and inventory in Shopify.</li>
+                <li>For Orders, sync a recent Shopify order.</li>
+              </ol>
+              <p class="guide-note">Older orders may need additional permissions.</p>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="tutorial-card guide-searchable" id="tutorial-plans">
+        <summary>04. Choose a plan and product access</summary>
+        <div class="tutorial-body">
+          <p>Each selected Shopify store has its own plan. Basic product access and full automation access are different.</p>
+          <article class="guide-step guide-step-split" id="guide-step-plans-01">
+            <div class="guide-step-copy">
+              <h4>1. Review the current plan cards</h4>
+              <ol>
+                <li>Select your store and open Plans &amp; Product Access.</li>
+                <li>Compare the current prices, product limits and features.</li>
+              </ol>
+              <p class="guide-note">Each Shopify store has its own plan.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Review the current plan cards"><img loading="lazy" src="guide-images/selectplan.png" alt="AliSync Plans and Product Access page comparing Free, Growth and Pro plans."></button>
+                <figcaption>Review the current plan cards. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-plans-02">
+            <div class="guide-step-copy">
+              <h4>2. Approve a plan or choose products</h4>
+              <ol>
+                <li>Choose a plan and complete Shopify approval when requested.</li>
+                <li>Return to AliSync and check Current plan.</li>
+                <li>On Growth, choose which products receive full access.</li>
+              </ol>
+              <p class="guide-note">A paid plan is not active until approval completes. Test-store prices may differ.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Approve a plan or choose products"><img loading="lazy" src="guide-images/selected_plan.png" alt="Shopify plan selection showing Pro marked Current on a development store."></button>
+                <figcaption>Approve a plan or choose products. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="tutorial-card guide-searchable" id="tutorial-import">
+        <summary>05. Fetch and import products</summary>
+        <div class="tutorial-body">
+          <p>A product ID identifies a listing; a SKU identifies one option combination, such as black / medium.</p>
+          <article class="guide-step guide-step-split" id="guide-step-import-01">
+            <div class="guide-step-copy">
+              <h4>1. Fetch a listing</h4>
+              <ol>
+                <li>Select your store and open Fetch &amp; Import.</li>
+                <li>Paste AliExpress product IDs or URLs, then click Fetch Products.</li>
+              </ol>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Fetch a listing"><img loading="lazy" src="guide-images/fetch_n_import.png" alt="Fetch and Import page showing multiple product IDs and three fetched product cards."></button>
+                <figcaption>Fetch a listing. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-import-02">
+            <div class="guide-step-copy">
+              <h4>2. Review before importing</h4>
+              <ol>
+                <li>Check the title, images, variants, stock and supplier prices.</li>
+              </ol>
+              <p class="guide-note">Sale prices already include the API discount. Welcome Deals may differ.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Review before importing"><img loading="lazy" src="guide-images/review_before_importing.png" alt="Fetched product card with the title, supplier price, variant count and rating highlighted."></button>
+                <figcaption>Review before importing. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-import-03">
+            <div class="guide-step-copy">
+              <h4>3. Import one product first</h4>
+              <ol>
+                <li>Click Import to Shopify on one product.</li>
+                <li>Wait for Imported before using Import All for reviewed products.</li>
+              </ol>
+              <p class="guide-note">Importing creates a listing; it does not buy the product.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Import one product first"><img loading="lazy" src="guide-images/imported_one_product.png" alt="Product card displaying Imported and a View in Shopify link."></button>
+                <figcaption>Import one product first. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-import-04">
+            <div class="guide-step-copy">
+              <h4>4. Confirm in both apps</h4>
+              <ol>
+                <li>Find the item in Imported Products and click View in Shopify.</li>
+                <li>Check variants, prices, inventory and publishing status.</li>
+              </ol>
+              <p class="guide-note">Search for an existing import before retrying.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Confirm in both apps"><img loading="lazy" src="guide-images/view_in_shopify1.png" alt="Imported Products list showing the View in Shopify row action."></button>
+                <figcaption>Confirm in both apps. Click image to enlarge.</figcaption>
+              </figure>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Confirm in both apps"><img loading="lazy" src="guide-images/view_in_shopify2.png" alt="Imported product in Shopify Admin with title, description, images and Draft status."></button>
+                <figcaption>2. Verify the listing in Shopify Admin, including its variants, prices and inventory. This example is a draft; review publishing settings before making it available. Click the screenshot to enlarge it.</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="tutorial-card guide-searchable" id="tutorial-edit">
+        <summary>06. Edit products and match variants</summary>
+        <div class="tutorial-body">
+          <p>Manage app imports under Imported Products. Existing Shopify products linked later are managed through Sync Old Products.</p>
+          <article class="guide-step guide-step-split" id="guide-step-edit-01">
+            <div class="guide-step-copy">
+              <h4>1. Edit the listing</h4>
+              <ol>
+                <li>In Imported Products, find the product and click Edit.</li>
+                <li>Update the required fields and click Save Changes.</li>
+                <li>Check the result in Shopify.</li>
+              </ol>
+              <p class="guide-note">Ali Sale Price (Base) is supplier cost before your adjustments.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Edit the listing"><img loading="lazy" src="guide-images/edit_product1.png" alt="Imported Products list with the edit buttons highlighted in the Actions column."></button>
+                <figcaption>Edit the listing. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step" id="guide-step-edit-02">
+            <div class="guide-step-copy">
+              <h4>2. Match each option</h4>
+              <ol>
+                <li>Open Map supplier variants in the editor.</li>
+                <li>Match each Shopify option to the exact supplier size, color and other options.</li>
+                <li>Save the mapping.</li>
+              </ol>
+              <p class="guide-note">Do not match by title or price alone.</p>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="tutorial-card guide-searchable" id="tutorial-pricing">
+        <summary>07. Price sync, adjustments and locks</summary>
+        <div class="tutorial-body">
+          <p>Markup changes your Shopify selling price. It does not change the amount AliExpress charges you.</p>
+          <article class="guide-step guide-step-split" id="guide-step-pricing-01">
+            <div class="guide-step-copy">
+              <h4>1. Apply an adjustment</h4>
+              <ol>
+                <li>Open Increase or Decrease Product Price.</li>
+                <li>Choose a fixed amount or percentage, enter + or - adjustment and click Apply.</li>
+              </ol>
+              <p class="guide-note">Requires full access. Replaces previous adjustments for unlocked variants.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Apply an adjustment"><img loading="lazy" src="guide-images/price_adjustment.png" alt="Increase or Decrease Product Price dialog with adjustment type, signed amount and Apply button."></button>
+                <figcaption>Apply an adjustment. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-pricing-02">
+            <div class="guide-step-copy">
+              <h4>2. Set individual prices and locks</h4>
+              <ol>
+                <li>Edit each variant price and enable its price lock if needed.</li>
+                <li>Click Save Changes and check Shopify.</li>
+              </ol>
+              <p class="guide-note">Locked prices are skipped during automatic price sync.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Set individual prices and locks"><img loading="lazy" src="guide-images/edit_varient.png" alt="Modify Product dialog with variant prices and individual adjustment buttons highlighted."></button>
+                <figcaption>Set individual prices and locks. Click image to enlarge.</figcaption>
+              </figure>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Set individual prices and locks"><img loading="lazy" src="guide-images/varient_price_lock.png" alt="Modify Product dialog with the variant Locks column highlighted and two price locks enabled."></button>
+                <figcaption>Review the price lock for each variant separately. The example highlights the lock controls and shows enabled price locks on the first two rows. Save your changes and verify the result in Shopify. Click the screenshot to enlarge it.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step" id="guide-step-pricing-03">
+            <div class="guide-step-copy">
+              <h4>3. Sync or apply in bulk</h4>
+              <ol>
+                <li>Use Sync Price for one product.</li>
+                <li>For Bulk Increase Price, select the intended products and check the selected count.</li>
+              </ol>
+              <p class="guide-note">Check full access and locks. Reconnect AliExpress if authorization fails.</p>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="tutorial-card guide-searchable" id="tutorial-stock">
+        <summary>08. Inventory and Awaiting Stock</summary>
+        <div class="tutorial-body">
+          <p>OOS means out of stock. Missing supplier stock data is not proof that stock is zero.</p>
+          <article class="guide-step" id="guide-step-stock-01">
+            <div class="guide-step-copy">
+              <h4>1. Inspect the queue</h4>
+              <ol>
+                <li>Open Awaiting Stock and expand a product to see its variants.</li>
+              </ol>
+              <p class="guide-note">Fully OOS: all known variants are out of stock. Partial OOS: only some are.</p>
+            </div>
+          </article>
+          <article class="guide-step" id="guide-step-stock-02">
+            <div class="guide-step-copy">
+              <h4>2. Retry and check inventory</h4>
+              <ol>
+                <li>Click Retry to check stock again.</li>
+                <li>For imported products, use inventory sync and check Shopify.</li>
+              </ol>
+              <p class="guide-note">Missing stock data does not mean zero stock. Allow background checks to finish.</p>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="tutorial-card guide-searchable" id="tutorial-mapping">
+        <summary>09. Sync Old Products</summary>
+        <div class="tutorial-body">
+          <p>Link an existing Shopify listing to its supplier without importing a duplicate.</p>
+          <article class="guide-step guide-step-split" id="guide-step-mapping-01">
+            <div class="guide-step-copy">
+              <h4>1. Add the supplier mapping</h4>
+              <ol>
+                <li>Open Sync Old Products for the correct store.</li>
+                <li>Enter the AliExpress product ID/URL and Shopify product ID/admin URL.</li>
+                <li>Click Add Mapping.</li>
+              </ol>
+              <p class="guide-note">This links an existing product without importing a duplicate.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Add the supplier mapping"><img loading="lazy" src="guide-images/sync_old_product.png" alt="Sync Old Products page with AliExpress and Shopify product fields and Add Mapping button."></button>
+                <figcaption>Add the supplier mapping. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-mapping-02">
+            <div class="guide-step-copy">
+              <h4>2. Match variants and sync</h4>
+              <ol>
+                <li>Open the mapping editor and match each exact supplier variant.</li>
+                <li>Save the mapping, choose your pricing rule and sync.</li>
+                <li>Check Shopify before syncing more products.</li>
+              </ol>
+              <p class="guide-note">Automation requires full product access.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Match variants and sync"><img loading="lazy" src="guide-images/match_old_varient.png" alt="Modify Mapping dialog showing Shopify variants paired with AliExpress variant dropdowns."></button>
+                <figcaption>Match variants and sync. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="tutorial-card guide-searchable" id="tutorial-suppliers">
+        <summary>10. Remap suppliers and handle dead listings</summary>
+        <div class="tutorial-body">
+          <p>A supplier warning may be temporary. Remapping changes the supplier listing while keeping the existing Shopify product.</p>
+          <article class="guide-step" id="guide-step-suppliers-01">
+            <div class="guide-step-copy">
+              <h4>1. Verify a listing warning</h4>
+              <ol>
+                <li>Open Dead Listings and click Scan or Verify.</li>
+                <li>Read the reason and check the supplier listing.</li>
+              </ol>
+              <p class="guide-note">An API error alone does not mean a product is permanently unavailable.</p>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-suppliers-02">
+            <div class="guide-step-copy">
+              <h4>2. Choose a replacement</h4>
+              <ol>
+                <li>Choose Remap to new AliExpress ID.</li>
+                <li>Enter the replacement product ID or URL and click Remap Listing.</li>
+              </ol>
+              <p class="guide-note">Your existing Shopify product is kept.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Choose a replacement"><img loading="lazy" src="guide-images/remap.png" alt="Remap to New AliExpress ID dialog showing the current ID, replacement listing field and Remap Listing button."></button>
+                <figcaption>Choose a replacement. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step" id="guide-step-suppliers-03">
+            <div class="guide-step-copy">
+              <h4>3. Verify the remap</h4>
+              <ol>
+                <li>Open Map supplier variants and match every replacement option.</li>
+                <li>Check prices, images and stock in Shopify.</li>
+              </ol>
+              <p class="guide-note">Replacement products may use different sizes and SKU IDs.</p>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="tutorial-card guide-searchable" id="tutorial-orders">
+        <summary>11. Orders and AliExpress purchasing</summary>
+        <div class="tutorial-body">
+          <p>Current Orders controls open the supplier website and copy individual address fields. They do not automatically place or pay for supplier orders.</p>
+          <article class="guide-step guide-step-split" id="guide-step-orders-01">
+            <div class="guide-step-copy">
+              <h4>1. Sync and find an order</h4>
+              <ol>
+                <li>Select your store, open Orders and click Sync Shopify orders.</li>
+                <li>Search or filter, then click View order.</li>
+              </ol>
+              <p class="guide-note">If sync fails, fix the reported connection or permission issue before retrying.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Sync and find an order"><img loading="lazy" src="guide-images/order.png" alt="AliSync Orders page showing Sync Shopify orders, filters and View order actions."></button>
+                <figcaption>Sync and find an order. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-orders-02">
+            <div class="guide-step-copy">
+              <h4>2. Open the correct supplier listing</h4>
+              <ol>
+                <li>Open the order and check its supplier mapping.</li>
+                <li>If needed, select the correct Ships from warehouse and click Verify supplier.</li>
+                <li>Click Open in AliExpress.</li>
+              </ol>
+              <p class="guide-note">If the link is missing, check this store&#39;s product mapping.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Open the correct supplier listing"><img loading="lazy" src="guide-images/check_order_in_ali.png" alt="Order details with Open in AliExpress and AliExpress orders links highlighted."></button>
+                <figcaption>Open the correct supplier listing. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-orders-03">
+            <div class="guide-step-copy">
+              <h4>3. Copy the address field by field</h4>
+              <ol>
+                <li>In Ship to, copy each address field separately.</li>
+                <li>Paste each value into the matching AliExpress checkout field.</li>
+                <li>Check the recipient, destination and phone country code.</li>
+              </ol>
+              <p class="guide-note">Opening the product does not transfer the address. Editing here does not update Shopify or an existing supplier order.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Copy the address field by field"><img loading="lazy" src="guide-images/copy_order_address.png" alt="Ship to panel with individual Copy buttons for recipient and address fields."></button>
+                <figcaption>Copy the address field by field. Click image to enlarge.</figcaption>
+              </figure>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Copy the address field by field"><img loading="lazy" src="guide-images/order2.png" alt="Order details showing supplier actions, Activity and the Ship to panel."></button>
+                <figcaption>The Ship to panel is beside the order activity and supplier actions. Use Edit if the saved address needs correcting; opening the product link does not transfer this address automatically. Click the screenshot to enlarge it.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step" id="guide-step-orders-04">
+            <div class="guide-step-copy">
+              <h4>4. Check offers and pay on AliExpress</h4>
+              <ol>
+                <li>On AliExpress, select the exact variant and quantity.</li>
+                <li>Check the account, address, shipping and final total before paying.</li>
+              </ol>
+              <p class="guide-note">Welcome Deals depend on eligibility. For testing, stop before placing or paying for an order; check for unpaid duplicates.</p>
+            </div>
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-orders-05">
+            <div class="guide-step-copy">
+              <h4>5. Link and refresh the purchase</h4>
+              <ol>
+                <li>Choose Link existing supplier order when available.</li>
+                <li>Enter its AliExpress order ID and confirm the item, quantity and recipient.</li>
+                <li>Use Refresh status after payment or shipping.</li>
+              </ol>
+              <p class="guide-note">Use the original connected AliExpress account. A paid Shopify order does not pay the supplier.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Link and refresh the purchase"><img loading="lazy" src="guide-images/oder_tracking.png" alt="Order Activity panel showing Shopify order received and supplier verification events."></button>
+                <figcaption>Link and refresh the purchase. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step" id="guide-step-orders-06">
+            <div class="guide-step-copy">
+              <h4>6. Send tracking and inspect reports</h4>
+              <ol>
+                <li>For shipped items, choose Send tracking to Shopify.</li>
+                <li>Review the customer-notification option before confirming.</li>
+                <li>Use Profit report for estimates or Refresh selected for chosen orders.</li>
+              </ol>
+              <p class="guide-note">Shipped is not delivered. Profit estimates may exclude fees and do not combine currencies.</p>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="tutorial-card guide-searchable" id="tutorial-notifications">
+        <summary>12. Notifications and daily checks</summary>
+        <div class="tutorial-body">
+          <p>Use Dashboard activity and alerts to decide what needs attention.</p>
+          <article class="guide-step" id="guide-step-notifications-01">
+            <div class="guide-step-copy">
+              <h4>1. Review recent changes</h4>
+              <ol>
+                <li>Check Dashboard sync activity and open Notifications or the bell.</li>
+                <li>Review price, stock and supplier alerts, then mark them as read.</li>
+              </ol>
+            </div>
+          </article>
+          <article class="guide-step" id="guide-step-notifications-02">
+            <div class="guide-step-copy">
+              <h4>2. Choose notification preferences</h4>
+              <ol>
+                <li>Open notification preferences and set your alert thresholds.</li>
+                <li>Review available automation options and save.</li>
+              </ol>
+              <p class="guide-note">Email alerts require server configuration.</p>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="tutorial-card guide-searchable" id="tutorial-settings">
+        <summary>13. Settings and multiple stores</summary>
+        <div class="tutorial-body">
+          <p>Check the store selector before every import, mapping, price update or order action.</p>
+          <article class="guide-step guide-step-split" id="guide-step-settings-01">
+            <div class="guide-step-copy">
+              <h4>1. Switch or reconnect</h4>
+              <ol>
+                <li>Choose your store from the top-right selector.</li>
+                <li>Use Reconnect Shopify or Reconnect AliExpress for the connection that needs attention.</li>
+              </ol>
+              <p class="guide-note">Plans are per store. Verify the connected AliExpress buying account.</p>
+            </div>
+            <div>
+              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Switch or reconnect"><img loading="lazy" src="guide-images/reconnectshopify.png" alt="Authenticate Shopify dialog with store, Client ID and Client Secret fields."></button>
+                <figcaption>Switch or reconnect. Click image to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="guide-step" id="guide-step-settings-02">
+            <div class="guide-step-copy">
+              <h4>2. Use maintenance tools carefully</h4>
+              <ol>
+                <li>Open Settings and choose the tool that matches your issue: stock scan, SKU backfill or inventory sync.</li>
+                <li>Read the result and wait for the work to finish.</li>
+              </ol>
+              <p class="guide-note">These tools do not repair expired connections. Avoid repeated clicks.</p>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="tutorial-card guide-searchable" id="tutorial-checklist">
+        <summary>Setup checklist</summary>
+        <div class="tutorial-body">
+          <p>Tick these as you complete setup. Progress lasts while this page is open.</p>
+          <div class="guide-checklist"><label><input type="checkbox" onchange="updateGuideChecklist()"><span>I can sign in to AliSync.</span></label><label><input type="checkbox" onchange="updateGuideChecklist()"><span>The correct Shopify store is selected.</span></label><label><input type="checkbox" onchange="updateGuideChecklist()"><span>Shopify connection and permissions are approved.</span></label><label><input type="checkbox" onchange="updateGuideChecklist()"><span>AliExpress app access is approved.</span></label><label><input type="checkbox" onchange="updateGuideChecklist()"><span>The callback matches and the intended AliExpress account is connected.</span></label><label><input type="checkbox" onchange="updateGuideChecklist()"><span>I selected a plan for this store.</span></label><label><input type="checkbox" onchange="updateGuideChecklist()"><span>One fetch and import succeeded.</span></label><label><input type="checkbox" onchange="updateGuideChecklist()"><span>I verified Shopify variants, prices and stock.</span></label></div>
+          <p id="guide-progress" role="status">0 of 8 complete. This is your manual checklist, not a connection test.</p>
+        </div>
+      </details>
+      <details class="tutorial-card guide-searchable" id="tutorial-glossary">
+        <summary>Credential glossary</summary>
+        <div class="tutorial-body">
+          <div class="guide-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Term</th>
+                  <th scope="col">Meaning</th>
+                  <th scope="col">Where to use it</th>
+                  <th scope="col">Security / expiry</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>API</td>
+                  <td>A connection for apps to exchange information.</td>
+                  <td>Supplied by the platform; nothing to paste.</td>
+                  <td>Not a secret. Access may require approval.</td>
+                </tr>
+                <tr>
+                  <td>API Key / App Key / Client ID</td>
+                  <td>An identifier for a developer app.</td>
+                  <td>Copy from app credentials into the matching AliSync key/ID field.</td>
+                  <td>Not a password. Changes if you replace the app.</td>
+                </tr>
+                <tr>
+                  <td>API Secret / App Secret / Client Secret</td>
+                  <td>A private credential proving app ownership.</td>
+                  <td>Copy from the same app into the matching AliSync secret field.</td>
+                  <td>Sensitive. Never publish or commit it. Update AliSync after rotation.</td>
+                </tr>
+                <tr>
+                  <td>Access token</td>
+                  <td>A temporary permission pass for an authorized account.</td>
+                  <td>AliSync obtains and stores it; no routine manual paste.</td>
+                  <td>Sensitive; expires or can be revoked. Reconnect when directed.</td>
+                </tr>
+                <tr>
+                  <td>Refresh token</td>
+                  <td>A credential that may renew an access pass.</td>
+                  <td>Returned by supported platform flows and stored on the backend.</td>
+                  <td>Sensitive; can expire or be revoked. Renewal is not guaranteed.</td>
+                </tr>
+                <tr>
+                  <td>Authorization code</td>
+                  <td>A one-time value returned after AliExpress approval.</td>
+                  <td>Copy only code from the callback into the AliSync code field.</td>
+                  <td>Sensitive, short-lived and single-use.</td>
+                </tr>
+                <tr>
+                  <td>Shopify store domain</td>
+                  <td>Your permanent Shopify store address.</td>
+                  <td>Copy the myshopify.com domain into Shopify store.</td>
+                  <td>Not secret. Do not substitute the storefront domain.</td>
+                </tr>
+                <tr>
+                  <td>Redirect / callback URL</td>
+                  <td>Where authorization returns after approval.</td>
+                  <td>Use the operator-confirmed URL in portal settings and AliSync.</td>
+                  <td>Not secret; must match exactly. Update after routing changes.</td>
+                </tr>
+                <tr>
+                  <td>Scopes / permissions</td>
+                  <td>The actions an app is allowed to perform.</td>
+                  <td>Configure in the app version; approve installation or update.</td>
+                  <td>Not secret. Changes can require release and merchant approval.</td>
+                </tr>
+                <tr>
+                  <td>Webhook</td>
+                  <td>A notification sent between apps when data changes.</td>
+                  <td>Configured by the operator; not a routine merchant input.</td>
+                  <td>Signing secrets are sensitive. Manual sync is separate.</td>
+                </tr>
+                <tr>
+                  <td>SKU / variant</td>
+                  <td>One product option combination.</td>
+                  <td>Match Shopify options to supplier options in the variant editor.</td>
+                  <td>Not secret. Cheapest does not mean the correct variant.</td>
+                </tr>
+                <tr>
+                  <td>Markup / margin</td>
+                  <td>Markup changes selling price; margin compares revenue and cost.</td>
+                  <td>Set markup in pricing tools; inspect estimates in order reports.</td>
+                  <td>Neither changes what AliExpress charges.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+      <details class="tutorial-card guide-searchable" id="tutorial-scopes">
+        <summary>Shopify permissions</summary>
+        <div class="tutorial-body">
+          <p>Use permissions required by the enabled features. Write permissions include their corresponding read permissions. Protected customer data approval is a separate requirement.</p>
+          <div class="guide-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Scope</th>
+                  <th scope="col">Why it is used</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>read_products / write_products</td>
+                  <td>Read and update product listings and prices.</td>
+                </tr>
+                <tr>
+                  <td>read_inventory / write_inventory</td>
+                  <td>Read and adjust inventory.</td>
+                </tr>
+                <tr>
+                  <td>read_locations</td>
+                  <td>Find the Shopify inventory location.</td>
+                </tr>
+                <tr>
+                  <td>read_orders</td>
+                  <td>Read recent Shopify orders.</td>
+                </tr>
+                <tr>
+                  <td>read_customers</td>
+                  <td>Read approved customer data for orders.</td>
+                </tr>
+                <tr>
+                  <td>read_merchant_managed_fulfillment_orders / write_merchant_managed_fulfillment_orders</td>
+                  <td>Read merchant-managed fulfillment work and send supported tracking updates.</td>
+                </tr>
+                <tr>
+                  <td>read_all_orders (optional)</td>
+                  <td>Older order access where authorized; not needed for a recent test order.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <a href="https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes" target="_blank" rel="noopener noreferrer">Official page ↗</a> <button type="button" class="btn btn-sm" data-copy="https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes" onclick="copyGuideValue(this)">Copy</button> <a href="https://shopify.dev/docs/apps/launch/protected-customer-data" target="_blank" rel="noopener noreferrer">Official page ↗</a> <button type="button" class="btn btn-sm" data-copy="https://shopify.dev/docs/apps/launch/protected-customer-data" onclick="copyGuideValue(this)">Copy</button></div>
+      </details>
+      <details class="tutorial-card guide-searchable" id="tutorial-faq">
+        <summary>Troubleshooting &amp; FAQ</summary>
+        <div class="tutorial-body">
+          <details>
+            <summary>IllegalAccessToken</summary>
+            <p>Reconnect AliExpress on the failing environment. Approve the intended account and retry one fetch. Same App Key/Secret does not mean the server token is valid.</p>
+          </details>
+          <details>
+            <summary>Missing Shopify permissions</summary>
+            <p>Add the named scopes to the correct app version, release, approve the update on the store, then reconnect. The operator must align backend requirements too.</p>
+          </details>
+          <details>
+            <summary>shop_not_permitted</summary>
+            <p>The manual credential flow requires the same Shopify organization. For another merchant use the supported installed-app flow, not borrowed credentials.</p>
+          </details>
+          <details>
+            <summary>Callback mismatch or rejected code</summary>
+            <p>Compare the exact callback including HTTPS and /app versus /api. Restart authorization for a fresh code. Ask the operator if the URL is unknown.</p>
+          </details>
+          <details>
+            <summary>AliExpress InsufficientPermission</summary>
+            <p>Identify the rejected API method and request access through the official portal. Reconnection does not grant unapproved APIs.</p>
+          </details>
+          <details>
+            <summary>Why is the website price lower?</summary>
+            <p>Extra coupons, Welcome Deals and account offers may not be exposed by the API. Compare the same SKU, quantity and address at website checkout. No manual field can force a lower AliExpress charge.</p>
+          </details>
+          <details>
+            <summary>Empty orders or sync cooldown</summary>
+            <p>Check store, filters, recent dates, order scopes and protected data access. Correct the error then wait for the retry time.</p>
+          </details>
+          <details>
+            <summary>No Open in AliExpress button</summary>
+            <p>The item needs a known supplier ID or unique mapping in this store. Compare Shopify product IDs. Ask the operator to check deployment if only live fails.</p>
+          </details>
+          <details>
+            <summary>Error: [object Object] or Not Found</summary>
+            <p>Ask the operator to inspect error rendering or API routing. Share only the failed request Response; omit headers, tokens, cookies and customer data.</p>
+          </details>
+          <details>
+            <summary>Price update fails or appears unchanged</summary>
+            <p>Check Full access, supplier authorization, Shopify write permission and price locks. Verify the correct variant in Shopify.</p>
+          </details>
+          <details>
+            <summary>Do I paste a Shopify token?</summary>
+            <p>Not in this manual Client ID/Secret flow. AliSync requests it on the backend. Legacy admin-created apps use a different setup.</p>
+          </details>
+          <details>
+            <summary>Is customer payment supplier payment?</summary>
+            <p>No. Shopify customer payment and AliExpress supplier payment are separate. Refresh status after a supplier payment; do not purchase twice.</p>
+          </details>
+          <details>
+            <summary>Can anyone get immediate API access?</summary>
+            <p>No. Developer approval, account eligibility and API-package approval may be required. Do not select an unrelated app type when your requested type is unavailable.</p>
+          </details>
+        </div>
+      </details>
+      <details class="tutorial-card guide-searchable" id="tutorial-reference">
+        <summary>Examples &amp; official links</summary>
+        <div class="tutorial-body">
+          <p>Examples contain no real credentials. Never paste secrets into screenshots or support messages.</p>
+          <div class="guide-copy-row">
+            <div><strong>Store domain</strong><br><code>your-store.myshopify.com</code></div>
+            <button type="button" class="btn btn-sm" data-copy="your-store.myshopify.com" onclick="copyGuideValue(this)">Copy</button></div>
+          <div class="guide-copy-row">
+            <div><strong>App name</strong><br><code>AliSync store connection</code></div>
+            <button type="button" class="btn btn-sm" data-copy="AliSync store connection" onclick="copyGuideValue(this)">Copy</button></div>
+          <div class="guide-copy-row">
+            <div><strong>Scope example</strong><br><code>read_products,write_products,read_inventory,write_inventory,read_locations,read_orders,read_customers,read_merchant_managed_fulfillment_orders,write_merchant_managed_fulfillment_orders</code></div>
+            <button type="button" class="btn btn-sm" data-copy="read_products,write_products,read_inventory,write_inventory,read_locations,read_orders,read_customers,read_merchant_managed_fulfillment_orders,write_merchant_managed_fulfillment_orders" onclick="copyGuideValue(this)">Copy</button></div>
+          <h4>Official references</h4>
+          <div class="guide-copy-row"><a href="https://admin.shopify.com/" target="_blank" rel="noopener noreferrer">https://admin.shopify.com/</a><button type="button" class="btn btn-sm" data-copy="https://admin.shopify.com/" onclick="copyGuideValue(this)">Copy</button></div>
+          <div class="guide-copy-row"><a href="https://dev.shopify.com/" target="_blank" rel="noopener noreferrer">https://dev.shopify.com/</a><button type="button" class="btn btn-sm" data-copy="https://dev.shopify.com/" onclick="copyGuideValue(this)">Copy</button></div>
+          <div class="guide-copy-row"><a href="https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard" target="_blank" rel="noopener noreferrer">https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard</a><button type="button" class="btn btn-sm" data-copy="https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard" onclick="copyGuideValue(this)">Copy</button></div>
+          <div class="guide-copy-row"><a href="https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant" target="_blank" rel="noopener noreferrer">https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant</a><button type="button" class="btn btn-sm" data-copy="https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant" onclick="copyGuideValue(this)">Copy</button></div>
+          <div class="guide-copy-row"><a href="https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes" target="_blank" rel="noopener noreferrer">https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes</a><button type="button" class="btn btn-sm" data-copy="https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes" onclick="copyGuideValue(this)">Copy</button></div>
+          <div class="guide-copy-row"><a href="https://shopify.dev/docs/apps/launch/protected-customer-data" target="_blank" rel="noopener noreferrer">https://shopify.dev/docs/apps/launch/protected-customer-data</a><button type="button" class="btn btn-sm" data-copy="https://shopify.dev/docs/apps/launch/protected-customer-data" onclick="copyGuideValue(this)">Copy</button></div>
+          <div class="guide-copy-row"><a href="https://shopify.dev/docs/apps/build/authentication-authorization/manage-credentials" target="_blank" rel="noopener noreferrer">https://shopify.dev/docs/apps/build/authentication-authorization/manage-credentials</a><button type="button" class="btn btn-sm" data-copy="https://shopify.dev/docs/apps/build/authentication-authorization/manage-credentials" onclick="copyGuideValue(this)">Copy</button></div>
+          <div class="guide-copy-row"><a href="https://shopify.dev/docs/apps/build/authentication-authorization" target="_blank" rel="noopener noreferrer">https://shopify.dev/docs/apps/build/authentication-authorization</a><button type="button" class="btn btn-sm" data-copy="https://shopify.dev/docs/apps/build/authentication-authorization" onclick="copyGuideValue(this)">Copy</button></div>
+          <div class="guide-copy-row"><a href="https://openservice.aliexpress.com/" target="_blank" rel="noopener noreferrer">https://openservice.aliexpress.com/</a><button type="button" class="btn btn-sm" data-copy="https://openservice.aliexpress.com/" onclick="copyGuideValue(this)">Copy</button></div>
+        </div>
+      </details>
+    </div>
+  </div>
+  <dialog id="guide-image-dialog" aria-label="Guide screenshot"><button type="button" class="btn" onclick="this.closest('dialog').close()">Close screenshot</button><img alt=""></dialog>
+</div>

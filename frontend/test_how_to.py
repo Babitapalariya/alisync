@@ -8,9 +8,9 @@ page = re.search(r'<div class="page" id="pg-how-to-use">[\s\S]*?(?=<div class="p
 styles = '\n'.join(re.findall(r'<style[^>]*>[\s\S]*?</style>', source))
 jump = re.search(r'function jumpToTutorial\(id\)\{[\s\S]*?\n  \}', source).group()
 behavior = (root / 'how-to-use.js').read_text(encoding='utf-8')
-data = json.loads((root / 'how-to-use.json').read_text(encoding='utf-8'))
-assert len(re.findall(r'class="guide-step(?: |")', page)) == sum(len(s['steps']) for s in data['sections'])
-assert all('tutorial-' + s['id'] in page for s in data['sections'])
+template = (root / 'how-to-use.html').read_text(encoding='utf-8')
+assert len(re.findall(r'class="guide-step(?: |")', page)) == len(re.findall(r'class="guide-step(?: |")', template))
+assert re.findall(r'id="([^"]+)"', page) == re.findall(r'id="([^"]+)"', template)
 assert len(re.findall(r'id="([^"]+)"', page)) == len(set(re.findall(r'id="([^"]+)"', page)))
 test = '''
 const checks=[];

@@ -171,7 +171,7 @@
             },
             {
               "title": "Name your app",
-              "text": "Enter any app name you prefer (AliSync is just an example). App URL cannot be blank. If you have no app URL, use https://shopify.dev/apps/default-app-home for this non-embedded manual connection. Uncheck Embed app in Shopify admin, then select permissions below before creating the app.",
+              "text": "Enter any app name you prefer (AliSync is just an example). App URL cannot be blank. If you have no app URL, use https://shopify.dev/apps/default-app-home for this non-embedded manual connection. Check Embed app in Shopify admin, then select permissions below before creating the app.",
               "screenshot": {
                 "src": "guide-images/create_an_app1.png",
                 "alt": "Shopify Create an app form highlighting required App name and App URL fields.",
