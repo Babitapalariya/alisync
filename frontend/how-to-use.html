@@ -160,7 +160,7 @@
             <div class="guide-step-split">
               <div class="guide-step-copy">
                 <h5>Name your app</h5>
-                <p>Enter any app name you prefer (AliSync is just an example). App URL cannot be blank. If you have no app URL, use <a href="https://shopify.dev/apps/default-app-home" target="_blank" rel="noopener noreferrer">https://shopify.dev/apps/default-app-home</a> for this non-embedded manual connection. Check Embed app in Shopify admin, then select permissions below before creating the app.</p>
+                <p>Enter any app name you prefer (AliSync is just an example). App URL cannot be blank. If you have no app URL, use <a href="https://shopify.dev/apps/default-app-home" target="_blank" rel="noopener noreferrer">https://shopify.dev/apps/default-app-home</a> as the App URL. Check <strong>Embed app in Shopify admin</strong>. Stay on this page and scroll down to select the API permissions before creating the app.</p>
               </div>
               <div>
                 <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Name your app"><img loading="lazy" src="guide-images/create_an_app1.png" alt="Shopify Create an app form highlighting required App name and App URL fields."></button>
@@ -170,8 +170,13 @@
             </div>
             <div class="guide-step-split">
               <div class="guide-step-copy">
-                <h5>Select scopes</h5>
-                <p>On the same Create an app page, scroll to API access &gt; Scopes. Click Select from list to open the permissions window.</p>
+                <h5>Scroll down to API access and open the scopes list</h5>
+                <ol>
+                  <li>After entering your app name and App URL, scroll down on the same <strong>Create an app</strong> page.</li>
+                  <li>Find the <strong>API access</strong> section, then locate <strong>Scopes</strong>.</li>
+                  <li>Click <strong>Select from list</strong> beside Scopes. The <strong>Select scopes</strong> window opens over the form.</li>
+                  <li>Use <strong>Search for scopes</strong> or scroll inside this window to find each group shown below. Keep the window open until you have selected all required permissions.</li>
+                </ol>
               </div>
               <div>
                 <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Select scopes"><img loading="lazy" src="guide-images/click_on_select_scop.png" alt="Create an app page highlighting Select from list under API access and Scopes."></button>
@@ -181,8 +186,8 @@
             </div>
             <div class="guide-step-split">
               <div class="guide-step-copy">
-                <h5>Select permissions and create the app</h5>
-                <p>Search and select the permissions listed here. Click Done to return to the form, then click Create app at the top-right. For an existing app, release the updated version and approve the permission update on your store.</p>
+                <h5>Review the permissions to select</h5>
+                <p>Select the permissions listed below, following the screenshot walkthrough that comes next. When searching, clear the previous search before looking for the next group. For an existing app, release the updated version and approve the permission update on your store.</p>
                 <div class="guide-permissions">
                   <h5>Permissions to enable</h5>
                   <ul>
@@ -202,13 +207,77 @@
                 </figure>
               </div>
             </div>
+            <div class="guide-step-split" id="shopify-scopes-customer">
+              <div class="guide-step-copy">
+                <h5>Select Customer permissions</h5>
+                <p>In the <strong>Select scopes</strong> window, search for <strong>Customer</strong> or scroll to that group. Select <code>read_customers</code> for the customer details used by orders. The screenshot also shows <code>write_customers</code> selected; that additional permission is not in the required list above. Keep the window open and continue to Inventory.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Select Customer permissions"><img loading="lazy" src="guide-images/select_scope1.png" alt="Select scopes window showing read_customers and write_customers checked under Customer."></button>
+                  <figcaption>Select Customer permissions. Click image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step-split" id="shopify-scopes-inventory">
+              <div class="guide-step-copy">
+                <h5>Select Inventory permissions</h5>
+                <p>Clear the search and find <strong>Inventory</strong>. Select <code>read_inventory</code> and <code>write_inventory</code>. These are the Inventory permissions, above the separate Inventory Counts group. Keep your selections and continue to Locations.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Select Inventory permissions"><img loading="lazy" src="guide-images/select_scope_2.png" alt="Select scopes window showing write_inventory and read_inventory checked under Inventory."></button>
+                  <figcaption>Select Inventory permissions. Click image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step-split" id="shopify-scopes-locations">
+              <div class="guide-step-copy">
+                <h5>Select Locations permissions</h5>
+                <p>Find <strong>Locations</strong> and select <code>read_locations</code>. The screenshot also shows <code>write_locations</code> selected; that additional permission is not in the required list above. Continue in the same window to Merchant Managed Fulfillment.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Select Locations permissions"><img loading="lazy" src="guide-images/select_scope_3.png" alt="Select scopes window showing write_locations and read_locations checked under Locations."></button>
+                  <figcaption>Select Locations permissions. Click image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step-split" id="shopify-scopes-fulfillment">
+              <div class="guide-step-copy">
+                <h5>Select Merchant Managed Fulfillment permissions</h5>
+                <p>Find <strong>Merchant Managed Fulfillment</strong>. Select <code>read_merchant_managed_fulfillment_orders</code> and <code>write_merchant_managed_fulfillment_orders</code>. Keep the window open and continue to Orders and Products.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Select Merchant Managed Fulfillment permissions"><img loading="lazy" src="guide-images/select_scope_4.png" alt="Select scopes window showing both Merchant Managed Fulfillment permissions checked."></button>
+                  <figcaption>Select Merchant Managed Fulfillment permissions. Click image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step-split" id="shopify-scopes-orders-products">
+              <div class="guide-step-copy">
+                <h5>Select Orders and Products, then click Done</h5>
+                <p>Find <strong>Orders</strong> and select <code>read_orders</code>. The screenshot also shows <code>write_orders</code> selected; that additional permission is not in the required list above. Next, find <strong>Products</strong> and select <code>read_products</code> and <code>write_products</code>. Review your selections across all five screenshots, then click <strong>Done</strong> at the bottom-right of the window. The window closes and you return to the Create an app form.</p>
+              </div>
+              <div>
+                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Select Orders and Products, then click Done"><img loading="lazy" src="guide-images/select_scope5.png" alt="Select scopes window showing Orders and Products permissions, with an arrow pointing to Done."></button>
+                  <figcaption>Select Orders and Products, then click Done. Click image to enlarge.</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step-copy" id="shopify-submit-create-app">
+              <h5>Return to the form and create your app</h5>
+              <ol>
+                <li>After clicking <strong>Done</strong>, check that your selected scopes appear in the <strong>API access &gt; Scopes</strong> field.</li>
+                <li>Scroll back to the top of the <strong>Create an app</strong> page. Review the app name and App URL you entered.</li>
+                <li>Click <strong>Create app</strong> at the top-right. Wait for Shopify to finish creating the app and open its dashboard.</li>
+                <li>In the new app dashboard, open <strong>Versions</strong> from the app menu, then click <strong>Create version</strong>. Continue with the version settings in the next step. If Shopify opens the version form directly, continue there.</li>
+              </ol>
+            </div>
           </article>
           <article class="guide-step guide-step-split" id="guide-step-shopify-03">
             <div class="guide-step-copy">
               <h4>4. Configure an app version</h4>
               <ol>
-                <li>Click Versions &gt; Create version, unless the version form is already open.</li>
-                <li>App URL cannot be blank. Use <a href="https://alisync.retradviews.com/" target="_blank" rel="noopener noreferrer">https://alisync.retradviews.com/</a> for AliSync, or <a href="https://shopify.dev/apps/default-app-home" target="_blank" rel="noopener noreferrer">https://shopify.dev/apps/default-app-home</a> if you have no app URL. Uncheck Embed app in Shopify admin for this standalone manual connection.</li>
+                <li>From your newly created app dashboard, click <strong>Versions</strong> in the app menu, then <strong>Create version</strong> at the top-right. If the version form is already open, continue below.</li>
+                <li>App URL cannot be blank. Use <a href="https://alisync.retradviews.com/" target="_blank" rel="noopener noreferrer">https://alisync.retradviews.com/</a> for AliSync, or <a href="https://shopify.dev/apps/default-app-home" target="_blank" rel="noopener noreferrer">https://shopify.dev/apps/default-app-home</a> if you have no app URL. Keep <strong>Embed app in Shopify admin</strong> checked, as selected when creating the app.</li>
                 <li>Choose the latest stable Webhooks API version.</li>
                 <li>For this manual credentials method, leave Redirect URLs empty and Use legacy install flow unchecked. Use the permissions listed in the Select scopes flow above.</li>
               </ol>
@@ -216,7 +285,7 @@
             </div>
             <div>
               <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Configure an app version"><img loading="lazy" src="guide-images/shopify_app_create_version.png" alt="Shopify Dev Dashboard Versions page with Create version highlighted in the top-right corner."></button>
-                <figcaption>Configure an app version. Click image to enlarge.</figcaption>
+                <figcaption>Open Versions, then click Create version at the top-right. Click image to enlarge.</figcaption>
               </figure>
             </div>
           </article>
