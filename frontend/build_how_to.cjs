@@ -4,6 +4,14 @@ const path = require('node:path');
 const root = __dirname;
 const data = JSON.parse(fs.readFileSync(path.join(root, 'how-to-use.json'), 'utf8'));
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Link explicit website URLs while keeping all authored text HTML-escaped.
+function linkedText(value) {
+  return String(value ?? '').split(/(https:\/\/[^\s<>"']+)/g).map(part => {
+    if (!part.startsWith('https://')) return esc(part);
+    const url = part.replace(/[.,;:!?)}\]]+$/, '');
+    return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(url)}</a>${esc(part.slice(url.length))}`;
+  }).join('');
+}
 const ids = new Set();
 function identifier(id) { if (!/^[a-z0-9-]+$/.test(id) || ids.has(id)) throw Error(`Invalid/duplicate ID: ${id}`); ids.add(id); return id; }
 for (const url of Object.values(data.links)) if (!url.startsWith('https://')) throw Error('Official links must use HTTPS');
@@ -27,13 +35,13 @@ function screenshot(step) {
 }
 function stepHTML(step, index) {
   identifier(step.id);
-  if (step.panels) return `<article class="guide-step" id="guide-step-${step.id}"><h4>${index + 1}. ${esc(step.title)}</h4>${step.panels.map(panel=>`<div class="guide-step-split"><div class="guide-step-copy"><h5>${esc(panel.title)}</h5><p>${esc(panel.text)}</p></div><div>${screenshot({title:panel.title,screenshot:panel.screenshot})}</div></div>`).join('')}</article>`;
+  if (step.panels) return `<article class="guide-step" id="guide-step-${step.id}"><h4>${index + 1}. ${esc(step.title)}</h4>${step.panels.map(panel=>`<div class="guide-step-split"><div class="guide-step-copy"><h5>${esc(panel.title)}</h5><p>${linkedText(panel.text)}</p>${panel.permissions ? `<div class="guide-permissions"><h5>Permissions to enable</h5><ul>${panel.permissions.map(([names,purpose])=>`<li><code>${esc(names)}</code><br>${esc(purpose)}</li>`).join('')}</ul></div>` : ''}${panel.tip ? `<p class="guide-note">${linkedText(panel.tip)}</p>` : ''}</div><div>${screenshot({title:panel.title,screenshot:panel.screenshot})}</div></div>`).join('')}</article>`;
   if (step.checklistOnly) return `<article class="guide-step" id="guide-step-${step.id}">${screenshot(step)}</article>`;
   if (step.compact || step.visual) {
     const media = screenshot(step);
-    return `<article class="guide-step${media ? ' guide-step-split' : ''}" id="guide-step-${step.id}"><div class="guide-step-copy"><h4>${step.visual ? `${index + 1}. ` : ''}${esc(step.title)}</h4>${step.instructions ? `<ol>${step.instructions.map(item=>`<li>${esc(item)}</li>`).join('')}</ol>` : `<p>${esc(step.action)}</p>`}${step.permissions ? `<div class="guide-permissions"><h5>Permissions to enable</h5><ul>${step.permissions.map(([names, purpose])=>`<li><code>${esc(names)}</code><br>${esc(purpose)}</li>`).join('')}</ul></div>` : ''}${step.tip ? `<p class="guide-note">${esc(step.tip)}</p>` : ''}${step.next ? `<p>${esc(step.next)}</p>` : ''}</div>${media ? `<div>${media}</div>` : ''}</article>`;
+    return `<article class="guide-step${media ? ' guide-step-split' : ''}" id="guide-step-${step.id}"><div class="guide-step-copy"><h4>${step.visual ? `${index + 1}. ` : ''}${esc(step.title)}</h4>${step.instructions ? `<ol>${step.instructions.map(item=>`<li>${linkedText(item)}</li>`).join('')}</ol>` : `<p>${linkedText(step.action)}</p>`}${step.permissions ? `<div class="guide-permissions"><h5>Permissions to enable</h5><ul>${step.permissions.map(([names, purpose])=>`<li><code>${esc(names)}</code><br>${esc(purpose)}</li>`).join('')}</ul></div>` : ''}${step.tip ? `<p class="guide-note">${linkedText(step.tip)}</p>` : ''}${step.next ? `<p>${linkedText(step.next)}</p>` : ''}</div>${media ? `<div>${media}</div>` : ''}</article>`;
   }
-  return `<article class="guide-step" id="guide-step-${step.id}"><h4>${index + 1}. ${esc(step.title)} <span class="guide-tag">${step.optional ? 'Optional' : 'Required for this flow'}</span></h4><dl><dt>Where</dt><dd>${esc(step.page)} ${step.source ? link(step.source) : ''}</dd><dt>What to do</dt><dd>${esc(step.action)}</dd><dt>Enter / copy</dt><dd>${esc(step.fields)}</dd><dt>Success looks like</dt><dd>${esc(step.result)}</dd><dt>Next</dt><dd>${esc(step.next)}</dd></dl>${step.note ? `<p class="guide-note">${esc(step.note)}</p>` : ''}${screenshot(step)}</article>`;
+  return `<article class="guide-step" id="guide-step-${step.id}"><h4>${index + 1}. ${esc(step.title)} <span class="guide-tag">${step.optional ? 'Optional' : 'Required for this flow'}</span></h4><dl><dt>Where</dt><dd>${linkedText(step.page)} ${step.source ? link(step.source) : ''}</dd><dt>What to do</dt><dd>${linkedText(step.action)}</dd><dt>Enter / copy</dt><dd>${linkedText(step.fields)}</dd><dt>Success looks like</dt><dd>${linkedText(step.result)}</dd><dt>Next</dt><dd>${linkedText(step.next)}</dd></dl>${step.note ? `<p class="guide-note">${linkedText(step.note)}</p>` : ''}${screenshot(step)}</article>`;
 }
 const card = (id, title, body, open = false) => `<details class="tutorial-card guide-searchable" id="tutorial-${id}"${open ? ' open' : ''}><summary>${esc(title)}</summary><div class="tutorial-body">${body}</div></details>`;
 const table = (heads, rows) => `<div class="guide-table-wrap"><table><thead><tr>${heads.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;

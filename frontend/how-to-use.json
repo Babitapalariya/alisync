@@ -138,7 +138,7 @@
           "page": "Shopify Dev Dashboard → Apps",
           "source": "shopify_create",
           "action": "Open the Dev Dashboard in the organization that owns your store. Choose Create app → Start from Dev Dashboard, enter a recognizable app name, then Create.",
-          "fields": "Example name: AliSync store connection. This is not a secret.",
+          "fields": "Use any recognizable app name; AliSync is only an example.",
           "result": "The app configuration opens.",
           "note": "If app creation is unavailable, ask the organization owner for access. Legacy “reveal Admin API token once” tutorials do not describe this flow.",
           "optional": false,
@@ -146,10 +146,9 @@
           "screenshot": null,
           "visual": true,
           "instructions": [
-            "Click Apps in the left menu.",
-            "Click Create app in the top-right corner.",
-            "Select Start from Dev Dashboard.",
-            "Enter AliSync as the app name and click Create."
+            "Click Apps > Create app.",
+            "Choose Start from Dev Dashboard if shown.",
+            "Enter any app name and a non-empty App URL, then complete the configuration below."
           ],
           "panels": [
             {
@@ -172,12 +171,57 @@
             },
             {
               "title": "Name your app",
-              "text": "Enter AliSync as the app name and click Create. The app configuration opens; continue to Versions below.",
+              "text": "Enter any app name you prefer (AliSync is just an example). App URL cannot be blank. If you have no app URL, use https://shopify.dev/apps/default-app-home for this non-embedded manual connection. Uncheck Embed app in Shopify admin, then select permissions below before creating the app.",
               "screenshot": {
-                "src": "guide-images/create_an_app.png",
-                "alt": "Name your app in Shopify.",
-                "caption": "Name your app. Click the image to enlarge."
+                "src": "guide-images/create_an_app1.png",
+                "alt": "Shopify Create an app form highlighting required App name and App URL fields.",
+                "caption": "Choose your own app name and enter an App URL. Click image to enlarge."
               }
+            },
+            {
+              "title": "Select scopes",
+              "text": "On the same Create an app page, scroll to API access > Scopes. Click Select from list to open the permissions window.",
+              "screenshot": {
+                "src": "guide-images/click_on_select_scop.png",
+                "alt": "Create an app page highlighting Select from list under API access and Scopes.",
+                "caption": "Click Select from list. Click image to enlarge."
+              }
+            },
+            {
+              "title": "Select permissions and create the app",
+              "text": "Search and select the permissions listed here. Click Done to return to the form, then click Create app at the top-right. For an existing app, release the updated version and approve the permission update on your store.",
+              "screenshot": {
+                "src": "guide-images/select_multiple_scope.png",
+                "alt": "Select scopes dialog with permission checkboxes, search and the Done button highlighted.",
+                "caption": "Select the required scopes, click Done, then Create app. Click image to enlarge."
+              },
+              "permissions": [
+                [
+                  "read_products, write_products",
+                  "View/import products and update prices."
+                ],
+                [
+                  "read_inventory, write_inventory",
+                  "Read and update product stock."
+                ],
+                [
+                  "read_locations",
+                  "Find your store inventory location."
+                ],
+                [
+                  "read_orders",
+                  "Sync recent Shopify orders."
+                ],
+                [
+                  "read_customers",
+                  "Read approved customer details for orders."
+                ],
+                [
+                  "read_merchant_managed_fulfillment_orders, write_merchant_managed_fulfillment_orders",
+                  "Read fulfillment orders and send supported tracking updates."
+                ]
+              ],
+              "tip": "Write access includes matching read access. read_all_orders is optional for orders older than 60 days and needs approval. Customer data may need separate approval. write_publications is only needed if your installation manages sales-channel publishing; it is not required by the current integration."
             }
           ]
         },
@@ -195,57 +239,12 @@
           },
           "instructions": [
             "Click Versions > Create version, unless the version form is already open.",
-            "Set App URL to https://alisync.retradviews.com/. For this standalone manual connection, uncheck Embed app in Shopify admin.",
+            "App URL cannot be blank. Use https://alisync.retradviews.com/ for AliSync, or https://shopify.dev/apps/default-app-home if you have no app URL. Uncheck Embed app in Shopify admin for this standalone manual connection.",
             "Choose the latest stable Webhooks API version.",
-            "For this manual credentials method, leave Redirect URLs empty and Use legacy install flow unchecked. Continue to Scopes below."
+            "For this manual credentials method, leave Redirect URLs empty and Use legacy install flow unchecked. Use the permissions listed in the Select scopes flow above."
           ],
           "tip": "These settings are for your own app and store in the same organization. Keep the existing configuration for an embedded AliSync App Store installation.",
           "visual": true
-        },
-        {
-          "id": "shopify-04",
-          "title": "Choose the required permissions",
-          "page": "App version → access settings",
-          "source": "shopify_scopes",
-          "optional": false,
-          "next": "Next: release this version and install it on your store.",
-          "screenshot": {
-            "src": "guide-images/shopifypermission.png",
-            "alt": "Shopify Select scopes dialog with read_inventory and write_inventory selected.",
-            "caption": "Choose the required permissions. Click image to enlarge."
-          },
-          "instructions": [
-            "In the version form, find Scopes and click Select scopes. The permissions window opens.",
-            "Search for each permission listed below and select it. Click Done when finished to return to the version form."
-          ],
-          "tip": "Write access includes matching read access. read_all_orders is optional for orders older than 60 days and needs approval. Customer data may need separate approval. write_publications is only needed if your installation manages sales-channel publishing; it is not required by the current integration.",
-          "visual": true,
-          "permissions": [
-            [
-              "read_products, write_products",
-              "View/import products and update prices."
-            ],
-            [
-              "read_inventory, write_inventory",
-              "Read and update product stock."
-            ],
-            [
-              "read_locations",
-              "Find your store inventory location."
-            ],
-            [
-              "read_orders",
-              "Sync recent Shopify orders."
-            ],
-            [
-              "read_customers",
-              "Read approved customer details for orders."
-            ],
-            [
-              "read_merchant_managed_fulfillment_orders, write_merchant_managed_fulfillment_orders",
-              "Read fulfillment orders and send supported tracking updates."
-            ]
-          ]
         },
         {
           "id": "shopify-05",
@@ -329,7 +328,7 @@
             "caption": "Register or sign in. Click image to enlarge."
           },
           "instructions": [
-            "Open openservice.aliexpress.com and sign in.",
+            "Open https://openservice.aliexpress.com/ and sign in.",
             "Complete any developer registration checks requested."
           ],
           "tip": "Use the AliExpress account you intend to connect.",
@@ -346,7 +345,7 @@
           "panels": [
             {
               "title": "1. Open App Console",
-              "text": "Sign in to your AliExpress Partner account at openservice.aliexpress.com, then open App Console.",
+              "text": "Sign in to your AliExpress Partner account at https://openservice.aliexpress.com/, then open App Console.",
               "screenshot": {
                 "src": "guide-images/aliespress_create_app_1.png",
                 "alt": "AliExpress Open Platform home with App Console menu highlighted.",

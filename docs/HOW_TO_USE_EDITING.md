@@ -13,10 +13,9 @@ Screenshot slots without a source are omitted from the public guide; the step in
 | Start here | guide-step-start-04 | sections[0].steps[3].screenshot.src | 3. Connect your accounts |
 | Connect Shopify | guide-step-shopify-01 | sections[1].steps[0].screenshot.src | Save your Shopify store domain |
 | Connect Shopify | guide-step-shopify-03 | sections[1].steps[3].screenshot.src | Configure an app version |
-| Connect Shopify | guide-step-shopify-04 | sections[1].steps[4].screenshot.src | Choose the required permissions |
-| Connect Shopify | guide-step-shopify-05 | sections[1].steps[5].screenshot.src | Release and install |
-| Connect Shopify | guide-step-shopify-06 | sections[1].steps[6].screenshot.src | Copy the app credentials |
-| Connect Shopify | guide-step-shopify-07 | sections[1].steps[7].screenshot.src | Save and authenticate |
+| Connect Shopify | guide-step-shopify-05 | sections[1].steps[4].screenshot.src | Release and install |
+| Connect Shopify | guide-step-shopify-06 | sections[1].steps[5].screenshot.src | Copy the app credentials |
+| Connect Shopify | guide-step-shopify-07 | sections[1].steps[6].screenshot.src | Save and authenticate |
 | Connect AliExpress | guide-step-aliexpress-01 | sections[2].steps[0].screenshot.src | Register or sign in |
 | Connect AliExpress | guide-step-aliexpress-03 | sections[2].steps[2].screenshot.src | Review API access |
 | Connect AliExpress | guide-step-aliexpress-04 | sections[2].steps[3].screenshot.src | Find App Key and App Secret |
@@ -59,7 +58,7 @@ Screenshot slots without a source are omitted from the public guide; the step in
 ## Structure
 
 - Start here (4 steps)
-- Connect Shopify (8 steps)
+- Connect Shopify (7 steps)
 - Connect AliExpress (11 steps)
 - Choose a plan and product access (2 steps)
 - Fetch and import products (4 steps)
@@ -102,7 +101,9 @@ Shopify manual Client ID/Secret setup is for an app and store in the same organi
 - Click Develop apps: sections[1].steps[1].panels[2].screenshot.src — guide-images/click_devlop_app.png
 - Open Apps in Dev Dashboard: sections[1].steps[2].panels[0].screenshot.src — guide-images/click_on_apps.png
 - Click Create app: sections[1].steps[2].panels[1].screenshot.src — guide-images/click_on_create_app.png
-- Name your app: sections[1].steps[2].panels[2].screenshot.src — guide-images/create_an_app.png
+- Name your app: sections[1].steps[2].panels[2].screenshot.src — guide-images/create_an_app1.png
+- Select scopes: sections[1].steps[2].panels[3].screenshot.src — guide-images/click_on_select_scop.png
+- Select permissions and create the app: sections[1].steps[2].panels[4].screenshot.src — guide-images/select_multiple_scope.png
 - 1. Open App Console: sections[2].steps[1].panels[0].screenshot.src — guide-images/aliespress_create_app_1.png
 - 2. Click Create: sections[2].steps[1].panels[1].screenshot.src — guide-images/aliespress_create_app_2.png
 - 3. Choose Drop Shipping: sections[2].steps[1].panels[2].screenshot.src — guide-images/aliespress_create_app_3.png
