@@ -343,13 +343,15 @@
       <details class="tutorial-card guide-searchable" id="tutorial-aliexpress">
         <summary>03. Connect AliExpress</summary>
         <div class="tutorial-body">
-          <p>Create your AliExpress app, then authorize the account you want to use.</p>
+          <p>Follow the screens below to create your AliExpress developer app, copy its credentials, authorize your buying account and return to AliSync. Keep AliSync open in one browser tab and the AliExpress developer portal in another so you can copy values between them.</p>
           <article class="guide-step guide-step-split" id="guide-step-aliexpress-01">
             <div class="guide-step-copy">
               <h4>1. Register or sign in</h4>
               <ol>
-                <li>Open <a href="https://openservice.aliexpress.com/" target="_blank" rel="noopener noreferrer">https://openservice.aliexpress.com/</a> and sign in.</li>
-                <li>Complete any developer registration checks requested.</li>
+                <li>Keep your AliSync tab open. In a second tab, open <a href="https://openservice.aliexpress.com/" target="_blank" rel="noopener noreferrer">AliExpress Open Platform</a>.</li>
+                <li>Use the portal sign-in option. In the <strong>Register/Sign in</strong> window, enter your email or phone number and follow the displayed sign-in prompts. If you do not have an account, complete registration first.</li>
+                <li>Complete any verification or developer registration requested for your account. Once signed in, return to the Open Platform home page.</li>
+                <li>Check the signed-in account at the top-right. Next, open <strong>App Console</strong> as shown below.</li>
               </ol>
               <p class="guide-note">Use the AliExpress account you intend to connect.</p>
             </div>
@@ -364,7 +366,7 @@
             <div class="guide-step-split">
               <div class="guide-step-copy">
                 <h5>1. Open App Console</h5>
-                <p>Sign in to your AliExpress Partner account at <a href="https://openservice.aliexpress.com/" target="_blank" rel="noopener noreferrer">https://openservice.aliexpress.com/</a>, then open App Console.</p>
+                <ol><li>On the signed-in Open Platform home page, find <strong>App Console</strong> in the top navigation.</li><li>Open that menu and click <strong>App Console</strong> in the dropdown shown in the screenshot.</li><li>The application list opens. This is where you create an app or reopen one you already created.</li></ol>
               </div>
               <div>
                 <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 1. Open App Console"><img loading="lazy" src="guide-images/aliespress_create_app_1.png" alt="AliExpress Open Platform home with App Console menu highlighted."></button>
@@ -375,7 +377,7 @@
             <div class="guide-step-split">
               <div class="guide-step-copy">
                 <h5>2. Click Create</h5>
-                <p>Click Create to start a new application.</p>
+                <ol><li>On the application list page, click the blue <strong>Create</strong> button on the left, below the search filters.</li><li>The <strong>Create App</strong> flow opens at <strong>Select App Category</strong>.</li><li>If you already have the correct Drop Shipping app, open that app instead and continue with its API access and credentials below.</li></ol>
               </div>
               <div>
                 <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 2. Click Create"><img loading="lazy" src="guide-images/aliespress_create_app_2.png" alt="AliExpress App Console with the Create button highlighted."></button>
@@ -386,7 +388,7 @@
             <div class="guide-step-split">
               <div class="guide-step-copy">
                 <h5>3. Choose Drop Shipping</h5>
-                <p>Find Drop Shipping and click Create App. If unavailable, contact AliExpress support.</p>
+                <ol><li>On <strong>Select App Category</strong>, scroll down until you see the <strong>Drop Shipping</strong> row.</li><li>Click <strong>Create App</strong> on the right of that row.</li><li>The next screen is <strong>Fill App Information</strong>. Confirm that <strong>App Category</strong> says <strong>Drop Shipping</strong>.</li><li>If Drop Shipping is unavailable or cannot be selected, check your developer profile eligibility or contact AliExpress support before continuing.</li></ol>
               </div>
               <div>
                 <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 3. Choose Drop Shipping"><img loading="lazy" src="guide-images/aliespress_create_app_3.png" alt="Select App Category page showing Drop Shipping with Create App."></button>
@@ -397,7 +399,7 @@
             <div class="guide-step-split">
               <div class="guide-step-copy">
                 <h5>4. Enter your app details</h5>
-                <p>Add App Name, Callback URL and App Description, then upload your logo. Use the exact callback URL for your AliSync installation.</p>
+                <ol><li>In <strong>App Name</strong>, enter a name for your own application, such as AliSync.</li><li>Switch to your AliSync tab. Click <strong>Connect AliExpress</strong> on account setup, or <strong>Authenticate AliExpress</strong> / <strong>Reconnect AliExpress</strong> on the dashboard. The connection dialog opens.</li><li>Copy the full value shown in <strong>Registered callback URL</strong>. If it is blank, ask your app administrator for the callback URL configured for this installation before submitting the app.</li><li>Switch back to the AliExpress <strong>Fill App Information</strong> page and paste that exact value into <strong>Callback URL</strong>. This is the address AliExpress will return you to after authorization.</li><li>In <strong>App Description</strong>, describe how your app will use AliExpress, for example importing supplier products and managing your store workflow.</li><li>Under <strong>App Logo</strong>, click the plus sign, choose your logo file and wait for the upload to appear. Follow the image requirements displayed on the form.</li><li>Keep the AliSync tab open. Continue to review and submit the AliExpress form below.</li></ol>
               </div>
               <div>
                 <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 4. Enter your app details"><img loading="lazy" src="guide-images/aliespress_create_app_4.png" alt="Drop Shipping app form with App Name, Callback URL, App Description and App Logo fields."></button>
@@ -408,7 +410,7 @@
             <div class="guide-step-split">
               <div class="guide-step-copy">
                 <h5>5. Review and submit</h5>
-                <p>Check your app details and callback URL, then click Submit. Use your own values, not the example in the image.</p>
+                <ol><li>Review <strong>App Name</strong>, <strong>Callback URL</strong>, <strong>App Description</strong> and the uploaded logo. Use your own values; the screenshot is an example.</li><li>Scroll to the bottom of the form and click the blue <strong>Submit</strong> button.</li><li>If a field error appears, correct that field and submit again. After a successful submission, the portal opens <strong>Create App Success</strong> and displays <strong>Your App Created successfully.</strong></li></ol>
               </div>
               <div>
                 <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 5. Review and submit"><img loading="lazy" src="guide-images/aliespress_create_app_5.png" alt="Completed AliExpress app information example with Submit button."></button>
@@ -419,7 +421,7 @@
             <div class="guide-step-split">
               <div class="guide-step-copy">
                 <h5>6. Open your app overview</h5>
-                <p>After the success message, click Overview. Continue below to check API access; creating an app does not grant every permission.</p>
+                <ol><li>On the success screen, click the blue <strong>Overview</strong> button to open your new app.</li><li>If you clicked <strong>Back to App List</strong> instead, find the app you just created in the list and open it.</li><li>Check the app name and status, then review its API access and credentials in the next steps. App creation and approval for API access are separate stages.</li></ol>
               </div>
               <div>
                 <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 6. Open your app overview"><img loading="lazy" src="guide-images/aliespress_create_app_6.png" alt="AliExpress confirmation that the app was created successfully, with Overview and Back to App List buttons."></button>
@@ -432,7 +434,10 @@
             <div class="guide-step-copy">
               <h4>3. Review API access</h4>
               <ol>
-                <li>Check that your app has access to product lookup, shipping quotes and supplier-order status.</li>
+                <li>From your app overview, open the area listing API permissions or API packages available to that app. The menu label depends on your developer account; use the permissions area shown in your portal.</li>
+                <li>Check access for the features you intend to use: product lookup, shipping quotes and supplier-order status.</li>
+                <li>If a required API package shows an application or approval action, follow that portal flow and check its resulting status before relying on the feature.</li>
+                <li>Once the required access is available, stay in the same app and locate its credentials below.</li>
               </ol>
               <p class="guide-note">API access depends on AliExpress approval.</p>
             </div>
@@ -441,8 +446,10 @@
             <div class="guide-step-copy">
               <h4>4. Find App Key and App Secret</h4>
               <ol>
-                <li>Open your approved app settings.</li>
-                <li>Copy App Key and App Secret.</li>
+                <li>In the app you just created, open its overview or app settings and locate <strong>App Key</strong> and <strong>App Secret</strong>. Use the credential controls provided for that app; their location can vary by developer account.</li>
+                <li>Copy the <strong>App Key</strong>. Switch to the AliSync connection dialog and paste it into <strong>AliExpress App Key</strong>.</li>
+                <li>Return to the same AliExpress app, reveal or copy its <strong>App Secret</strong> using the available control, then paste it into <strong>AliExpress App Secret</strong> in AliSync.</li>
+                <li>Keep the dialog open and compare the callback URL before clicking Save &amp; Authenticate.</li>
               </ol>
               <p class="guide-note">Keep the secret private. These are not your account password.</p>
             </div>
@@ -451,8 +458,10 @@
             <div class="guide-step-copy">
               <h4>5. Register the callback URL</h4>
               <ol>
-                <li>Find Registered callback URL in the AliSync connection form.</li>
-                <li>Save exactly the same URL in your AliExpress app settings.</li>
+                <li>In the AliSync connection dialog, read the full <strong>Registered callback URL</strong>. This is the callback you copied while creating the app.</li>
+                <li>Switch to your AliExpress app settings and compare its <strong>Callback URL</strong> with that value. The protocol, domain, path and any trailing slash must match exactly.</li>
+                <li>If they differ, enter the correct callback for your installation in both places and save the AliExpress app settings using the save or submit control shown there.</li>
+                <li>Return to the original AliSync tab. Keep this tab open throughout authorization; you will paste the returned code here.</li>
               </ol>
               <p class="guide-note">The full URL must match. Ask your app administrator if it is blank.</p>
             </div>
@@ -461,9 +470,11 @@
             <div class="guide-step-copy">
               <h4>6. Save and open authorization</h4>
               <ol>
-                <li>On your AliSync dashboard, click Authenticate AliExpress or Reconnect AliExpress.</li>
-                <li>Enter App Key, App Secret and the exact Registered callback URL.</li>
-                <li>Click Save &amp; Authenticate. An AliExpress authorization tab opens; allow pop-ups if blocked.</li>
+                <li>If the dialog is closed, click <strong>Connect AliExpress</strong>, <strong>Authenticate AliExpress</strong> or <strong>Reconnect AliExpress</strong> from the setup screen or dashboard.</li>
+                <li>Check <strong>AliExpress App Key</strong>, <strong>AliExpress App Secret</strong> and <strong>Registered callback URL</strong>. For first-time setup, enter all three values from the same app.</li>
+                <li>Click <strong>Save &amp; Authenticate</strong> at the bottom-right. AliSync saves the credentials and opens the AliExpress authorization page in a new browser tab.</li>
+                <li>The original AliSync dialog now shows <strong>Enter authorization code</strong>, and the save button changes to <strong>Authorization opened</strong>. Leave this tab open and switch to the new AliExpress tab.</li>
+                <li>If no authorization tab opens, allow pop-ups for AliSync, close and reopen the connection dialog, then click <strong>Save &amp; Authenticate</strong> again. If an error appears in the dialog, correct it before continuing.</li>
               </ol>
             </div>
             <div>
@@ -476,8 +487,10 @@
             <div class="guide-step-copy">
               <h4>7. Choose the intended buying account</h4>
               <ol>
-                <li>In the new AliExpress tab, sign in to the intended buying account.</li>
-                <li>Approve the authorization request. Your registered callback page opens with the code.</li>
+                <li>In the new authorization tab, sign in to the AliExpress buying account you intend to connect. If a different account is already signed in, switch to the intended account before approving.</li>
+                <li>Review the app and authorization request shown by AliExpress, then use the approval or authorization button on that page. Its label can vary with the sign-in screen.</li>
+                <li>After approval, AliExpress redirects this tab to the <strong>Callback URL</strong> registered for your app. On the AliSync callback page, you should see an authorization code and a <strong>Copy code</strong> button.</li>
+                <li>Keep the callback tab open. The next step is to copy its code back into the original AliSync connection dialog; reaching the callback page alone does not finish the connection.</li>
               </ol>
               <p class="guide-note">Your AliSync email and AliExpress buying account can be different.</p>
             </div>
@@ -486,9 +499,11 @@
             <div class="guide-step-copy">
               <h4>8. Copy and paste the authorization code</h4>
               <ol>
-                <li>On the callback page, click Copy code.</li>
-                <li>Return to AliSync and paste it into Enter authorization code.</li>
-                <li>Click Connect AliExpress.</li>
+                <li>On the callback page, click <strong>Copy code</strong>. When copying succeeds, the button shows <strong>Copied!</strong>. If your browser blocks clipboard access, select the displayed code and copy it manually.</li>
+                <li>Switch back to the original AliSync browser tab where the connection dialog is still open.</li>
+                <li>Paste only the code into <strong>Enter authorization code</strong>, then click <strong>Connect AliExpress</strong> beneath that field.</li>
+                <li>Wait while the button shows <strong>Connecting...</strong>. On success, the dialog closes and AliSync refreshes the connection status and shows a connected message.</li>
+                <li>Confirm the setup screen or dashboard shows AliExpress connected before testing a product. If the code is expired or already used, reopen the connection dialog and repeat authorization to obtain a fresh code.</li>
               </ol>
               <p class="guide-note">Codes expire and work once. If Copy code is unavailable, copy the URL value after code= and before &amp;.</p>
             </div>
@@ -502,8 +517,10 @@
             <div class="guide-step-copy">
               <h4>9. Test a supplier product</h4>
               <ol>
-                <li>Open Fetch &amp; Import.</li>
-                <li>Paste a product URL or ID, click Fetch Products and check the result.</li>
+                <li>After confirming the connection, open <strong>Fetch &amp; Import</strong> from the AliSync sidebar.</li>
+                <li>Paste an AliExpress product URL or product ID into the product input, then click <strong>Fetch Products</strong>.</li>
+                <li>Wait for the product result and review its title, images, variants and prices. Fetching previews the supplier data; continue with the import controls only when you are ready to add it to Shopify.</li>
+                <li>If fetching reports an authorization or API-access error, check the connected account and the API permissions of the app you created before retrying.</li>
               </ol>
             </div>
           </article>
@@ -511,8 +528,11 @@
             <div class="guide-step-copy">
               <h4>10. Recover an expired connection</h4>
               <ol>
-                <li>If authorization expires, use Reconnect AliExpress on the affected website.</li>
-                <li>Check your app credentials, authorize the correct account and enter a new code.</li>
+                <li>On the affected AliSync website, click <strong>Reconnect AliExpress</strong> to reopen the connection dialog.</li>
+                <li>Check the saved <strong>App Key</strong> and <strong>Registered callback URL</strong>. If the secret field says <strong>Saved securely - leave blank to reuse</strong>, you can leave it blank for the same App Key. If you change the App Key, enter its matching App Secret.</li>
+                <li>Click <strong>Save &amp; Authenticate</strong>, switch to the new AliExpress tab and authorize the intended buying account again.</li>
+                <li>After the redirect, click <strong>Copy code</strong> on the callback page. Return to the original AliSync tab, paste the new code and click <strong>Connect AliExpress</strong>.</li>
+                <li>Wait for the connected status, then retry the product or order action that previously failed.</li>
               </ol>
               <p class="guide-note">Automatic renewal needs a valid refresh token. Reconnect if renewal fails.</p>
             </div>
@@ -526,9 +546,10 @@
             <div class="guide-step-copy">
               <h4>11. Test Shopify</h4>
               <ol>
-                <li>Select your store and import one test product.</li>
-                <li>Check its variants, prices and inventory in Shopify.</li>
-                <li>For Orders, sync a recent Shopify order.</li>
+                <li>In AliSync, select the Shopify store you connected earlier. Open <strong>Fetch &amp; Import</strong> and review the test product you fetched.</li>
+                <li>When ready to add it to that store, use the product import controls and wait for the import to finish. Open <strong>Imported Products</strong> to find the imported item.</li>
+                <li>Open the item in Shopify and compare its variants, prices and inventory with the values you intended to import.</li>
+                <li>If you also use Orders, return to AliSync, open <strong>Orders</strong> and sync a recent Shopify order to verify it appears for the selected store.</li>
               </ol>
               <p class="guide-note">Older orders may need additional permissions.</p>
             </div>
