@@ -343,6 +343,7 @@
       <details class="tutorial-card guide-searchable" id="tutorial-aliexpress">
         <summary>03. Connect AliExpress</summary>
         <div class="tutorial-body">
+          <p class="guide-note">How to follow this guide: the left menu opens pages inside AliSync. A popup is a smaller window over the current page; scroll inside it if the buttons are below the visible area. A new tab appears at the top of your browser; click the original AliSync tab to return. You can click any screenshot to enlarge it, then click Close screenshot to return here.</p>
           <p>Follow the screens below to create your AliExpress developer app, copy its credentials, authorize your buying account and return to AliSync. Keep AliSync open in one browser tab and the AliExpress developer portal in another so you can copy values between them.</p>
           <article class="guide-step guide-step-split" id="guide-step-aliexpress-01">
             <div class="guide-step-copy">
@@ -439,7 +440,7 @@
                 <li>If a required API package shows an application or approval action, follow that portal flow and check its resulting status before relying on the feature.</li>
                 <li>Once the required access is available, stay in the same app and locate its credentials below.</li>
               </ol>
-              <p class="guide-note">API access depends on AliExpress approval.</p>
+              <p class="guide-note">API access means permission for AliSync to exchange product and order information with AliExpress. AliExpress must approve the permissions your app needs.</p>
             </div>
           </article>
           <article class="guide-step" id="guide-step-aliexpress-04">
@@ -459,7 +460,7 @@
               <h4>5. Register the callback URL</h4>
               <ol>
                 <li>In the AliSync connection dialog, read the full <strong>Registered callback URL</strong>. This is the callback you copied while creating the app.</li>
-                <li>Switch to your AliExpress app settings and compare its <strong>Callback URL</strong> with that value. The protocol, domain, path and any trailing slash must match exactly.</li>
+                <li>Switch to your AliExpress app settings and compare its <strong>Callback URL</strong> with that value. Compare the whole address character by character, including https://, the website name, everything after it and any final slash (/).</li>
                 <li>If they differ, enter the correct callback for your installation in both places and save the AliExpress app settings using the save or submit control shown there.</li>
                 <li>Return to the original AliSync tab. Keep this tab open throughout authorization; you will paste the returned code here.</li>
               </ol>
@@ -534,7 +535,7 @@
                 <li>After the redirect, click <strong>Copy code</strong> on the callback page. Return to the original AliSync tab, paste the new code and click <strong>Connect AliExpress</strong>.</li>
                 <li>Wait for the connected status, then retry the product or order action that previously failed.</li>
               </ol>
-              <p class="guide-note">Automatic renewal needs a valid refresh token. Reconnect if renewal fails.</p>
+              <p class="guide-note">AliSync normally renews the connection automatically. If it can no longer do so, follow these steps to reconnect your account.</p>
             </div>
             <div>
               <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Recover an expired connection"><img loading="lazy" src="guide-images/reconnectaliexpress.png" alt="Authenticate AliExpress dialog with App Key, App Secret, callback URL and authorization code fields."></button>
@@ -559,13 +560,16 @@
       <details class="tutorial-card guide-searchable" id="tutorial-plans">
         <summary>04. Choose a plan and product access</summary>
         <div class="tutorial-body">
-          <p>Each selected Shopify store has its own plan. Basic product access and full automation access are different.</p>
+          <p>Choose a plan for the store selected at the top-right. Basic access lets you use the features listed for basic products; full access enables the additional price and stock automation listed on the plan page.</p>
           <article class="guide-step guide-step-split" id="guide-step-plans-01">
             <div class="guide-step-copy">
               <h4>1. Review the current plan cards</h4>
               <ol>
-                <li>Select your store and open Plans &amp; Product Access.</li>
-                <li>Compare the current prices, product limits and features.</li>
+                <li>At the top-right of AliSync, check the store selector and choose the Shopify store you want to set up. If the page reloads, wait for it to finish.</li>
+                <li>Click <strong>Plans &amp; Product Access</strong> in the left menu. The plan comparison page opens inside AliSync.</li>
+                <li>Scroll down to view the plan cards. Compare the displayed price, product allowance and features for each plan.</li>
+                <li>Look for <strong>Current plan</strong> on the plan already selected for this store. Use the prices shown on this page when deciding which plan to choose.</li>
+                <li>Continue with the next step to select a plan or manage access for individual products.</li>
               </ol>
               <p class="guide-note">Each Shopify store has its own plan.</p>
             </div>
@@ -579,9 +583,12 @@
             <div class="guide-step-copy">
               <h4>2. Approve a plan or choose products</h4>
               <ol>
-                <li>Choose a plan and complete Shopify approval when requested.</li>
-                <li>Return to AliSync and check Current plan.</li>
-                <li>On Growth, choose which products receive full access.</li>
+                <li>On the plan comparison page, click <strong>Choose Free</strong>, <strong>Choose Growth</strong> or <strong>Choose Pro</strong> for your preferred plan.</li>
+                <li>If Shopify opens a billing approval page, review the store name, plan and amount. Approve only when you want to accept that subscription; cancelling does not activate the paid plan.</li>
+                <li>After approval, return to AliSync when prompted. If you remain on the Shopify page, reopen AliSync from the store apps list and open <strong>Plans &amp; Product Access</strong>.</li>
+                <li>Check that the chosen plan now shows <strong>Current plan</strong>. If an error is shown, resolve it before using paid features.</li>
+                <li>For a plan with a limited number of full-access products, open <strong>Imported Products</strong> or <strong>Sync Old Products</strong> and click the product's <strong>Basic access</strong> or <strong>Full access</strong> badge. This opens the plan and access page for review. If product-access controls are available, select the products you want to automate. If no controls appear, ask support to confirm access for the intended products rather than assuming the badge changed their access.</li>
+                <li>Confirm the product shows <strong>Full access</strong> before using its price or inventory automation. Basic access and full access do not enable the same features.</li>
               </ol>
               <p class="guide-note">A paid plan is not active until approval completes. Test-store prices may differ.</p>
             </div>
@@ -601,8 +608,11 @@
             <div class="guide-step-copy">
               <h4>1. Fetch a listing</h4>
               <ol>
-                <li>Select your store and open Fetch &amp; Import.</li>
-                <li>Paste AliExpress product IDs or URLs, then click Fetch Products.</li>
+                <li>Check the store selector at the top-right. Click <strong>Fetch &amp; Import</strong> in the left menu; the product lookup page opens.</li>
+                <li>In another browser tab, open the AliExpress product you want to sell and copy its page address from the browser address bar.</li>
+                <li>Return to AliSync and paste the address into the product input. You can also enter the product ID, which is the listing number in an AliExpress product link.</li>
+                <li>Click <strong>Fetch Products</strong> and wait for the product cards to load. Scroll below the input area to see the results.</li>
+                <li>If a card shows an error, read it and correct the link or connection before continuing. A fetched product is only a preview at this stage.</li>
               </ol>
             </div>
             <div>
@@ -615,7 +625,11 @@
             <div class="guide-step-copy">
               <h4>2. Review before importing</h4>
               <ol>
-                <li>Check the title, images, variants, stock and supplier prices.</li>
+                <li>Stay on <strong>Fetch &amp; Import</strong> and scroll to the product card returned by your search.</li>
+                <li>Compare its title and images with the AliExpress listing you opened. Confirm that it is the intended product.</li>
+                <li>Review the available options, such as size and colour. Each combination is a <strong>variant</strong>; for example, Black / Medium.</li>
+                <li>Check the available stock and supplier prices for the variants you intend to sell. Review any price adjustment shown before importing.</li>
+                <li>If the listing or options are wrong, correct the product link and fetch again. Once the details are correct, continue to import one product first.</li>
               </ol>
               <p class="guide-note">Sale prices already include the API discount. Welcome Deals may differ.</p>
             </div>
@@ -629,8 +643,11 @@
             <div class="guide-step-copy">
               <h4>3. Import one product first</h4>
               <ol>
-                <li>Click Import to Shopify on one product.</li>
-                <li>Wait for Imported before using Import All for reviewed products.</li>
+                <li>On the reviewed product card, click <strong>Import to Shopify</strong>. This starts adding the listing to the store selected in AliSync.</li>
+                <li>If a confirmation or option warning appears, read it before accepting. Cancel if the options are not suitable for your store.</li>
+                <li>Wait for the product to show <strong>Imported</strong> or for a clear success message. Avoid clicking the import button repeatedly while it is working.</li>
+                <li>Click <strong>Imported Products</strong> in the left menu and find the new listing. Follow the next step to confirm it in Shopify.</li>
+                <li>After checking your first import, return to <strong>Fetch &amp; Import</strong>. Review every remaining product before using <strong>Import All to Shopify</strong>, because this applies to the available results together.</li>
               </ol>
               <p class="guide-note">Importing creates a listing; it does not buy the product.</p>
             </div>
@@ -644,8 +661,11 @@
             <div class="guide-step-copy">
               <h4>4. Confirm in both apps</h4>
               <ol>
-                <li>Find the item in Imported Products and click View in Shopify.</li>
-                <li>Check variants, prices, inventory and publishing status.</li>
+                <li>Click <strong>Imported Products</strong> in the left menu. Search for the product you just imported, or find it in the list.</li>
+                <li>In that product's row, click <strong>View in Shopify</strong>. Shopify Admin opens for the listing; switch to the Shopify tab if your browser opens a new tab.</li>
+                <li>Check the title, description and images. Scroll down on the Shopify product page to review the variants, selling prices and inventory.</li>
+                <li>Check the product status and sales-channel availability. A draft or unpublished product may exist in Shopify without appearing on your storefront.</li>
+                <li>Return to AliSync after checking. If you did not see the expected result, search for the existing listing before importing again, so you do not create an unwanted duplicate.</li>
               </ol>
               <p class="guide-note">Search for an existing import before retrying.</p>
             </div>
@@ -668,9 +688,12 @@
             <div class="guide-step-copy">
               <h4>1. Edit the listing</h4>
               <ol>
-                <li>In Imported Products, find the product and click Edit.</li>
-                <li>Update the required fields and click Save Changes.</li>
-                <li>Check the result in Shopify.</li>
+                <li>Click <strong>Imported Products</strong> in the left menu and find the item to change. For a product linked through <strong>Sync Old Products</strong>, open that page instead.</li>
+                <li>In the product row, click <strong>Edit</strong> or the pencil icon. The product editing window opens over the current page.</li>
+                <li>Check the product name at the top of the window. Edit only the fields you want to change.</li>
+                <li>Scroll within the editing window to review its images, description and variant details. Do not close the window before saving.</li>
+                <li>Click <strong>Save Changes</strong> at the bottom and wait for the result. If a field or save error appears, correct it and save again.</li>
+                <li>Return to the product row and click <strong>View in Shopify</strong>. Check the changed fields on the Shopify product page.</li>
               </ol>
               <p class="guide-note">Ali Sale Price (Base) is supplier cost before your adjustments.</p>
             </div>
@@ -684,9 +707,11 @@
             <div class="guide-step-copy">
               <h4>2. Match each option</h4>
               <ol>
-                <li>Open Map supplier variants in the editor.</li>
-                <li>Match each Shopify option to the exact supplier size, color and other options.</li>
-                <li>Save the mapping.</li>
+                <li>Open the product's editing window from <strong>Imported Products</strong> or <strong>Sync Old Products</strong>.</li>
+                <li>Find and click <strong>Map supplier variants</strong>. A matching table opens with Shopify options and AliExpress options.</li>
+                <li>For each Shopify row, open its supplier dropdown and choose the matching size, colour and other details. For example, match Black / Medium to Black / Medium.</li>
+                <li>Work through every row. If no exact option exists, stop and review the supplier listing instead of choosing an unrelated option.</li>
+                <li>Click <strong>Save variant mapping</strong> below the table and wait for the confirmation. Reopen the mapping if needed to confirm your selections were saved.</li>
               </ol>
               <p class="guide-note">Do not match by title or price alone.</p>
             </div>
@@ -701,8 +726,11 @@
             <div class="guide-step-copy">
               <h4>1. Apply an adjustment</h4>
               <ol>
-                <li>Open Increase or Decrease Product Price.</li>
-                <li>Choose a fixed amount or percentage, enter + or - adjustment and click Apply.</li>
+                <li>Open <strong>Imported Products</strong> or <strong>Sync Old Products</strong> and find the item whose Shopify selling price you want to change.</li>
+                <li>Click the product's <strong>Increase Price</strong> button or plus icon. Imported products open <strong>Increase or Decrease Product Price</strong>; linked products open <strong>Adjust Shopify Price</strong>. Check that you selected the intended product.</li>
+                <li>Choose whether the adjustment is a fixed amount or a percentage. Enter a positive number to increase the price or a negative number to decrease it.</li>
+                <li>Review the amount and any explanation in the window. Check that you are changing the intended product and that it has full access.</li>
+                <li>For an imported product, click <strong>Apply</strong>. For a linked product, click <strong>Increase Price</strong> in the adjustment window. Wait for the result. Open the product in Shopify and check the resulting variant prices before adjusting more products.</li>
               </ol>
               <p class="guide-note">Requires full access. Replaces previous adjustments for unlocked variants.</p>
             </div>
@@ -716,8 +744,11 @@
             <div class="guide-step-copy">
               <h4>2. Set individual prices and locks</h4>
               <ol>
-                <li>Edit each variant price and enable its price lock if needed.</li>
-                <li>Click Save Changes and check Shopify.</li>
+                <li>Find the product in <strong>Imported Products</strong> or <strong>Sync Old Products</strong> and click <strong>Edit</strong>.</li>
+                <li>Scroll down inside the editing window until you reach the variant rows. Identify each option by its size, colour and other details.</li>
+                <li>Enter the intended selling price for the correct variant. Repeat only for the variants you want to change.</li>
+                <li>In the variant's <strong>Locks</strong> controls, enable its price lock if you want automatic price updates to leave that price unchanged. Review each variant separately.</li>
+                <li>Click <strong>Save Changes</strong>, wait for confirmation and open <strong>View in Shopify</strong>. Check the prices of the exact variants you edited.</li>
               </ol>
               <p class="guide-note">Locked prices are skipped during automatic price sync.</p>
             </div>
@@ -734,8 +765,11 @@
             <div class="guide-step-copy">
               <h4>3. Sync or apply in bulk</h4>
               <ol>
-                <li>Use Sync Price for one product.</li>
-                <li>For Bulk Increase Price, select the intended products and check the selected count.</li>
+                <li>For a single imported product, find its row and use <strong>Sync Price</strong>. For a linked product on Sync Old Products, click <strong>Sync Now</strong>. Wait for the result before checking its price in Shopify.</li>
+                <li>To adjust several products together, tick only the intended product rows on <strong>Imported Products</strong> or <strong>Sync Old Products</strong>.</li>
+                <li>Click <strong>Bulk Increase Price</strong>. The bulk adjustment window opens. Before proceeding, confirm which rows you selected; use Cancel to return and review the selection if needed.</li>
+                <li>Enter the increase requested by the window, review it, then click <strong>Apply Increase</strong>. This changes multiple selected products, so start with a small reviewed selection.</li>
+                <li>Wait for the completion message and check the affected products in Shopify. Review any skipped or failed items, including price locks and product-access restrictions, before retrying.</li>
               </ol>
               <p class="guide-note">Check full access and locks. Reconnect AliExpress if authorization fails.</p>
             </div>
@@ -750,7 +784,11 @@
             <div class="guide-step-copy">
               <h4>1. Inspect the queue</h4>
               <ol>
-                <li>Open Awaiting Stock and expand a product to see its variants.</li>
+                <li>Click <strong>Awaiting Stock</strong> in the left menu. The list of products waiting for supplier stock opens.</li>
+                <li>Find the product you want to inspect. Expand its product or variant details to see which options are unavailable.</li>
+                <li>Read the stock label: <strong>Fully OOS</strong> means all known variants are out of stock; <strong>Partial OOS</strong> means only some are. OOS means out of stock.</li>
+                <li>Use <strong>View on AliExpress</strong> for that row to open the supplier listing in another tab and check the same options.</li>
+                <li>Return to AliSync and follow the next step to check availability again. If supplier stock information is missing, do not assume the stock is zero.</li>
               </ol>
               <p class="guide-note">Fully OOS: all known variants are out of stock. Partial OOS: only some are.</p>
             </div>
@@ -759,8 +797,11 @@
             <div class="guide-step-copy">
               <h4>2. Retry and check inventory</h4>
               <ol>
-                <li>Click Retry to check stock again.</li>
-                <li>For imported products, use inventory sync and check Shopify.</li>
+                <li>In <strong>Awaiting Stock</strong>, find the item and click <strong>Retry</strong> when that button is available. AliSync checks the supplier again and retries the pending import when possible.</li>
+                <li>Wait for the result. Read whether the item remains unavailable, was imported or needs another action; do not keep clicking Retry while it is working.</li>
+                <li>If the item was imported, open <strong>Imported Products</strong> and confirm it appears there.</li>
+                <li>For a product already imported, use its inventory-sync action. To sync selected products together, tick their rows and click <strong>Sync Inventory (Selected)</strong>.</li>
+                <li>Wait for the update, then click <strong>View in Shopify</strong>. Scroll to the relevant variants and check their inventory quantities.</li>
               </ol>
               <p class="guide-note">Missing stock data does not mean zero stock. Allow background checks to finish.</p>
             </div>
@@ -775,9 +816,12 @@
             <div class="guide-step-copy">
               <h4>1. Add the supplier mapping</h4>
               <ol>
-                <li>Open Sync Old Products for the correct store.</li>
-                <li>Enter the AliExpress product ID/URL and Shopify product ID/admin URL.</li>
-                <li>Click Add Mapping.</li>
+                <li>Check the selected Shopify store, then click <strong>Sync Old Products</strong> in the left menu. The page for linking existing products opens.</li>
+                <li>Open the supplier product on AliExpress in another tab and copy its product URL or product ID. Paste it into the AliExpress field in AliSync.</li>
+                <li>Open the existing product in Shopify Admin and copy its admin URL or product ID. Return to AliSync and paste it into the Shopify product field.</li>
+                <li>Review both values to make sure they describe the same item. Click <strong>Add Mapping</strong>.</li>
+                <li>Wait for the confirmation and find the new row in the linked-products list below. This links the existing Shopify listing; it does not create another listing.</li>
+                <li>Continue to the next step to match the product options before syncing prices or stock.</li>
               </ol>
               <p class="guide-note">This links an existing product without importing a duplicate.</p>
             </div>
@@ -791,9 +835,11 @@
             <div class="guide-step-copy">
               <h4>2. Match variants and sync</h4>
               <ol>
-                <li>Open the mapping editor and match each exact supplier variant.</li>
-                <li>Save the mapping, choose your pricing rule and sync.</li>
-                <li>Check Shopify before syncing more products.</li>
+                <li>On <strong>Sync Old Products</strong>, scroll to the product you linked and click its edit action. The mapping editor opens.</li>
+                <li>Click <strong>Map supplier variants</strong>. For each Shopify option, select the identical AliExpress option from its dropdown.</li>
+                <li>Click <strong>Save variant mapping</strong> and wait for confirmation. Review the pricing settings and use <strong>Save Changes</strong> for any edits made in the main editor.</li>
+                <li>Return to the linked-product row and run the required price or inventory sync for this one product first.</li>
+                <li>Open the existing listing in Shopify and check its variants, prices and quantities. Once they match your intended settings, repeat for other products.</li>
               </ol>
               <p class="guide-note">Automation requires full product access.</p>
             </div>
@@ -813,8 +859,11 @@
             <div class="guide-step-copy">
               <h4>1. Verify a listing warning</h4>
               <ol>
-                <li>Open Dead Listings and click Scan or Verify.</li>
-                <li>Read the reason and check the supplier listing.</li>
+                <li>Click <strong>Dead Listings</strong> in the left menu. This opens the list of supplier listings that need attention.</li>
+                <li>Click <strong>Scan Dead listed products</strong> to check listings, or click <strong>Verify</strong> on an individual row when available.</li>
+                <li>Read the status and reason shown after the check. If a background scan starts, allow it to finish before reviewing the list again.</li>
+                <li>Open the supplier listing and check whether the product or required variant is still available. A temporary connection or permission error is different from a removed product.</li>
+                <li>If the product is no longer suitable and you have found a replacement, continue with the remap steps below.</li>
               </ol>
               <p class="guide-note">An API error alone does not mean a product is permanently unavailable.</p>
             </div>
@@ -823,8 +872,11 @@
             <div class="guide-step-copy">
               <h4>2. Choose a replacement</h4>
               <ol>
-                <li>Choose Remap to new AliExpress ID.</li>
-                <li>Enter the replacement product ID or URL and click Remap Listing.</li>
+                <li>Open the replacement AliExpress listing in a separate tab. Compare the item, sizes, colours and shipping options with the product you currently sell.</li>
+                <li>Copy the replacement listing's product URL or product ID, then return to AliSync.</li>
+                <li>On the affected product, click <strong>Remap to new AliExpress ID</strong>. The replacement window opens.</li>
+                <li>Paste the replacement ID or URL, review the product being changed and click <strong>Remap Listing</strong>. Wait for the result.</li>
+                <li>Your existing Shopify product remains in place. Continue immediately to match its options to the new supplier before relying on price or stock updates.</li>
               </ol>
               <p class="guide-note">Your existing Shopify product is kept.</p>
             </div>
@@ -838,8 +890,11 @@
             <div class="guide-step-copy">
               <h4>3. Verify the remap</h4>
               <ol>
-                <li>Open Map supplier variants and match every replacement option.</li>
-                <li>Check prices, images and stock in Shopify.</li>
+                <li>Open the remapped product's editor from <strong>Imported Products</strong> or <strong>Sync Old Products</strong>, depending on where the product is managed.</li>
+                <li>Click <strong>Map supplier variants</strong> and review every Shopify option against the replacement supplier's options.</li>
+                <li>Select each exact match and click <strong>Save variant mapping</strong>. Do not assume the new supplier uses the same option names or numbers.</li>
+                <li>Review the product's pricing settings and run the needed sync for this product. Read any reported error before continuing.</li>
+                <li>Open the product in Shopify. Check the images, option combinations, prices and available stock to confirm the replacement is suitable.</li>
               </ol>
               <p class="guide-note">Replacement products may use different sizes and SKU IDs.</p>
             </div>
@@ -854,8 +909,11 @@
             <div class="guide-step-copy">
               <h4>1. Sync and find an order</h4>
               <ol>
-                <li>Select your store, open Orders and click Sync Shopify orders.</li>
-                <li>Search or filter, then click View order.</li>
+                <li>Check the store selector at the top-right, then click <strong>Orders</strong> in the left menu.</li>
+                <li>Click <strong>Sync Shopify orders</strong> near the top of the Orders page. Wait for the order list and last-sync information to update.</li>
+                <li>Use the search field or filters to find the order you want. If you cannot see it, check the filters and selected store before syncing again.</li>
+                <li>Click <strong>View order</strong> on that row. The order details open inside AliSync.</li>
+                <li>Review the ordered items, quantities and customer delivery details before continuing to the supplier listing.</li>
               </ol>
               <p class="guide-note">If sync fails, fix the reported connection or permission issue before retrying.</p>
             </div>
@@ -869,9 +927,11 @@
             <div class="guide-step-copy">
               <h4>2. Open the correct supplier listing</h4>
               <ol>
-                <li>Open the order and check its supplier mapping.</li>
-                <li>If needed, select the correct Ships from warehouse and click Verify supplier.</li>
-                <li>Click Open in AliExpress.</li>
+                <li>In the order details, find the item you want to purchase and check its linked supplier product and variant.</li>
+                <li>If the supplier link is missing or the option is wrong, use the product-mapping controls to correct the link for this store before purchasing.</li>
+                <li>If a <strong>Ships from</strong> choice is shown, select the intended warehouse. Click <strong>Verify supplier</strong> when available and review the result.</li>
+                <li>Click <strong>Open in AliExpress</strong>. The supplier website opens in another browser tab; switch to that tab.</li>
+                <li>Confirm that the page is the intended product. Keep the AliSync order-details tab open so you can copy the delivery address next.</li>
               </ol>
               <p class="guide-note">If the link is missing, check this store&#39;s product mapping.</p>
             </div>
@@ -885,9 +945,11 @@
             <div class="guide-step-copy">
               <h4>3. Copy the address field by field</h4>
               <ol>
-                <li>In Ship to, copy each address field separately.</li>
-                <li>Paste each value into the matching AliExpress checkout field.</li>
-                <li>Check the recipient, destination and phone country code.</li>
+                <li>Return to the AliSync order-details tab and scroll to <strong>Ship to</strong>, where the recipient's delivery address is shown.</li>
+                <li>Click the copy button beside one address field, such as the recipient name. Switch to the AliExpress checkout tab and paste it into the matching field.</li>
+                <li>Repeat for the street address, apartment or unit, city, state, postal code, country and phone number as applicable. Each copy button copies only its own field.</li>
+                <li>Compare the completed AliExpress address with <strong>Ship to</strong> in AliSync. Check the country, postal code and phone country code carefully.</li>
+                <li>Continue to checkout review only after the details match. Opening the supplier link does not automatically fill the delivery address.</li>
               </ol>
               <p class="guide-note">Opening the product does not transfer the address. Editing here does not update Shopify or an existing supplier order.</p>
             </div>
@@ -904,8 +966,12 @@
             <div class="guide-step-copy">
               <h4>4. Check offers and pay on AliExpress</h4>
               <ol>
-                <li>On AliExpress, select the exact variant and quantity.</li>
-                <li>Check the account, address, shipping and final total before paying.</li>
+                <li>In the AliExpress product tab, select the exact size, colour and other options ordered by your Shopify customer.</li>
+                <li>Set the required quantity and proceed using the purchase or checkout button shown by AliExpress.</li>
+                <li>On the checkout page, review the signed-in AliExpress account, delivery address, shipping method and expected delivery information.</li>
+                <li>Check the final amount after any offers or coupons. The price shown in AliSync may differ from account-specific website offers.</li>
+                <li>If you intend to buy, complete AliExpress checkout and payment. For a test walkthrough, stop before placing or paying for the order.</li>
+                <li>After purchasing, open your AliExpress orders and find this purchase. Keep its order ID ready for the next step; check for an existing unpaid order before buying again.</li>
               </ol>
               <p class="guide-note">Welcome Deals depend on eligibility. For testing, stop before placing or paying for an order; check for unpaid duplicates.</p>
             </div>
@@ -914,9 +980,12 @@
             <div class="guide-step-copy">
               <h4>5. Link and refresh the purchase</h4>
               <ol>
-                <li>Choose Link existing supplier order when available.</li>
-                <li>Enter its AliExpress order ID and confirm the item, quantity and recipient.</li>
-                <li>Use Refresh status after payment or shipping.</li>
+                <li>Return to the original AliSync order-details tab and find the item you purchased.</li>
+                <li>Click <strong>Link existing supplier order</strong> when that action is available. A window opens for the AliExpress order ID.</li>
+                <li>Copy the order ID from your AliExpress purchase details and paste it into this window. Use the order ID, not the product ID.</li>
+                <li>Confirm that the purchase contains the correct item, variant, quantity and recipient. Use the confirmation control in the window to save the link.</li>
+                <li>Back in the order details, use <strong>Refresh status</strong> after payment or shipment. Check that the linked purchase and its latest status are shown.</li>
+                <li>If status cannot be retrieved, check that AliSync is connected to the AliExpress account used for this purchase before retrying.</li>
               </ol>
               <p class="guide-note">Use the original connected AliExpress account. A paid Shopify order does not pay the supplier.</p>
             </div>
@@ -930,9 +999,12 @@
             <div class="guide-step-copy">
               <h4>6. Send tracking and inspect reports</h4>
               <ol>
-                <li>For shipped items, choose Send tracking to Shopify.</li>
-                <li>Review the customer-notification option before confirming.</li>
-                <li>Use Profit report for estimates or Refresh selected for chosen orders.</li>
+                <li>Open the linked order in AliSync and refresh its status. Check that the relevant item has shipped and has tracking information.</li>
+                <li>Click <strong>Send tracking to Shopify</strong> when available. A confirmation window opens for the shipment.</li>
+                <li>Review the item and the option to notify the customer. Click <strong>Confirm fulfillment</strong> only when the shipment details are correct.</li>
+                <li>Open the Shopify order and confirm that its fulfillment and tracking details were updated. Sending tracking does not mean the parcel has been delivered.</li>
+                <li>Return to the AliSync order list. To update several orders, tick the intended rows and click <strong>Refresh selected</strong>.</li>
+                <li>To download the estimated figures, click <strong>Profit report</strong>. Open the downloaded report and check the currencies and estimates before using them.</li>
               </ol>
               <p class="guide-note">Shipped is not delivered. Profit estimates may exclude fees and do not combine currencies.</p>
             </div>
@@ -947,8 +1019,11 @@
             <div class="guide-step-copy">
               <h4>1. Review recent changes</h4>
               <ol>
-                <li>Check Dashboard sync activity and open Notifications or the bell.</li>
-                <li>Review price, stock and supplier alerts, then mark them as read.</li>
+                <li>Click <strong>Dashboard</strong> in the left menu and scroll to <strong>Sync activity</strong> to review recent updates.</li>
+                <li>Click <strong>View logs</strong>, <strong>Notifications</strong> in the left menu, or the bell at the top of the app. The <strong>Notification Center</strong> opens.</li>
+                <li>Use the <strong>All</strong>, <strong>Pricing</strong>, <strong>Inventory</strong>, <strong>Dead Listings</strong> or <strong>Sync</strong> filters to narrow the list.</li>
+                <li>Read each alert and identify the product or connection affected. Open the relevant product or connection page and complete the requested action.</li>
+                <li>Return to Notifications after reviewing the alerts. Use the available read control, or <strong>Mark all read</strong> after checking all listed alerts. Marking an alert as read does not fix its underlying issue.</li>
               </ol>
             </div>
           </article>
@@ -956,8 +1031,11 @@
             <div class="guide-step-copy">
               <h4>2. Choose notification preferences</h4>
               <ol>
-                <li>Open notification preferences and set your alert thresholds.</li>
-                <li>Review available automation options and save.</li>
+                <li>Open <strong>Notifications</strong> and click <strong>Preferences</strong> near the top of the page. The notification settings window opens.</li>
+                <li>Choose whether you want in-app and email alerts. If using email, review whether it should send all enabled alerts or only critical alerts.</li>
+                <li>Scroll through the window and set the low-stock, large-price-change and minimum-profit thresholds to values suitable for your store.</li>
+                <li>Review <strong>Auto restore inventory</strong> and <strong>Pause large price updates</strong> before changing them, because these settings affect how updates are handled.</li>
+                <li>Click <strong>Save Preferences</strong> and wait for the confirmation. Reopen Preferences if you want to check the saved choices. If email alerts do not arrive, ask the person managing AliSync to check that email sending is enabled.</li>
               </ol>
               <p class="guide-note">Email alerts require server configuration.</p>
             </div>
@@ -972,8 +1050,12 @@
             <div class="guide-step-copy">
               <h4>1. Switch or reconnect</h4>
               <ol>
-                <li>Choose your store from the top-right selector.</li>
-                <li>Use Reconnect Shopify or Reconnect AliExpress for the connection that needs attention.</li>
+                <li>At the top-right of AliSync, open the store selector and choose the store you want to manage. Wait for the page to reload for that store.</li>
+                <li>Check the displayed store again before importing products, changing prices or working with orders. Each store has its own plan.</li>
+                <li>Open <strong>Dashboard</strong> and review the connection status. Click <strong>Reconnect Shopify</strong> or <strong>Reconnect AliExpress</strong> for the connection that needs attention.</li>
+                <li>For Shopify opened inside Shopify Admin, follow the connection result shown by AliSync. For the manual Shopify connection window, review the store and app details and use <strong>Save &amp; Authenticate</strong>.</li>
+                <li>For AliExpress, follow section <strong>03. Connect AliExpress</strong>: open authorization, approve the intended account, copy the callback code and paste it back into AliSync.</li>
+                <li>Wait for the connected status, then return to the task that failed and retry one action to confirm it works.</li>
               </ol>
               <p class="guide-note">Plans are per store. Verify the connected AliExpress buying account.</p>
             </div>
@@ -987,8 +1069,12 @@
             <div class="guide-step-copy">
               <h4>2. Use maintenance tools carefully</h4>
               <ol>
-                <li>Open Settings and choose the tool that matches your issue: stock scan, SKU backfill or inventory sync.</li>
-                <li>Read the result and wait for the work to finish.</li>
+                <li>Check the selected store and click <strong>Settings</strong> in the left menu. Scroll down through the maintenance tools.</li>
+                <li>For stock problems, find <strong>Scan &amp; Queue OOS Products</strong>. For missing variant images, find <strong>Scan &amp; Attach SKU Images</strong>. A SKU means one product option combination.</li>
+                <li>For missing option information, find <strong>Backfill SKU Data</strong>. For unavailable supplier listings, use <strong>Scan for Dead Listings</strong> or <strong>Scan Mappings for Dead Listings</strong>, depending on how the product is managed.</li>
+                <li>Read the explanation beside the chosen tool, then click its button once. If a confirmation appears, review it before proceeding.</li>
+                <li>Wait for the result or background-work message. Open <strong>Awaiting Stock</strong>, <strong>Imported Products</strong>, <strong>Sync Old Products</strong> or <strong>Dead Listings</strong> as appropriate to inspect the outcome.</li>
+                <li>If the message reports an expired connection, reconnect that account first. If you are unsure which tool applies, note the affected product and ask support before running a broad update.</li>
               </ol>
               <p class="guide-note">These tools do not repair expired connections. Avoid repeated clicks.</p>
             </div>
@@ -998,7 +1084,7 @@
       <details class="tutorial-card guide-searchable" id="tutorial-checklist">
         <summary>Setup checklist</summary>
         <div class="tutorial-body">
-          <p>Tick these as you complete setup. Progress lasts while this page is open.</p>
+          <p>Click each checkbox only after completing that task. The completed count below updates as you tick items. If you are unsure about a task, reopen its section above and check the result first. This checklist lasts only while the page is open; ticking a box does not connect an account or change your store.</p>
           <div class="guide-checklist"><label><input type="checkbox" onchange="updateGuideChecklist()"><span>I can sign in to AliSync.</span></label><label><input type="checkbox" onchange="updateGuideChecklist()"><span>The correct Shopify store is selected.</span></label><label><input type="checkbox" onchange="updateGuideChecklist()"><span>Shopify connection and permissions are approved.</span></label><label><input type="checkbox" onchange="updateGuideChecklist()"><span>AliExpress app access is approved.</span></label><label><input type="checkbox" onchange="updateGuideChecklist()"><span>The callback matches and the intended AliExpress account is connected.</span></label><label><input type="checkbox" onchange="updateGuideChecklist()"><span>I selected a plan for this store.</span></label><label><input type="checkbox" onchange="updateGuideChecklist()"><span>One fetch and import succeeded.</span></label><label><input type="checkbox" onchange="updateGuideChecklist()"><span>I verified Shopify variants, prices and stock.</span></label></div>
           <p id="guide-progress" role="status">0 of 8 complete. This is your manual checklist, not a connection test.</p>
         </div>
@@ -1044,7 +1130,7 @@
                 <tr>
                   <td>Refresh token</td>
                   <td>A credential that may renew an access pass.</td>
-                  <td>Returned by supported platform flows and stored on the backend.</td>
+                  <td>Saved automatically by AliSync after a supported connection flow; you do not need to copy it.</td>
                   <td>Sensitive; can expire or be revoked. Renewal is not guaranteed.</td>
                 </tr>
                 <tr>
@@ -1062,8 +1148,8 @@
                 <tr>
                   <td>Redirect / callback URL</td>
                   <td>Where authorization returns after approval.</td>
-                  <td>Use the operator-confirmed URL in portal settings and AliSync.</td>
-                  <td>Not secret; must match exactly. Update after routing changes.</td>
+                  <td>Copy the address confirmed by the person managing AliSync into both the AliExpress app and the AliSync connection form.</td>
+                  <td>Not secret; both addresses must match exactly. Ask your administrator before changing it.</td>
                 </tr>
                 <tr>
                   <td>Scopes / permissions</td>
@@ -1074,7 +1160,7 @@
                 <tr>
                   <td>Webhook</td>
                   <td>A notification sent between apps when data changes.</td>
-                  <td>Configured by the operator; not a routine merchant input.</td>
+                  <td>Set up by the person managing the app; you normally do not need to enter it.</td>
                   <td>Signing secrets are sensitive. Manual sync is separate.</td>
                 </tr>
                 <tr>
@@ -1145,62 +1231,113 @@
         <div class="tutorial-body">
           <details>
             <summary>IllegalAccessToken</summary>
-            <p>Reconnect AliExpress on the failing environment. Approve the intended account and retry one fetch. Same App Key/Secret does not mean the server token is valid.</p>
+            <ol>
+              <li>Open <strong>Dashboard</strong> on the AliSync website showing the error and click <strong>Reconnect AliExpress</strong>.</li>
+              <li>Complete the authorization and code-copy steps in section 03, using the intended AliExpress account.</li>
+              <li>Return to <strong>Fetch &amp; Import</strong> and try one product. If the error returns, share the error text with support; keeping the same App Key and App Secret does not renew an expired connection.</li>
+            </ol>
           </details>
           <details>
             <summary>Missing Shopify permissions</summary>
-            <p>Add the named scopes to the correct app version, release, approve the update on the store, then reconnect. The operator must align backend requirements too.</p>
+            <ol>
+              <li>Note the permission named in the error. Open your app in Shopify Dev Dashboard and follow section 02 to add it to the app version.</li>
+              <li>Release the updated version and approve the permission update for the correct store when Shopify asks.</li>
+              <li>Return to AliSync, reconnect Shopify and retry the failed action. If you do not manage the app, ask its administrator to complete these steps.</li>
+            </ol>
           </details>
           <details>
             <summary>shop_not_permitted</summary>
-            <p>The manual credential flow requires the same Shopify organization. For another merchant use the supported installed-app flow, not borrowed credentials.</p>
+            <ol>
+              <li>Check that the store and app used for manual setup belong to the same Shopify organization.</li>
+              <li>For another merchant's store, use the supported app installation process. Ask the app administrator for the correct installation route rather than copying credentials from another store.</li>
+            </ol>
           </details>
           <details>
             <summary>Callback mismatch or rejected code</summary>
-            <p>Compare the exact callback including HTTPS and /app versus /api. Restart authorization for a fresh code. Ask the operator if the URL is unknown.</p>
+            <ol>
+              <li>Open the AliSync connection dialog and compare <strong>Registered callback URL</strong> with the <strong>Callback URL</strong> in the AliExpress app. Compare the complete addresses, including https:// and the ending.</li>
+              <li>If you do not know which address to use, ask the person managing your AliSync installation before changing it.</li>
+              <li>Save the correct matching addresses, start authorization again and paste the newly returned code. Do not reuse an old code.</li>
+            </ol>
           </details>
           <details>
             <summary>AliExpress InsufficientPermission</summary>
-            <p>Identify the rejected API method and request access through the official portal. Reconnection does not grant unapproved APIs.</p>
+            <ol>
+              <li>Note the action and permission named in the error. Open your app in the AliExpress App Console.</li>
+              <li>Review the app's API permissions and request the missing access through the portal if that option is available. Ask your app administrator for help if the error uses unfamiliar names.</li>
+              <li>Wait for the required approval before retrying. Reconnecting the account does not add permissions that AliExpress has not approved.</li>
+            </ol>
           </details>
           <details>
             <summary>Why is the website price lower?</summary>
-            <p>Extra coupons, Welcome Deals and account offers may not be exposed by the API. Compare the same SKU, quantity and address at website checkout. No manual field can force a lower AliExpress charge.</p>
+            <ol>
+              <li>Open the AliExpress listing and choose the same size, colour, quantity and delivery address used for your comparison.</li>
+              <li>Review the checkout total and any account offers, coupons or Welcome Deals. AliSync may not receive these website-only discounts.</li>
+              <li>Use the final checkout amount when deciding whether to buy. Changing a Shopify selling price in AliSync does not reduce the supplier's charge.</li>
+            </ol>
           </details>
           <details>
             <summary>Empty orders or sync cooldown</summary>
-            <p>Check store, filters, recent dates, order scopes and protected data access. Correct the error then wait for the retry time.</p>
+            <ol>
+              <li>Check the store selector, open <strong>Orders</strong> and clear filters that may hide the order you want.</li>
+              <li>Click <strong>Sync Shopify orders</strong>. If a waiting period or retry time is shown, wait until it ends before trying again.</li>
+              <li>If the message mentions permissions or customer information, ask the app administrator to check the required Shopify access. Try a recent order first; older orders can require additional permission.</li>
+            </ol>
           </details>
           <details>
             <summary>No Open in AliExpress button</summary>
-            <p>The item needs a known supplier ID or unique mapping in this store. Compare Shopify product IDs. Ask the operator to check deployment if only live fails.</p>
+            <ol>
+              <li>Open the order item and check that it is linked to the intended AliExpress product for the selected store.</li>
+              <li>Use <strong>Imported Products</strong> or <strong>Sync Old Products</strong> to confirm the product link and match the variant.</li>
+              <li>Return to the order and check again. If the button is still missing, send support the affected product reference and error text without customer address details.</li>
+            </ol>
           </details>
           <details>
             <summary>Error: [object Object] or Not Found</summary>
-            <p>Ask the operator to inspect error rendering or API routing. Share only the failed request Response; omit headers, tokens, cookies and customer data.</p>
+            <ol>
+              <li>Note which page you opened and which button you clicked. Copy the visible error text.</li>
+              <li>Send those steps to the person managing AliSync so they can check the app. Do not send passwords, app secrets, authorization codes or customer details.</li>
+              <li>Wait for the issue to be checked before repeating a purchase, import or bulk update.</li>
+            </ol>
           </details>
           <details>
             <summary>Price update fails or appears unchanged</summary>
-            <p>Check Full access, supplier authorization, Shopify write permission and price locks. Verify the correct variant in Shopify.</p>
+            <ol>
+              <li>Check the selected store and find the affected product. Confirm it has <strong>Full access</strong>.</li>
+              <li>Open <strong>Edit</strong>, scroll to the correct variant and check its price lock. A locked price is skipped by automatic price updates.</li>
+              <li>Review any connection or permission error and reconnect the affected account if requested. Then retry a single product update.</li>
+              <li>Open the product in Shopify and compare the exact variant, not just the first price shown in the list.</li>
+            </ol>
           </details>
           <details>
             <summary>Do I paste a Shopify token?</summary>
-            <p>Not in this manual Client ID/Secret flow. AliSync requests it on the backend. Legacy admin-created apps use a different setup.</p>
+            <ol>
+              <li>For the manual setup shown in section 02, enter the requested <strong>Client ID</strong> and <strong>Client Secret</strong> and click <strong>Save &amp; Authenticate</strong>. AliSync handles the connection token.</li>
+              <li>If you are following instructions for an older app setup, ask the app administrator which flow applies before pasting a token into a field.</li>
+            </ol>
           </details>
           <details>
             <summary>Is customer payment supplier payment?</summary>
-            <p>No. Shopify customer payment and AliExpress supplier payment are separate. Refresh status after a supplier payment; do not purchase twice.</p>
+            <ol>
+              <li>A customer paying your Shopify store does not pay the AliExpress supplier.</li>
+              <li>Review and pay for the supplier purchase separately on AliExpress, then return to AliSync to link the purchase and refresh its status.</li>
+              <li>Check your AliExpress orders before paying again so you do not purchase twice.</li>
+            </ol>
           </details>
           <details>
             <summary>Can anyone get immediate API access?</summary>
-            <p>No. Developer approval, account eligibility and API-package approval may be required. Do not select an unrelated app type when your requested type is unavailable.</p>
+            <ol>
+              <li>AliExpress may require developer registration, account eligibility checks and approval for the features your app needs.</li>
+              <li>Follow the requirements shown for your account. If <strong>Drop Shipping</strong> or the needed permission is unavailable, contact AliExpress support or your app administrator.</li>
+              <li>Continue the connection flow after the required approval; selecting an unrelated app category will not resolve missing access.</li>
+            </ol>
           </details>
         </div>
       </details>
       <details class="tutorial-card guide-searchable" id="tutorial-reference">
         <summary>Examples &amp; official links</summary>
         <div class="tutorial-body">
-          <p>Examples contain no real credentials. Never paste secrets into screenshots or support messages.</p>
+          <p>These are examples, not your account details. Click Copy beside an example only if you want to use it as a starting point, then replace the example store address with your own. Click an official link to open its website in a new tab, and return to the AliSync tab when finished. Never include app secrets or authorization codes in screenshots or support messages.</p>
           <div class="guide-copy-row">
             <div><strong>Store domain</strong><br><code>your-store.myshopify.com</code></div>
             <button type="button" class="btn btn-sm" data-copy="your-store.myshopify.com" onclick="copyGuideValue(this)">Copy</button></div>
