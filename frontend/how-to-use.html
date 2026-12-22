@@ -81,480 +81,233 @@
       <details class="tutorial-card guide-searchable" id="tutorial-shopify">
         <summary>02. Connect Shopify</summary>
         <div class="tutorial-body">
-          <p>Manual setup for your own Shopify app. If Shopify is already connected, continue to Connect AliExpress.</p>
-          <article class="guide-step guide-step-split" id="guide-step-shopify-01">
-            <div class="guide-step-copy">
-              <h4>1. Save your Shopify store domain</h4>
-              <ol>
-                <li>Open Shopify Admin &gt; Settings &gt; Domains.</li>
-                <li>Copy your myshopify.com store domain and keep it saved. You will need it later to connect your store with AliSync.</li>
-              </ol>
-              <p>Next, open Shopify Dev Dashboard and create an app.</p>
-            </div>
-            <div>
-              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Save your Shopify store domain"><img loading="lazy" src="guide-images/shopifydomain.png" alt="Shopify Settings Domains page showing the store myshopify.com domain and Connected status."></button>
-                <figcaption>Save your Shopify store domain. Click image to enlarge.</figcaption>
-              </figure>
-            </div>
-          </article>
-          <article class="guide-step" id="guide-step-shopify-open-dev">
-            <h4>2. Open Shopify Dev Dashboard</h4>
-            <div class="guide-step-split">
-              <div class="guide-step-copy">
-                <h5>Click Settings</h5>
-                <p>In Shopify Admin, click Settings at the bottom-left. The store settings page opens.</p>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Click Settings"><img loading="lazy" src="guide-images/click_on_setting.png" alt="Click Settings in Shopify."></button>
-                  <figcaption>Click Settings. Click the image to enlarge.</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div class="guide-step-split">
-              <div class="guide-step-copy">
-                <h5>Click Apps</h5>
-                <p>Click Apps in the left menu. Your installed apps page opens.</p>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Click Apps"><img loading="lazy" src="guide-images/click_on_app.png" alt="Click Apps in Shopify."></button>
-                  <figcaption>Click Apps. Click the image to enlarge.</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div class="guide-step-split">
-              <div class="guide-step-copy">
-                <h5>Click Develop apps</h5>
-                <p>Click Develop apps, then Build apps in Dev Dashboard if shown. You can also open <a href="https://dev.shopify.com/dashboard" target="_blank" rel="noopener noreferrer">https://dev.shopify.com/dashboard</a> directly.</p>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Click Develop apps"><img loading="lazy" src="guide-images/click_devlop_app.png" alt="Click Develop apps in Shopify."></button>
-                  <figcaption>Click Develop apps. Click the image to enlarge.</figcaption>
-                </figure>
-              </div>
-            </div>
-          </article>
-          <article class="guide-step" id="guide-step-shopify-02">
-            <h4>3. Create an app</h4>
-            <div class="guide-step-split">
-              <div class="guide-step-copy">
-                <h5>Open Apps in Dev Dashboard</h5>
-                <p>Select the organization that owns your store, then click Apps in the left menu.</p>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Open Apps in Dev Dashboard"><img loading="lazy" src="guide-images/click_on_apps.png" alt="Open Apps in Dev Dashboard in Shopify."></button>
-                  <figcaption>Open Apps in Dev Dashboard. Click the image to enlarge.</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div class="guide-step-split">
-              <div class="guide-step-copy">
-                <h5>Click Create app</h5>
-                <p>Click Create app at the top-right. If asked, select Start from Dev Dashboard to open the app form.</p>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Click Create app"><img loading="lazy" src="guide-images/click_on_create_app.png" alt="Click Create app in Shopify."></button>
-                  <figcaption>Click Create app. Click the image to enlarge.</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div class="guide-step-split">
-              <div class="guide-step-copy">
-                <h5>Name your app</h5>
-                <p>Enter any app name you prefer (AliSync is just an example). App URL cannot be blank. If you have no app URL, use <a href="https://shopify.dev/apps/default-app-home" target="_blank" rel="noopener noreferrer">https://shopify.dev/apps/default-app-home</a> as the App URL. Check <strong>Embed app in Shopify admin</strong>. Stay on this page and scroll down to select the API permissions before creating the app.</p>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Name your app"><img loading="lazy" src="guide-images/create_an_app1.png" alt="Shopify Create an app form highlighting required App name and App URL fields."></button>
-                  <figcaption>Choose your own app name and enter an App URL. Click image to enlarge.</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div class="guide-step-split">
-              <div class="guide-step-copy">
-                <h5>Scroll down to API access and open the scopes list</h5>
-                <ol>
-                  <li>After entering your app name and App URL, scroll down on the same <strong>Create an app</strong> page.</li>
-                  <li>Find the <strong>API access</strong> section, then locate <strong>Scopes</strong>.</li>
-                  <li>Click <strong>Select from list</strong> beside Scopes. The <strong>Select scopes</strong> window opens over the form.</li>
-                  <li>Use <strong>Search for scopes</strong> or scroll inside this window to find each group shown below. Keep the window open until you have selected all required permissions.</li>
-                </ol>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Select scopes"><img loading="lazy" src="guide-images/click_on_select_scop.png" alt="Create an app page highlighting Select from list under API access and Scopes."></button>
-                  <figcaption>Click Select from list. Click image to enlarge.</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div class="guide-step-split">
-              <div class="guide-step-copy">
-                <h5>Review the permissions to select</h5>
-                <p>Select the permissions listed below, following the screenshot walkthrough that comes next. When searching, clear the previous search before looking for the next group. For an existing app, release the updated version and approve the permission update on your store.</p>
-                <div class="guide-permissions">
-                  <h5>Permissions to enable</h5>
-                  <ul>
-                    <li><code>read_products, write_products</code><br>View/import products and update prices.</li>
-                    <li><code>read_inventory, write_inventory</code><br>Read and update product stock.</li>
-                    <li><code>read_locations</code><br>Find your store inventory location.</li>
-                    <li><code>read_orders</code><br>Sync recent Shopify orders.</li>
-                    <li><code>read_customers</code><br>Read approved customer details for orders.</li>
-                    <li><code>read_merchant_managed_fulfillment_orders, write_merchant_managed_fulfillment_orders</code><br>Read fulfillment orders and send supported tracking updates.</li>
-                  </ul>
-                </div>
-                <p class="guide-note">Write access includes matching read access. read_all_orders is optional for orders older than 60 days and needs approval. Customer data may need separate approval. write_publications is only needed if your installation manages sales-channel publishing; it is not required by the current integration.</p>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Select permissions and create the app"><img loading="lazy" src="guide-images/select_multiple_scope.png" alt="Select scopes dialog with permission checkboxes, search and the Done button highlighted."></button>
-                  <figcaption>Select the required scopes, click Done, then Create app. Click image to enlarge.</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div class="guide-step-split" id="shopify-scopes-customer">
-              <div class="guide-step-copy">
-                <h5>Select Customer permissions</h5>
-                <p>In the <strong>Select scopes</strong> window, search for <strong>Customer</strong> or scroll to that group. Select <code>read_customers</code> for the customer details used by orders. The screenshot also shows <code>write_customers</code> selected; that additional permission is not in the required list above. Keep the window open and continue to Inventory.</p>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Select Customer permissions"><img loading="lazy" src="guide-images/select_scope1.png" alt="Select scopes window showing read_customers and write_customers checked under Customer."></button>
-                  <figcaption>Select Customer permissions. Click image to enlarge.</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div class="guide-step-split" id="shopify-scopes-inventory">
-              <div class="guide-step-copy">
-                <h5>Select Inventory permissions</h5>
-                <p>Clear the search and find <strong>Inventory</strong>. Select <code>read_inventory</code> and <code>write_inventory</code>. These are the Inventory permissions, above the separate Inventory Counts group. Keep your selections and continue to Locations.</p>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Select Inventory permissions"><img loading="lazy" src="guide-images/select_scope_2.png" alt="Select scopes window showing write_inventory and read_inventory checked under Inventory."></button>
-                  <figcaption>Select Inventory permissions. Click image to enlarge.</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div class="guide-step-split" id="shopify-scopes-locations">
-              <div class="guide-step-copy">
-                <h5>Select Locations permissions</h5>
-                <p>Find <strong>Locations</strong> and select <code>read_locations</code>. The screenshot also shows <code>write_locations</code> selected; that additional permission is not in the required list above. Continue in the same window to Merchant Managed Fulfillment.</p>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Select Locations permissions"><img loading="lazy" src="guide-images/select_scope_3.png" alt="Select scopes window showing write_locations and read_locations checked under Locations."></button>
-                  <figcaption>Select Locations permissions. Click image to enlarge.</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div class="guide-step-split" id="shopify-scopes-fulfillment">
-              <div class="guide-step-copy">
-                <h5>Select Merchant Managed Fulfillment permissions</h5>
-                <p>Find <strong>Merchant Managed Fulfillment</strong>. Select <code>read_merchant_managed_fulfillment_orders</code> and <code>write_merchant_managed_fulfillment_orders</code>. Keep the window open and continue to Orders and Products.</p>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Select Merchant Managed Fulfillment permissions"><img loading="lazy" src="guide-images/select_scope_4.png" alt="Select scopes window showing both Merchant Managed Fulfillment permissions checked."></button>
-                  <figcaption>Select Merchant Managed Fulfillment permissions. Click image to enlarge.</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div class="guide-step-split" id="shopify-scopes-orders-products">
-              <div class="guide-step-copy">
-                <h5>Select Orders and Products, then click Done</h5>
-                <p>Find <strong>Orders</strong> and select <code>read_orders</code>. The screenshot also shows <code>write_orders</code> selected; that additional permission is not in the required list above. Next, find <strong>Products</strong> and select <code>read_products</code> and <code>write_products</code>. Review your selections across all five screenshots, then click <strong>Done</strong> at the bottom-right of the window. The window closes and you return to the Create an app form.</p>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Select Orders and Products, then click Done"><img loading="lazy" src="guide-images/select_scope5.png" alt="Select scopes window showing Orders and Products permissions, with an arrow pointing to Done."></button>
-                  <figcaption>Select Orders and Products, then click Done. Click image to enlarge.</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div class="guide-step-copy" id="shopify-submit-create-app">
-              <h5>Return to the form and create your app</h5>
-              <ol>
-                <li>After clicking <strong>Done</strong>, check that your selected scopes appear in the <strong>API access &gt; Scopes</strong> field.</li>
-                <li>Scroll back to the top of the <strong>Create an app</strong> page. Review the app name and App URL you entered.</li>
-                <li>Click <strong>Create app</strong> at the top-right. Wait for Shopify to finish creating the app and open its dashboard.</li>
-                <li>In the new app dashboard, open <strong>Versions</strong> from the app menu, then click <strong>Create version</strong>. Continue with the version settings in the next step. If Shopify opens the version form directly, continue there.</li>
-              </ol>
-            </div>
-          </article>
-          <article class="guide-step guide-step-split" id="guide-step-shopify-03">
-            <div class="guide-step-copy">
-              <h4>4. Configure an app version</h4>
-              <ol>
-                <li>From your newly created app dashboard, click <strong>Versions</strong> in the app menu, then <strong>Create version</strong> at the top-right. If the version form is already open, continue below.</li>
-                <li>App URL cannot be blank. Use <a href="https://alisync.retradviews.com/" target="_blank" rel="noopener noreferrer">https://alisync.retradviews.com/</a> for AliSync, or <a href="https://shopify.dev/apps/default-app-home" target="_blank" rel="noopener noreferrer">https://shopify.dev/apps/default-app-home</a> if you have no app URL. Keep <strong>Embed app in Shopify admin</strong> checked, as selected when creating the app.</li>
-                <li>Choose the latest stable Webhooks API version.</li>
-                <li>For this manual credentials method, leave Redirect URLs empty and Use legacy install flow unchecked. Use the permissions listed in the Select scopes flow above.</li>
-              </ol>
-              <p class="guide-note">These settings are for your own app and store in the same organization. Keep the existing configuration for an embedded AliSync App Store installation.</p>
-            </div>
-            <div>
-              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Configure an app version"><img loading="lazy" src="guide-images/shopify_app_create_version.png" alt="Shopify Dev Dashboard Versions page with Create version highlighted in the top-right corner."></button>
-                <figcaption>Open Versions, then click Create version at the top-right. Click image to enlarge.</figcaption>
-              </figure>
-            </div>
-          </article>
-          <article class="guide-step guide-step-split" id="guide-step-shopify-05">
-            <div class="guide-step-copy">
-              <h4>5. Release and install</h4>
-              <ol>
-                <li>Click Release. If asked for a version name, enter AliSync V1 and click Release again.</li>
-                <li>Open Overview or Home, find Installs and click Install app. You can also use the app list three-dot menu.</li>
-                <li>Choose the same store whose domain you saved. Review permissions and click Install.</li>
-                <li>After installation, return to Dev Dashboard &gt; your app &gt; Settings.</li>
-              </ol>
-              <p class="guide-note">After changing permissions, approve the update in your store too.</p>
-            </div>
-            <div>
-              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Release and install"><img loading="lazy" src="guide-images/install_shopify_app.png" alt="Shopify Dev Dashboard Apps list with the app menu open and Install app available."></button>
-                <figcaption>Release and install. Click image to enlarge.</figcaption>
-              </figure>
-            </div>
-          </article>
-          <article class="guide-step guide-step-split" id="guide-step-shopify-06">
-            <div class="guide-step-copy">
-              <h4>6. Copy the app credentials</h4>
-              <ol>
-                <li>Under Settings &gt; Credentials, click the copy icon beside Client ID.</li>
-                <li>Copy Client secret separately; reveal it only if needed. Keep it private.</li>
-                <li>Return to AliSync and open Authenticate Shopify or Reconnect Shopify.</li>
-              </ol>
-              <p class="guide-note">Keep the secret private; it is not your Shopify password.</p>
-            </div>
-            <div>
-              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Copy the app credentials"><img loading="lazy" src="guide-images/shopify_credential.png" alt="Shopify app Settings with the copy buttons beside Client ID and masked Client secret highlighted."></button>
-                <figcaption>Click the copy icon beside each credential. Click image to enlarge.</figcaption>
-              </figure>
-            </div>
-          </article>
-          <article class="guide-step guide-step-split" id="guide-step-shopify-07">
-            <div class="guide-step-copy">
-              <h4>7. Save and authenticate</h4>
-              <ol>
-                <li>Open <a href="https://alisync.retradviews.com/" target="_blank" rel="noopener noreferrer">https://alisync.retradviews.com/</a> and go to the Shopify connection form.</li>
-                <li>Enter your-store.myshopify.com, then paste your Client ID and Client Secret.</li>
-                <li>Click Save &amp; Authenticate and wait for Shopify Connected.</li>
-                <li>Continue to Connect AliExpress below.</li>
-              </ol>
-            </div>
-            <div>
-              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Save and authenticate"><img loading="lazy" src="guide-images/connect_shopify.png" alt="Authenticate Shopify form with Shopify store, Client ID, Client Secret and Save &amp; Authenticate."></button>
-                <figcaption>Save and authenticate. Click image to enlarge.</figcaption>
-              </figure>
-            </div>
-          </article>
+          <h4>Install AliSync on your store</h4>
+          <ol>
+            <li>In AliSync, select Connect Shopify and enter your store's myshopify.com domain.</li>
+            <li>Select Continue to Shopify. Sign in to Shopify and approve the permissions requested by AliSync.</li>
+            <li>Shopify opens AliSync inside your store admin. Sign in to your AliSync account to finish connecting.</li>
+          </ol>
+          <p>When you open an installed AliSync app from Shopify Admin, it connects automatically after AliSync sign-in. Use Reconnect Shopify to renew authorization or move an existing connection to AliSync.</p>
+          <p>If Shopify cannot install AliSync on your store, contact AliSync support. You do not need to create an app or enter a Client ID or Client Secret.</p>
         </div>
       </details>
+
       <details class="tutorial-card guide-searchable" id="tutorial-aliexpress">
         <summary>03. Connect AliExpress</summary>
         <div class="tutorial-body">
-          <p class="guide-note">How to follow this guide: the left menu opens pages inside AliSync. A popup is a smaller window over the current page; scroll inside it if the buttons are below the visible area. A new tab appears at the top of your browser; click the original AliSync tab to return. You can click any screenshot to enlarge it, then click Close screenshot to return here.</p>
-          <p>Follow the screens below to create your AliExpress developer app, copy its credentials, authorize your buying account and return to AliSync. Keep AliSync open in one browser tab and the AliExpress developer portal in another so you can copy values between them.</p>
+          <p>Connect your AliExpress account to import products, update prices and inventory, and manage supplier orders.</p>
+          <div class="guide-preparation"><h5>Before you start</h5>
+            <ul><li>Have an AliExpress account ready.</li><li>Keep AliSync open in one browser tab.</li><li>Open AliExpress Open Platform in another tab.</li></ul>
+          </div>
           <article class="guide-step guide-step-split" id="guide-step-aliexpress-01">
-            <div class="guide-step-copy">
-              <h4>1. Register or sign in</h4>
-              <ol>
-                <li>Keep your AliSync tab open. In a second tab, open <a href="https://openservice.aliexpress.com/" target="_blank" rel="noopener noreferrer">AliExpress Open Platform</a>.</li>
-                <li>Use the portal sign-in option. In the <strong>Register/Sign in</strong> window, enter your email or phone number and follow the displayed sign-in prompts. If you do not have an account, complete registration first.</li>
-                <li>Complete any verification or developer registration requested for your account. Once signed in, return to the Open Platform home page.</li>
-                <li>Check the signed-in account at the top-right. Next, open <strong>App Console</strong> as shown below.</li>
-              </ol>
-              <p class="guide-note">Use the AliExpress account you intend to connect.</p>
+            <div class="guide-step-copy"><h4>1. Sign in to AliExpress</h4>
+          <p>Open <a href="https://openservice.aliexpress.com/" target="_blank" rel="noopener noreferrer">AliExpress Open Platform &#8599;</a>.</p>
+          <p>Click <strong>Register / Sign in</strong> and sign in using your AliExpress account.</p>
+          <p>If you do not have an account, create one and complete the required verification.</p>
             </div>
-            <div>
-              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Register or sign in"><img loading="lazy" src="guide-images/aliexpress_login.png" alt="AliExpress Register/Sign in dialog with email or phone number and sign-in options."></button>
-                <figcaption>Register or sign in. Click image to enlarge.</figcaption>
-              </figure>
-            </div>
+          <div><figure class="guide-shot">
+            <button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Register / Sign in to your AliExpress account."><img loading="lazy" src="guide-images/aliexpress_login.png" alt="AliExpress Register/Sign in window with email or phone and sign-in options."></button>
+            <figcaption>Register / Sign in to your AliExpress account. Click image to enlarge.</figcaption>
+          </figure></div>
           </article>
-          <article class="guide-step" id="guide-step-aliexpress-02">
-            <h4>2. Create the appropriate application</h4>
-            <div class="guide-step-split">
-              <div class="guide-step-copy">
-                <h5>1. Open App Console</h5>
-                <ol><li>On the signed-in Open Platform home page, find <strong>App Console</strong> in the top navigation.</li><li>Open that menu and click <strong>App Console</strong> in the dropdown shown in the screenshot.</li><li>The application list opens. This is where you create an app or reopen one you already created.</li></ol>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 1. Open App Console"><img loading="lazy" src="guide-images/aliespress_create_app_1.png" alt="AliExpress Open Platform home with App Console menu highlighted."></button>
-                  <figcaption>Open App Console. Click image to enlarge.</figcaption>
-                </figure>
-              </div>
+          <article class="guide-step" id="guide-step-aliexpress-02"><h4>2. Create your AliExpress app</h4>
+          <div class="guide-step-split">
+            <div class="guide-step-copy"><h5>Open App Console</h5>
+          <p>Click <strong>App Console</strong> in the top menu, then select <strong>App Console</strong> from the dropdown.</p>
             </div>
-            <div class="guide-step-split">
-              <div class="guide-step-copy">
-                <h5>2. Click Create</h5>
-                <ol><li>On the application list page, click the blue <strong>Create</strong> button on the left, below the search filters.</li><li>The <strong>Create App</strong> flow opens at <strong>Select App Category</strong>.</li><li>If you already have the correct Drop Shipping app, open that app instead and continue with its API access and credentials below.</li></ol>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 2. Click Create"><img loading="lazy" src="guide-images/aliespress_create_app_2.png" alt="AliExpress App Console with the Create button highlighted."></button>
-                  <figcaption>Click Create. Click image to enlarge.</figcaption>
-                </figure>
-              </div>
+          <div><figure class="guide-shot">
+            <button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Open App Console from the top menu."><img loading="lazy" src="guide-images/aliespress_create_app_1.png" alt="AliExpress Open Platform with App Console highlighted."></button>
+            <figcaption>Open App Console from the top menu. Click image to enlarge.</figcaption>
+          </figure></div>
+          </div>
+          <div class="guide-step-split">
+            <div class="guide-step-copy"><h5>Click Create</h5>
+          <p>Click the blue <strong>Create</strong> button to start creating your app.</p>
             </div>
-            <div class="guide-step-split">
-              <div class="guide-step-copy">
-                <h5>3. Choose Drop Shipping</h5>
-                <ol><li>On <strong>Select App Category</strong>, scroll down until you see the <strong>Drop Shipping</strong> row.</li><li>Click <strong>Create App</strong> on the right of that row.</li><li>The next screen is <strong>Fill App Information</strong>. Confirm that <strong>App Category</strong> says <strong>Drop Shipping</strong>.</li><li>If Drop Shipping is unavailable or cannot be selected, check your developer profile eligibility or contact AliExpress support before continuing.</li></ol>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 3. Choose Drop Shipping"><img loading="lazy" src="guide-images/aliespress_create_app_3.png" alt="Select App Category page showing Drop Shipping with Create App."></button>
-                  <figcaption>Choose Drop Shipping. Click image to enlarge.</figcaption>
-                </figure>
-              </div>
+          <div><figure class="guide-shot">
+            <button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Click the blue Create button."><img loading="lazy" src="guide-images/aliespress_create_app_2.png" alt="App Console application list with Create highlighted."></button>
+            <figcaption>Click the blue Create button. Click image to enlarge.</figcaption>
+          </figure></div>
+          </div>
+          <div class="guide-step-split">
+            <div class="guide-step-copy"><h5>Select Drop Shipping</h5>
+          <p>Scroll down to <strong>Drop Shipping</strong> and click <strong>Create App</strong> beside it.</p>
             </div>
-            <div class="guide-step-split">
-              <div class="guide-step-copy">
-                <h5>4. Enter your app details</h5>
-                <ol><li>In <strong>App Name</strong>, enter a name for your own application, such as AliSync.</li><li>Switch to your AliSync tab. Click <strong>Connect AliExpress</strong> on account setup, or <strong>Authenticate AliExpress</strong> / <strong>Reconnect AliExpress</strong> on the dashboard. The connection dialog opens.</li><li>Copy the full value shown in <strong>Registered callback URL</strong>. If it is blank, ask your app administrator for the callback URL configured for this installation before submitting the app.</li><li>Switch back to the AliExpress <strong>Fill App Information</strong> page and paste that exact value into <strong>Callback URL</strong>. This is the address AliExpress will return you to after authorization.</li><li>In <strong>App Description</strong>, describe how your app will use AliExpress, for example importing supplier products and managing your store workflow.</li><li>Under <strong>App Logo</strong>, click the plus sign, choose your logo file and wait for the upload to appear. Follow the image requirements displayed on the form.</li><li>Keep the AliSync tab open. Continue to review and submit the AliExpress form below.</li></ol>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 4. Enter your app details"><img loading="lazy" src="guide-images/aliespress_create_app_4.png" alt="Drop Shipping app form with App Name, Callback URL, App Description and App Logo fields."></button>
-                  <figcaption>Enter your app details. Click image to enlarge.</figcaption>
-                </figure>
-              </div>
+          <div><figure class="guide-shot">
+            <button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Find Drop Shipping, then click Create App."><img loading="lazy" src="guide-images/aliespress_create_app_3.png" alt="Select App Category page with Drop Shipping and Create App highlighted."></button>
+            <figcaption>Find Drop Shipping, then click Create App. Click image to enlarge.</figcaption>
+          </figure></div>
+          </div>
+          <div class="guide-step-split">
+            <div class="guide-step-copy"><h5>Enter App Name</h5>
+          <p>Enter a name for your app, such as <strong>AliSync</strong>.</p>
             </div>
-            <div class="guide-step-split">
-              <div class="guide-step-copy">
-                <h5>5. Review and submit</h5>
-                <ol><li>Review <strong>App Name</strong>, <strong>Callback URL</strong>, <strong>App Description</strong> and the uploaded logo. Use your own values; the screenshot is an example.</li><li>Scroll to the bottom of the form and click the blue <strong>Submit</strong> button.</li><li>If a field error appears, correct that field and submit again. After a successful submission, the portal opens <strong>Create App Success</strong> and displays <strong>Your App Created successfully.</strong></li></ol>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 5. Review and submit"><img loading="lazy" src="guide-images/aliespress_create_app_5.png" alt="Completed AliExpress app information example with Submit button."></button>
-                  <figcaption>Review and submit. Click image to enlarge.</figcaption>
-                </figure>
-              </div>
+          <div><figure class="guide-shot">
+            <button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Enter your chosen name in App Name."><img loading="lazy" src="guide-images/aliespress_create_app_4.png" alt="Fill App Information form with App Name, Callback URL, App Description and App Logo fields."></button>
+            <figcaption>Enter your chosen name in App Name. Click image to enlarge.</figcaption>
+          </figure></div>
+          </div>
+          <div class="guide-step-split">
+            <div class="guide-step-copy"><h5>Get your Callback URL</h5>
+          <p>Return to your AliSync dashboard.</p>
+          <p>Under <strong>Account connections</strong>, click <strong>Connect AliExpress</strong> or <strong>Authenticate AliExpress</strong>.</p>
             </div>
-            <div class="guide-step-split">
-              <div class="guide-step-copy">
-                <h5>6. Open your app overview</h5>
-                <ol><li>On the success screen, click the blue <strong>Overview</strong> button to open your new app.</li><li>If you clicked <strong>Back to App List</strong> instead, find the app you just created in the list and open it.</li><li>Check the app name and status, then review its API access and credentials in the next steps. App creation and approval for API access are separate stages.</li></ol>
-              </div>
-              <div>
-                <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: 6. Open your app overview"><img loading="lazy" src="guide-images/aliespress_create_app_6.png" alt="AliExpress confirmation that the app was created successfully, with Overview and Back to App List buttons."></button>
-                  <figcaption>Open your app overview. Click image to enlarge.</figcaption>
-                </figure>
-              </div>
+          <div><figure class="guide-shot">
+            <button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Open Authenticate AliExpress under Account connections."><img loading="lazy" src="guide-images/shopify_ali_authenticate.png" alt="AliSync dashboard showing Account connections and Authenticate AliExpress."></button>
+            <figcaption>Open Authenticate AliExpress under Account connections. Click image to enlarge.</figcaption>
+          </figure></div>
+          </div>
+          <div class="guide-step-split">
+            <div class="guide-step-copy"><h5>Copy the Registered callback URL</h5>
+          <p>Copy the <strong>Registered callback URL</strong> and keep this window open.</p>
+          <p>Select the complete address in the field and copy it. If the field is blank, ask the person managing your AliSync installation for the correct address.</p>
             </div>
+          <div><figure class="guide-shot">
+            <button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Copy the complete Registered callback URL from this field."><img loading="lazy" src="guide-images/authenticate_ali.png" alt="AliSync connection dialog showing Registered callback URL beneath App Key and App Secret."></button>
+            <figcaption>Copy the complete Registered callback URL from this field. Click image to enlarge.</figcaption>
+          </figure></div>
+          </div>
+          <div class="guide-step-split" id="guide-step-aliexpress-05">
+            <div class="guide-step-copy"><h5>Paste your Callback URL</h5>
+          <p>Return to the AliExpress tab and paste the copied link into <strong>Callback URL</strong>.</p>
+          <p class="guide-note"><strong>Important:</strong> Copy the complete link without making any changes.</p>
+            </div>
+          <div><figure class="guide-shot">
+            <button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Paste the copied address into Callback URL."><img loading="lazy" src="guide-images/aliespress_create_app_4.png" alt="AliExpress application form showing the Callback URL field."></button>
+            <figcaption>Paste the copied address into Callback URL. Click image to enlarge.</figcaption>
+          </figure></div>
+          </div>
+          <div class="guide-step-split">
+            <div class="guide-step-copy"><h5>Enter App Description</h5>
+          <p>Copy and paste the following description into <strong>App Description</strong>.</p>
+          <blockquote><p>Import AliExpress products into my Shopify store, sync prices and inventory, and manage supplier orders.</p></blockquote>
+          <button type="button" class="btn btn-sm" data-copy="Import AliExpress products into my Shopify store, sync prices and inventory, and manage supplier orders." onclick="copyGuideValue(this)">Copy description</button>
+            </div>
+          <div><figure class="guide-shot">
+            <button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Paste the description into App Description."><img loading="lazy" src="guide-images/aliespress_create_app_4.png" alt="AliExpress application form showing the App Description field."></button>
+            <figcaption>Paste the description into App Description. Click image to enlarge.</figcaption>
+          </figure></div>
+          </div>
+          <div class="guide-step-split">
+            <div class="guide-step-copy"><h5>Upload App Logo</h5>
+          <p>Click the <strong>+</strong> icon and upload your store or business logo.</p>
+            </div>
+          <div><figure class="guide-shot">
+            <button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Click the plus icon under App Logo."><img loading="lazy" src="guide-images/aliespress_create_app_4.png" alt="AliExpress application form showing the App Logo upload area with a plus icon."></button>
+            <figcaption>Click the plus icon under App Logo. Click image to enlarge.</figcaption>
+          </figure></div>
+          </div>
+          <div class="guide-step-split">
+            <div class="guide-step-copy"><h5>Submit your application</h5>
+          <p>Review your details and click <strong>Submit</strong>.</p>
+            </div>
+          <div><figure class="guide-shot">
+            <button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Review your own app details, then click Submit."><img loading="lazy" src="guide-images/aliespress_create_app_5.png" alt="Completed AliExpress app information example with the Submit button."></button>
+            <figcaption>Review your own app details, then click Submit. Click image to enlarge.</figcaption>
+          </figure></div>
+          </div>
+          <div class="guide-step-split">
+            <div class="guide-step-copy"><h5>Open Overview</h5>
+          <p>Once your app is created successfully, click <strong>Overview</strong>.</p>
+            </div>
+          <div><figure class="guide-shot">
+            <button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Click Overview after the success message."><img loading="lazy" src="guide-images/aliespress_create_app_6.png" alt="AliExpress app creation success screen with Overview and Back to App List buttons."></button>
+            <figcaption>Click Overview after the success message. Click image to enlarge.</figcaption>
+          </figure></div>
+          </div>
           </article>
           <article class="guide-step" id="guide-step-aliexpress-03">
-            <div class="guide-step-copy">
-              <h4>3. Review API access</h4>
-              <ol>
-                <li>From your app overview, open the area listing API permissions or API packages available to that app. The menu label depends on your developer account; use the permissions area shown in your portal.</li>
-                <li>Check access for the features you intend to use: product lookup, shipping quotes and supplier-order status.</li>
-                <li>If a required API package shows an application or approval action, follow that portal flow and check its resulting status before relying on the feature.</li>
-                <li>Once the required access is available, stay in the same app and locate its credentials below.</li>
-              </ol>
-              <p class="guide-note">API access means permission for AliSync to exchange product and order information with AliExpress. AliExpress must approve the permissions your app needs.</p>
+            <div class="guide-step-copy"><h4>3. Check API permissions</h4>
+          <p>API permissions allow AliSync to access the AliExpress features you need.</p>
+          <p>Open your app's API permissions or packages section and check access for:</p>
+          <ul><li>Product information</li><li>Shipping costs</li><li>Supplier orders and order status</li></ul>
+          <p>If approval is required, apply and wait for AliExpress approval.</p>
+          <!-- Add a sanitized screenshot of the app API permissions and approval status when available. -->
             </div>
+
           </article>
-          <article class="guide-step" id="guide-step-aliexpress-04">
-            <div class="guide-step-copy">
-              <h4>4. Find App Key and App Secret</h4>
-              <ol>
-                <li>In the app you just created, open its overview or app settings and locate <strong>App Key</strong> and <strong>App Secret</strong>. Use the credential controls provided for that app; their location can vary by developer account.</li>
-                <li>Copy the <strong>App Key</strong>. Switch to the AliSync connection dialog and paste it into <strong>AliExpress App Key</strong>.</li>
-                <li>Return to the same AliExpress app, reveal or copy its <strong>App Secret</strong> using the available control, then paste it into <strong>AliExpress App Secret</strong> in AliSync.</li>
-                <li>Keep the dialog open and compare the callback URL before clicking Save &amp; Authenticate.</li>
-              </ol>
-              <p class="guide-note">Keep the secret private. These are not your account password.</p>
+          <article class="guide-step guide-step-split" id="guide-step-aliexpress-04">
+            <div class="guide-step-copy"><h4>4. Copy App Key and App Secret</h4>
+          <p>Open your app's <strong>Overview</strong> or settings page.</p>
+          <p>Locate the following two details:</p><ul><li><strong>App Key</strong></li><li><strong>App Secret</strong></li></ul>
+          <p>Use the copy control beside each value if available, or select and copy it. Paste each value into the matching field in AliSync.</p>
+          <div class="guide-table-wrap"><table><thead><tr><th scope="col">AliExpress</th><th scope="col">AliSync</th></tr></thead><tbody>
+          <tr><td>App Key</td><td>AliExpress App Key</td></tr><tr><td>App Secret</td><td>AliExpress App Secret</td></tr>
+          </tbody></table></div>
+          <p class="guide-note"><strong>Important:</strong> Keep your App Secret private.</p>
+          <!-- Add a screenshot of AliExpress App Key and App Secret with the actual values hidden when available. -->
             </div>
-          </article>
-          <article class="guide-step" id="guide-step-aliexpress-05">
-            <div class="guide-step-copy">
-              <h4>5. Register the callback URL</h4>
-              <ol>
-                <li>In the AliSync connection dialog, read the full <strong>Registered callback URL</strong>. This is the callback you copied while creating the app.</li>
-                <li>Switch to your AliExpress app settings and compare its <strong>Callback URL</strong> with that value. Compare the whole address character by character, including https://, the website name, everything after it and any final slash (/).</li>
-                <li>If they differ, enter the correct callback for your installation in both places and save the AliExpress app settings using the save or submit control shown there.</li>
-                <li>Return to the original AliSync tab. Keep this tab open throughout authorization; you will paste the returned code here.</li>
-              </ol>
-              <p class="guide-note">The full URL must match. Ask your app administrator if it is blank.</p>
-            </div>
+          <div><figure class="guide-shot">
+            <button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Paste App Key and App Secret into the matching AliSync fields."><img loading="lazy" src="guide-images/authenticate_ali.png" alt="AliSync credential entry fields with no actual credentials displayed."></button>
+            <figcaption>Paste App Key and App Secret into the matching AliSync fields. Click image to enlarge.</figcaption>
+          </figure></div>
           </article>
           <article class="guide-step guide-step-split" id="guide-step-aliexpress-06">
-            <div class="guide-step-copy">
-              <h4>6. Save and open authorization</h4>
-              <ol>
-                <li>If the dialog is closed, click <strong>Connect AliExpress</strong>, <strong>Authenticate AliExpress</strong> or <strong>Reconnect AliExpress</strong> from the setup screen or dashboard.</li>
-                <li>Check <strong>AliExpress App Key</strong>, <strong>AliExpress App Secret</strong> and <strong>Registered callback URL</strong>. For first-time setup, enter all three values from the same app.</li>
-                <li>Click <strong>Save &amp; Authenticate</strong> at the bottom-right. AliSync saves the credentials and opens the AliExpress authorization page in a new browser tab.</li>
-                <li>The original AliSync dialog now shows <strong>Enter authorization code</strong>, and the save button changes to <strong>Authorization opened</strong>. Leave this tab open and switch to the new AliExpress tab.</li>
-                <li>If no authorization tab opens, allow pop-ups for AliSync, close and reopen the connection dialog, then click <strong>Save &amp; Authenticate</strong> again. If an error appears in the dialog, correct it before continuing.</li>
-              </ol>
+            <div class="guide-step-copy"><h4>5. Save and authenticate</h4>
+          <p>Return to AliSync and check that all three fields are filled correctly.</p>
+          <ul><li>AliExpress App Key</li><li>AliExpress App Secret</li><li>Registered callback URL</li></ul>
+          <p>Click <strong>Save &amp; Authenticate</strong>.</p>
+          <p>AliExpress will open in a new tab. Keep the original AliSync tab open.</p>
             </div>
-            <div>
-              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Save and open authorization"><img loading="lazy" src="guide-images/authenticate_ali.png" alt="Authenticate AliExpress form with App Key, App Secret, Registered callback URL and Save &amp; Authenticate."></button>
-                <figcaption>Save and open authorization. Click image to enlarge.</figcaption>
-              </figure>
-            </div>
+          <div><figure class="guide-shot">
+            <button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Review all three fields, then click Save &amp;amp; Authenticate."><img loading="lazy" src="guide-images/authenticate_ali.png" alt="Authenticate AliExpress dialog with App Key, App Secret, Registered callback URL and Save &amp; Authenticate."></button>
+            <figcaption>Review all three fields, then click Save &amp; Authenticate. Click image to enlarge.</figcaption>
+          </figure></div>
           </article>
           <article class="guide-step" id="guide-step-aliexpress-07">
-            <div class="guide-step-copy">
-              <h4>7. Choose the intended buying account</h4>
-              <ol>
-                <li>In the new authorization tab, sign in to the AliExpress buying account you intend to connect. If a different account is already signed in, switch to the intended account before approving.</li>
-                <li>Review the app and authorization request shown by AliExpress, then use the approval or authorization button on that page. Its label can vary with the sign-in screen.</li>
-                <li>After approval, AliExpress redirects this tab to the <strong>Callback URL</strong> registered for your app. On the AliSync callback page, you should see an authorization code and a <strong>Copy code</strong> button.</li>
-                <li>Keep the callback tab open. The next step is to copy its code back into the original AliSync connection dialog; reaching the callback page alone does not finish the connection.</li>
-              </ol>
-              <p class="guide-note">Your AliSync email and AliExpress buying account can be different.</p>
+            <div class="guide-step-copy"><h4>6. Authorize your AliExpress account</h4>
+          <p>Sign in to the AliExpress account you want to use for purchasing products.</p>
+          <p>Review the requested permissions and click <strong>Authorize</strong> or the approval button displayed.</p>
+          <p>You will be redirected to a page showing your authorization code.</p>
+          <!-- Add a screenshot of the AliExpress authorization approval button when available. -->
             </div>
+
+          </article>
+          <article class="guide-step guide-step-split" id="guide-step-aliexpress-copy-code">
+            <div class="guide-step-copy"><h4>7. Copy the authorization code</h4>
+          <p>Click <strong>Copy code</strong>.</p><p>Return to your original AliSync tab.</p>
+            </div>
+          <div><figure class="guide-shot">
+            <button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Click Copy code, then return to the original AliSync tab."><img loading="lazy" src="guide-images/authorization_code.png" alt="AliSync authorization callback page showing the code field and Copy code button."></button>
+            <figcaption>Click Copy code, then return to the original AliSync tab. Click image to enlarge.</figcaption>
+          </figure></div>
           </article>
           <article class="guide-step guide-step-split" id="guide-step-aliexpress-08">
-            <div class="guide-step-copy">
-              <h4>8. Copy and paste the authorization code</h4>
-              <ol>
-                <li>On the callback page, click <strong>Copy code</strong>. When copying succeeds, the button shows <strong>Copied!</strong>. If your browser blocks clipboard access, select the displayed code and copy it manually.</li>
-                <li>Switch back to the original AliSync browser tab where the connection dialog is still open.</li>
-                <li>Paste only the code into <strong>Enter authorization code</strong>, then click <strong>Connect AliExpress</strong> beneath that field.</li>
-                <li>Wait while the button shows <strong>Connecting...</strong>. On success, the dialog closes and AliSync refreshes the connection status and shows a connected message.</li>
-                <li>Confirm the setup screen or dashboard shows AliExpress connected before testing a product. If the code is expired or already used, reopen the connection dialog and repeat authorization to obtain a fresh code.</li>
-              </ol>
-              <p class="guide-note">Codes expire and work once. If Copy code is unavailable, copy the URL value after code= and before &amp;.</p>
+            <div class="guide-step-copy"><h4>8. Complete the connection</h4>
+          <p>Paste the copied code into <strong>Enter authorization code</strong>.</p>
+          <p>Click <strong>Connect AliExpress</strong> and wait for confirmation.</p>
             </div>
-            <div>
-              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Copy and paste the authorization code"><img loading="lazy" src="guide-images/authorization_code.png" alt="AliSync authorization callback showing the authorization code field and Copy code button."></button>
-                <figcaption>Copy and paste the authorization code. Click image to enlarge.</figcaption>
-              </figure>
-            </div>
+          <div><figure class="guide-shot">
+            <button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Paste the code, then click Connect AliExpress."><img loading="lazy" src="guide-images/reconnectaliexpress.png" alt="AliSync connection dialog with Enter authorization code and Connect AliExpress."></button>
+            <figcaption>Paste the code, then click Connect AliExpress. Click image to enlarge.</figcaption>
+          </figure></div>
           </article>
-          <article class="guide-step" id="guide-step-aliexpress-09">
-            <div class="guide-step-copy">
-              <h4>9. Test a supplier product</h4>
-              <ol>
-                <li>After confirming the connection, open <strong>Fetch &amp; Import</strong> from the AliSync sidebar.</li>
-                <li>Paste an AliExpress product URL or product ID into the product input, then click <strong>Fetch Products</strong>.</li>
-                <li>Wait for the product result and review its title, images, variants and prices. Fetching previews the supplier data; continue with the import controls only when you are ready to add it to Shopify.</li>
-                <li>If fetching reports an authorization or API-access error, check the connected account and the API permissions of the app you created before retrying.</li>
-              </ol>
+          <div class="guide-preparation" id="guide-step-shopify-09"><h5>&#9989; AliExpress connected successfully</h5>
+          <p>Your dashboard should now show <strong>AliExpress Connected</strong>.</p>
+          <p>If you completed section 02, your Shopify store and AliExpress account are now both connected to AliSync. Confirm that both connections show as connected on the dashboard.</p>
+          <!-- Add a screenshot showing both accounts connected when available; do not use the authentication-pending screenshot here. -->
+          </div>
+          <article class="guide-step guide-step-split" id="guide-step-aliexpress-09">
+            <div class="guide-step-copy"><h4>9. Test your connection</h4>
+          <ol><li>Open <strong>Fetch &amp; Import</strong>.</li><li>Paste an AliExpress product URL or product ID.</li><li>Click <strong>Fetch Products</strong>.</li></ol>
+          <p>If the product details appear, your connection is working for product lookup.</p>
+          <p>Fetching a product only displays a preview. It will be added to Shopify when you choose to import it.</p>
             </div>
+          <div><figure class="guide-shot">
+            <button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Click Fetch Products and check that a product preview appears."><img loading="lazy" src="guide-images/fetchproduct.png" alt="Fetch &amp; Import page showing a product ID, Fetch Products and a fetched product preview."></button>
+            <figcaption>Click Fetch Products and check that a product preview appears. Click image to enlarge.</figcaption>
+          </figure></div>
           </article>
-          <article class="guide-step guide-step-split" id="guide-step-aliexpress-10">
-            <div class="guide-step-copy">
-              <h4>10. Recover an expired connection</h4>
-              <ol>
-                <li>On the affected AliSync website, click <strong>Reconnect AliExpress</strong> to reopen the connection dialog.</li>
-                <li>Check the saved <strong>App Key</strong> and <strong>Registered callback URL</strong>. If the secret field says <strong>Saved securely - leave blank to reuse</strong>, you can leave it blank for the same App Key. If you change the App Key, enter its matching App Secret.</li>
-                <li>Click <strong>Save &amp; Authenticate</strong>, switch to the new AliExpress tab and authorize the intended buying account again.</li>
-                <li>After the redirect, click <strong>Copy code</strong> on the callback page. Return to the original AliSync tab, paste the new code and click <strong>Connect AliExpress</strong>.</li>
-                <li>Wait for the connected status, then retry the product or order action that previously failed.</li>
-              </ol>
-              <p class="guide-note">AliSync normally renews the connection automatically. If it can no longer do so, follow these steps to reconnect your account.</p>
-            </div>
-            <div>
-              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Recover an expired connection"><img loading="lazy" src="guide-images/reconnectaliexpress.png" alt="Authenticate AliExpress dialog with App Key, App Secret, callback URL and authorization code fields."></button>
-                <figcaption>Recover an expired connection. Click image to enlarge.</figcaption>
-              </figure>
-            </div>
-          </article>
-          <article class="guide-step" id="guide-step-shopify-09">
-            <div class="guide-step-copy">
-              <h4>11. Test Shopify</h4>
-              <ol>
-                <li>In AliSync, select the Shopify store you connected earlier. Open <strong>Fetch &amp; Import</strong> and review the test product you fetched.</li>
-                <li>When ready to add it to that store, use the product import controls and wait for the import to finish. Open <strong>Imported Products</strong> to find the imported item.</li>
-                <li>Open the item in Shopify and compare its variants, prices and inventory with the values you intended to import.</li>
-                <li>If you also use Orders, return to AliSync, open <strong>Orders</strong> and sync a recent Shopify order to verify it appears for the selected store.</li>
-              </ol>
-              <p class="guide-note">Older orders may need additional permissions.</p>
-            </div>
-          </article>
+          <div class="guide-step-copy"><h5>Already have an AliExpress app?</h5>
+          <p>Open your existing Drop Shipping app, check its permissions and callback URL, then continue from <a href="#guide-step-aliexpress-04">Step 4</a>.</p></div>
+          <div class="guide-step-copy" id="guide-step-aliexpress-10"><h5>Having trouble connecting?</h5>
+          <div class="guide-table-wrap"><table><thead><tr><th scope="col">Problem</th><th scope="col">Solution</th></tr></thead><tbody>
+          <tr><td>Authorization page does not open</td><td>Allow browser pop-ups, reopen the AliSync connection window and try Save &amp; Authenticate again.</td></tr>
+          <tr><td>Invalid callback URL</td><td>Make sure both callback URLs match exactly.</td></tr>
+          <tr><td>Authorization code expired</td><td>Authorize again to get a new code.</td></tr>
+          <tr><td>API permission denied</td><td>Check your app's API approval status.</td></tr>
+          <tr><td>Connection expired</td><td>Click <strong>Reconnect AliExpress</strong> and authorize again.</td></tr>
+          </tbody></table></div></div>
         </div>
       </details>
       <details class="tutorial-card guide-searchable" id="tutorial-plans">
@@ -1053,16 +806,13 @@
                 <li>At the top-right of AliSync, open the store selector and choose the store you want to manage. Wait for the page to reload for that store.</li>
                 <li>Check the displayed store again before importing products, changing prices or working with orders. Each store has its own plan.</li>
                 <li>Open <strong>Dashboard</strong> and review the connection status. Click <strong>Reconnect Shopify</strong> or <strong>Reconnect AliExpress</strong> for the connection that needs attention.</li>
-                <li>For Shopify opened inside Shopify Admin, follow the connection result shown by AliSync. For the manual Shopify connection window, review the store and app details and use <strong>Save &amp; Authenticate</strong>.</li>
+                <li>Select Reconnect Shopify inside Shopify Admin. From the standalone dashboard, enter your store domain and select Continue to Shopify to approve installation.</li>
                 <li>For AliExpress, follow section <strong>03. Connect AliExpress</strong>: open authorization, approve the intended account, copy the callback code and paste it back into AliSync.</li>
                 <li>Wait for the connected status, then return to the task that failed and retry one action to confirm it works.</li>
               </ol>
               <p class="guide-note">Plans are per store. Verify the connected AliExpress buying account.</p>
             </div>
             <div>
-              <figure class="guide-shot"><button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge screenshot: Switch or reconnect"><img loading="lazy" src="guide-images/reconnectshopify.png" alt="Authenticate Shopify dialog with store, Client ID and Client Secret fields."></button>
-                <figcaption>Switch or reconnect. Click image to enlarge.</figcaption>
-              </figure>
             </div>
           </article>
           <article class="guide-step" id="guide-step-settings-02">
@@ -1110,13 +860,13 @@
                   <td>Not a secret. Access may require approval.</td>
                 </tr>
                 <tr>
-                  <td>API Key / App Key / Client ID</td>
+                  <td>AliExpress App Key</td>
                   <td>An identifier for a developer app.</td>
                   <td>Copy from app credentials into the matching AliSync key/ID field.</td>
                   <td>Not a password. Changes if you replace the app.</td>
                 </tr>
                 <tr>
-                  <td>API Secret / App Secret / Client Secret</td>
+                  <td>AliExpress App Secret</td>
                   <td>A private credential proving app ownership.</td>
                   <td>Copy from the same app into the matching AliSync secret field.</td>
                   <td>Sensitive. Never publish or commit it. Update AliSync after rotation.</td>
@@ -1240,7 +990,7 @@
           <details>
             <summary>Missing Shopify permissions</summary>
             <ol>
-              <li>Note the permission named in the error. Open your app in Shopify Dev Dashboard and follow section 02 to add it to the app version.</li>
+              <li>Reopen AliSync from Shopify Admin and approve any updated permissions. Contact AliSync support if the error continues.</li>
               <li>Release the updated version and approve the permission update for the correct store when Shopify asks.</li>
               <li>Return to AliSync, reconnect Shopify and retry the failed action. If you do not manage the app, ask its administrator to complete these steps.</li>
             </ol>
@@ -1312,7 +1062,7 @@
           <details>
             <summary>Do I paste a Shopify token?</summary>
             <ol>
-              <li>For the manual setup shown in section 02, enter the requested <strong>Client ID</strong> and <strong>Client Secret</strong> and click <strong>Save &amp; Authenticate</strong>. AliSync handles the connection token.</li>
+              <li>Follow section 02 to install AliSync and approve access in Shopify. AliSync handles authorization automatically.</li>
               <li>If you are following instructions for an older app setup, ask the app administrator which flow applies before pasting a token into a field.</li>
             </ol>
           </details>

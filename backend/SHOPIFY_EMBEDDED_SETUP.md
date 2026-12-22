@@ -21,8 +21,22 @@ the server's public-app credentials. It stores the access token using the
 existing server-only token field and encrypts the refresh token with APP_SECRET.
 Keep APP_SECRET stable. Never paste the public app secret into the merchant UI.
 The embedded Connect Shopify button now uses token exchange automatically;
-the credentials modal remains for standalone same-organization integrations.
-Connections belonging to another app are preserved and return a conflict.
+standalone Connect Shopify asks only for a myshopify.com domain and opens
+Shopify's managed installation page. No store link is created until a verified
+Shopify session and token exchange succeed. Merchants never create an app or
+supply credentials. They may need to sign in again inside Shopify because
+session storage is scoped to the browsing context.
+Connections to another app are preserved on automatic login. Explicit Reconnect
+Shopify with a signed session migrates them only after successful token exchange.
+
+Operator setup: set SHOPIFY_CLIENT_ID and SHOPIFY_CLIENT_SECRET on the server,
+with a stable APP_SECRET of at least 32 characters. Match the public client ID
+in shopify.app.toml and the frontend App Bridge meta tag. Release configuration
+with `shopify app deploy` and deploy backend/frontend at application_url.
+Empty redirect_urls is intentional: this flow uses token exchange.
+For unrelated merchant stores, configure public distribution and complete
+Shopify's applicable approval process. Code changes cannot make a custom
+distribution app publicly installable.
 
 On startup, the existing additive schema migration adds nullable columns
 shopify_auth_method, shopify_refresh_token_encrypted, and
@@ -55,3 +69,18 @@ Partner Support for their supported alternative.
 The AI self-review checkbox is separate. Complete the Shopify App Store
 self-review and resolve findings before marking it done. This change is not
 a completed App Store self-review or a production deployment.
+
+## Required permission approval
+
+On each embedded connection the backend checks Shopify's access_scopes endpoint.
+Missing permissions return an approval action instead of connected=true. The UI
+opens Shopify approval in the top-level window and offers a retry on return.
+A stale scope set triggers fresh token exchange. Live verification failure fails
+closed; issued refresh tokens are retained so a transient outage does not discard
+a rotated credential. Operational requests reject known incomplete permissions.
+
+The required Admin API scopes in shopify_permissions.py must match shopify.app.toml;
+a regression test enforces this. Customer Account API scopes are not used by this
+Admin API app. Deploy the TOML configuration for Shopify to show the required
+permissions at installation or upgrade. Merchant approval does not replace
+Shopify protected-customer-data approval. No merchant client secret is requested.

@@ -26,7 +26,6 @@ from .schemas import (AliExpressCodeRequest, AliExpressCredentialRequest, Contac
     PlanSelectionRequest, ProductCreate, ProductUpdate, RegisterRequest, ResendVerificationRequest,
     ShopifyCredentialRequest, ShopRequest, TokenRequest, VerifyEmailRequest)
 from .security import create_token, current_user, decode_token, decrypt_secret, encrypt_secret, hash_password, verify_password
-from .shopify_auth import shopify_token_error
 from .shop_context import get_current_shop
 
 router = APIRouter(prefix="/app", tags=["AliSync App"])
@@ -365,10 +364,13 @@ def connection_status(shop_id: int | None = None, db: Session = Depends(get_db),
     ali_token = db.query(AliExpressToken).filter(AliExpressToken.user_id == user.id).first()
     ali_credentials = db.query(AliExpressCredential).filter(AliExpressCredential.user_id == user.id).first()
     from .aliexpress_refresh import needs_refresh, refresh_diagnostics
+    from .shopify_permissions import missing_scopes
+    shopify_connected = bool(selected and selected.access_token and (
+        selected.shopify_auth_method != "token_exchange" or not missing_scopes(selected.scopes)))
     return {
         "shopify": {
-            "connected": bool(selected and selected.access_token),
-            "pending": not bool(selected and selected.access_token),
+            "connected": shopify_connected,
+            "pending": not shopify_connected,
             "credentials_configured": bool(selected and selected.shopify_client_id and selected.shopify_client_secret_encrypted),
             "client_id_hint": ("***" + selected.shopify_client_id[-4:]) if selected and selected.shopify_client_id else None,
             "shop_id": selected.id if selected else None,
@@ -388,7 +390,7 @@ def connection_status(shop_id: int | None = None, db: Session = Depends(get_db),
             "app_key_hint": ("***" + ali_credentials.app_key[-4:]) if ali_credentials else None,
             "redirect_uri": ali_credentials.redirect_uri if ali_credentials else None,
         },
-        "ready": bool(selected and selected.access_token and ali_token and ali_token.access_token),
+        "ready": bool(shopify_connected and ali_token and ali_token.access_token),
     }
 
 
@@ -411,7 +413,7 @@ def shops(db: Session = Depends(get_db), user: User = Depends(current_user)):
 @router.post("/shops", status_code=201)
 def add_shop(payload: ShopRequest, db: Session = Depends(get_db), user: User = Depends(current_user)):
     domain = payload.shop_domain.lower().strip().removeprefix("https://").rstrip("/")
-    if not domain.endswith(".myshopify.com"):
+    if not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.myshopify\.com", domain):
         raise HTTPException(400, "Shop must end with .myshopify.com")
     shop = db.query(Shop).filter(Shop.user_id == user.id, Shop.shop_domain == domain).first()
     if not shop:
@@ -427,94 +429,16 @@ def remove_shop(shop_id: int, db: Session = Depends(get_db), user: User = Depend
 
 @router.get("/shopify/install/{shop_id}")
 def shopify_install(shop_id: int, db: Session = Depends(get_db), user: User = Depends(current_user)):
-    """Connect a shop with the same server-side grant used by the single-user app."""
+    from .shopify_session import installation_url
     shop = owned_shop(db, user, shop_id)
-    if not shop.shopify_client_id or not shop.shopify_client_secret_encrypted:
-        raise HTTPException(409, "Enter Shopify credentials for this store first")
-    client_secret = decrypt_secret(shop.shopify_client_secret_encrypted)
-    try:
-        response = requests.post(
-            f"https://{shop.shop_domain}/admin/oauth/access_token",
-            headers={"Content-Type": "application/x-www-form-urlencoded"},
-            data={
-                "grant_type": "client_credentials",
-                "client_id": shop.shopify_client_id,
-                "client_secret": client_secret,
-            },
-            timeout=30,
-        )
-        response.raise_for_status()
-        data = response.json()
-    except requests.RequestException as exc:
-        detail = (shopify_token_error(exc.response, shop.shop_domain)
-                  if exc.response is not None else "Could not reach Shopify. Check your network and try again.")
-        raise HTTPException(502, detail) from exc
-    access_token = data.get("access_token")
-    if not access_token:
-        raise HTTPException(502, "Shopify did not return an access token")
-    from datetime import datetime, timedelta, timezone
-    shop.access_token = access_token
-    granted_scopes = data.get("scope") or ""
-    granted = {scope for scope in re.split(r"[\s,]+", granted_scopes) if scope}
-    # Shopify's token response can omit or abbreviate the scope list. Ask the
-    # authenticated endpoint for the authoritative set before rejecting it.
-    try:
-        scope_response = requests.get(
-            f"https://{shop.shop_domain}/admin/oauth/access_scopes.json",
-            headers={"X-Shopify-Access-Token": access_token}, timeout=20,
-        )
-        scope_response.raise_for_status()
-        scope_rows = scope_response.json().get("access_scopes", [])
-        authoritative = {row.get("handle") for row in scope_rows if row.get("handle")}
-        if authoritative:
-            granted = authoritative
-    except (requests.RequestException, ValueError, TypeError):
-        pass
-    # A Shopify write_* scope includes access to read the same resource. Do
-    # not reject a valid token merely because Shopify omits the redundant
-    # read_* handle from its granted-scope response.
-    effective_granted = set(granted)
-    effective_granted.update("read_" + scope[6:] for scope in granted if scope.startswith("write_"))
-    required = {scope for scope in re.split(r"[\s,]+", settings.SHOPIFY_SCOPES) if scope}
-    missing = sorted(required - effective_granted)
-    if missing:
-        raise HTTPException(
-            409,
-            "The installed Shopify app is missing required permissions: " + ", ".join(missing)
-            + ". Add these scopes to the app version in Shopify Dev Dashboard, release the version, "
-              "install or update it on this store, and reconnect in AliSync. Shopify currently reports: "
-            + (", ".join(sorted(granted)) if granted else "no granted scopes") + ".",
-        )
-    granted_scopes = ",".join(sorted(granted))
-    shop.scopes = granted_scopes
-    shop.scope = granted_scopes
-    expires_in = int(data.get("expires_in") or 86399)
-    shop.access_token_expires_at = datetime.now(timezone.utc) + timedelta(seconds=max(0, expires_in - 300))
-    db.commit()
-    return {
-        "connected": True,
-        "shop_id": shop.id,
-        "shop_domain": shop.shop_domain,
-        "expires_in": expires_in,
-        "message": "Shopify store connected",
-    }
+    return {"install_url": installation_url(shop.shop_domain)}
 
 
 @router.put("/shops/{shop_id}/credentials")
 def save_shopify_credentials(shop_id: int, payload: ShopifyCredentialRequest,
                              db: Session = Depends(get_db), user: User = Depends(current_user)):
-    shop = owned_shop(db, user, shop_id)
-    shop.shopify_client_id = payload.client_id.strip()
-    shop.shopify_client_secret_encrypted = encrypt_secret(payload.client_secret)
-    # Changing credentials invalidates the token previously issued for another app.
-    shop.access_token = None
-    shop.access_token_expires_at = None
-    shop.shopify_auth_method = "client_credentials"
-    shop.shopify_refresh_token_encrypted = None
-    shop.shopify_refresh_token_expires_at = None
-    db.commit()
-    return {"message": "Shopify credentials saved", "shop_id": shop.id,
-            "client_id_hint": "***" + shop.shopify_client_id[-4:]}
+    owned_shop(db, user, shop_id)
+    raise HTTPException(410, "Install AliSync through Shopify using Connect Shopify. App credentials are no longer accepted.")
 
 
 @router.get("/shopify/callback")

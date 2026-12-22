@@ -82,6 +82,10 @@ def get_current_shop(
     if not shop.access_token:
         raise HTTPException(409, "The selected Shopify shop is not connected")
     shop = ensure_shopify_access_token(shop, db)
+    if shop.shopify_auth_method == "token_exchange":
+        from .shopify_permissions import missing_scopes
+        if missing_scopes(shop.scopes):
+            raise HTTPException(409, "Approve AliSync permissions in Shopify Admin, then reconnect Shopify.")
     db.info["user_id"] = user.id
     db.info["shop_id"] = shop.id
     return shop

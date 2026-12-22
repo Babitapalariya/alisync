@@ -1,0 +1,40 @@
+# Development preview only. Do not deploy this configuration.
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "709747a001a04e3869b20b70574ccd10"
+application_url = "https://alisync.retradviews.com/"
+embedded = true
+name = "AliSync"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "write_inventory,read_inventory,read_orders,read_customers,write_orders,read_products,write_products,read_merchant_managed_fulfillment_orders,write_merchant_managed_fulfillment_orders"
+optional_scopes = [ ]
+# Shopify handles approval; the backend exchanges App Bridge ID tokens.
+use_legacy_install_flow = false
+
+[auth]
+redirect_urls = [ ]
+
+[webhooks]
+api_version = "2026-07"
+
+[[webhooks.subscriptions]]
+compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+uri = "/api/webhooks/shopify/privacy"
+
+[[webhooks.subscriptions]]
+topics = ["app/uninstalled"]
+uri = "/api/webhooks/shopify/uninstalled"
+
+[[webhooks.subscriptions]]
+topics = ["app_subscriptions/update"]
+uri = "/api/webhooks/shopify/subscriptions"
+
+[[webhooks.subscriptions]]
+topics = ["orders/create", "orders/updated", "orders/cancelled", "orders/paid"]
+uri = "/api/webhooks/shopify/orders"
+
+[build]
+automatically_update_urls_on_dev = true
+

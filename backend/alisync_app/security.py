@@ -98,5 +98,6 @@ def current_user(credentials: HTTPAuthorizationCredentials = Depends(bearer), db
         if not shop:
             raise HTTPException(403, "This Shopify store is not linked to your AliSync account. Reopen AliSync in Shopify Admin and sign in to connect it.")
         db.info["shopify_session_domain"] = session["shop_domain"]
+        db.info["shopify_user_id"] = str(session["shopify_user_id"])
     db.info["user_id"] = user.id
     return user

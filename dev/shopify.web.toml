@@ -1,0 +1,5 @@
+name = "AliSync local proxy"
+roles = ["frontend", "backend"]
+
+[commands]
+dev = "node proxy.cjs"

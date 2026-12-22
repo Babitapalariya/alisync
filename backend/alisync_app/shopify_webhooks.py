@@ -14,7 +14,7 @@ from .config import get_settings
 from .database import get_db
 from .models import (Shop, User, Product, Mapping, PendingImport, SyncLog, Notification, PlanProduct,
     StoreOrder, StoreOrderLine, OrderActivity, OrderSyncState, OrderPrivacyRequest, OrderFulfillment,
-    OrderWebhookTask, OrderRedactedCustomer)
+    OrderWebhookTask, OrderRedactedCustomer, CustomerDataAccessLog)
 
 router = APIRouter(tags=["Shopify privacy webhooks"])
 TOPICS = {"customers/data_request", "customers/redact", "shop/redact"}
@@ -158,7 +158,7 @@ async def privacy_webhook(request: Request, db: Session = Depends(get_db)):
         for shop in shops:
             # Explicit child deletion also works on databases where FK cascade
             # was not enabled. Never call Shopify or delete another shop/account.
-            for model in (OrderFulfillment, OrderActivity, StoreOrderLine, StoreOrder, OrderSyncState, OrderPrivacyRequest, OrderWebhookTask, OrderRedactedCustomer, Notification, SyncLog, PlanProduct, PendingImport, Mapping, Product):
+            for model in (CustomerDataAccessLog, OrderFulfillment, OrderActivity, StoreOrderLine, StoreOrder, OrderSyncState, OrderPrivacyRequest, OrderWebhookTask, OrderRedactedCustomer, Notification, SyncLog, PlanProduct, PendingImport, Mapping, Product):
                 db.query(model).filter(model.shop_id == shop.id).delete(synchronize_session=False)
             db.delete(shop)
         db.commit()

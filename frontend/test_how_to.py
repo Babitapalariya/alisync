@@ -27,7 +27,7 @@ document.querySelector('.guide-checklist input').checked=true;updateGuideCheckli
 check('checklist',document.getElementById('guide-progress').textContent.startsWith('1 of'));
 toggleHowTo(false);
 check('collapse all',[...document.querySelectorAll('.guide-searchable')].every(x=>!x.open));
-for(const selector of ['.guide-step-split .guide-shot button','#tutorial-shopify .guide-shot button']){
+for(const selector of ['.guide-step-split .guide-shot button','#tutorial-aliexpress .guide-shot button']){
  const button=document.querySelector(selector);enlargeGuideImage(button);
  const dialog=document.getElementById('guide-image-dialog');
  check('image only popup '+selector,dialog.open && dialog.querySelector('img').src===button.querySelector('img').src && !dialog.querySelector('p,.guide-expanded-copy,.guide-step-copy') && !dialog.classList.contains('guide-full-step'));

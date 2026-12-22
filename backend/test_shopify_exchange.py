@@ -17,6 +17,7 @@ from alisync_app.models import User, Shop
 from alisync_app.security import create_token, decrypt_secret
 from alisync_app.shopify_session import router
 from alisync_app.shop_context import ensure_shopify_access_token
+from alisync_app.shopify_permissions import REQUIRED_SCOPES, missing_scopes
 
 
 class ExchangeTests(unittest.TestCase):
@@ -33,6 +34,9 @@ class ExchangeTests(unittest.TestCase):
         self.settings = SimpleNamespace(SHOPIFY_CLIENT_ID='public', SHOPIFY_CLIENT_SECRET='s'*40, APP_SECRET='a'*40)
         for module in ('security', 'shopify_session', 'shopify_exchange'):
             self.enterContext(patch(f'alisync_app.{module}.get_settings', return_value=self.settings))
+        self.scopes_get = self.enterContext(patch('alisync_app.shopify_permissions.requests.get'))
+        self.scopes_get.return_value = Mock(status_code=200)
+        self.scopes_get.return_value.json.return_value = {'access_scopes': [{'handle': scope} for scope in REQUIRED_SCOPES]}
         self.post = self.enterContext(patch('alisync_app.shopify_exchange.requests.post'))
         self.post.return_value = Mock(status_code=200)
         self.post.return_value.json.return_value = dict(access_token='access', refresh_token='refresh',
@@ -100,6 +104,64 @@ class ExchangeTests(unittest.TestCase):
         self.assertEqual(self.connect().status_code,409)
         self.post.assert_not_called()
         self.assertEqual(self.db.query(Shop).filter_by(user_id=1).one().access_token,'old')
+
+    def test_install_handoff_validates_domain_without_creating_connection(self):
+        headers = self.headers(); headers.pop('X-Shopify-Session-Token')
+        response = self.client.post('/app/auth/shopify-install', headers=headers,
+            json={'shop_domain': 'https://Test.myshopify.com/'})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {'install_url': 'https://admin.shopify.com/store/test/oauth/install?client_id=public'})
+        for domain in ('evil.example', 'x.myshopify.com@evil.example', 'x/path.myshopify.com', 'x.myshopify.com?x=1', '-x.myshopify.com'):
+            response = self.client.post('/app/auth/shopify-install', headers=headers, json={'shop_domain': domain})
+            self.assertEqual(response.status_code, 400)
+        self.assertEqual(self.client.post('/app/auth/shopify-install', json={'shop_domain':'test.myshopify.com'}).status_code, 401)
+        self.assertEqual(self.db.query(Shop).count(), 1)
+        self.post.assert_not_called()
+
+    def test_explicit_reconnect_migrates_only_after_success(self):
+        shop = Shop(user_id=1, shop_domain='test.myshopify.com', shopify_client_id='old-app', access_token='old')
+        self.db.add(shop); self.db.commit()
+        self.post.return_value.status_code = 403
+        response = self.client.post('/api/auth/shopify-connect?force=true', headers=self.headers())
+        self.assertEqual(response.status_code, 409)
+        self.db.refresh(shop)
+        self.assertEqual(shop.access_token, 'old')
+        self.assertEqual(shop.shopify_client_id, 'old-app')
+        self.post.return_value.status_code = 200
+        response = self.client.post('/api/auth/shopify-connect?force=true', headers=self.headers())
+        self.assertEqual(response.status_code, 200)
+        self.db.refresh(shop)
+        self.assertEqual(shop.shopify_client_id, 'public')
+        self.assertEqual(shop.shopify_auth_method, 'token_exchange')
+
+    def test_missing_permissions_return_approval_then_reconnect(self):
+        self.scopes_get.return_value.json.return_value = {'access_scopes': [{'handle': 'write_products'}]}
+        result = self.connect().json()
+        self.assertFalse(result['connected'])
+        self.assertTrue(result['approval_required'])
+        self.assertIn('read_orders', result['missing_scopes'])
+        self.assertNotIn('read_products', result['missing_scopes'])
+        self.assertEqual(result['install_url'], 'https://admin.shopify.com/store/test/oauth/install?client_id=public')
+        self.assertNotIn('access_token', result)
+        self.scopes_get.return_value.json.return_value = {'access_scopes': [{'handle': scope} for scope in REQUIRED_SCOPES]}
+        self.assertTrue(self.connect().json()['connected'])
+        self.assertEqual(self.post.call_count, 2)
+
+    def test_scope_check_fails_closed_and_keeps_rotated_tokens(self):
+        self.scopes_get.side_effect = requests.Timeout('sensitive response')
+        response = self.connect()
+        self.assertEqual(response.status_code, 502)
+        self.assertNotIn('sensitive', response.text)
+        shop = self.db.query(Shop).filter_by(user_id=1).one()
+        self.assertEqual(decrypt_secret(shop.shopify_refresh_token_encrypted), 'refresh')
+
+    def test_required_scopes_match_toml(self):
+        from pathlib import Path
+        import tomllib
+        config = tomllib.loads((Path(__file__).resolve().parents[1] / 'shopify.app.toml').read_text())
+        self.assertEqual(set(config['access_scopes']['scopes'].split(',')), REQUIRED_SCOPES)
+        self.assertFalse(config['access_scopes']['use_legacy_install_flow'])
+        self.assertEqual(missing_scopes(','.join(REQUIRED_SCOPES - {'read_products', 'read_inventory', 'read_orders', 'read_merchant_managed_fulfillment_orders'})), [])
 
     def test_expired_offline_token_refreshes_and_rotates(self):
         data=self.connect().json(); shop=self.db.get(Shop,data['shop_id'])

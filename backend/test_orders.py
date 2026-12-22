@@ -67,6 +67,51 @@ class OrderTests(unittest.TestCase):
     def purchase(self, token=None):
         return orders.purchase_line(self.line.id,{'confirmed':True,'quote_token':token or self.line.quote_token},self.db,self.shop)
 
+    def test_customer_reads_are_audited_without_personal_values(self):
+        from alisync_app.models import CustomerDataAccessLog, OrderPrivacyRequest
+        self.db.info['shopify_user_id'] = 'staff-fixture'
+        orders.order_detail(self.order.id, self.db, self.shop)
+        orders.list_orders(page=1, db=self.db, shop=self.shop)
+        orders.profit_report(self.db, self.shop)
+        export = OrderPrivacyRequest(shop_id=self.shop.id, request_id='fixture',
+            export_encrypted=orders.encrypt_secret(json.dumps({'name': 'Test buyer'})))
+        self.db.add(export); self.db.commit()
+        orders.privacy_requests(self.db, self.shop)
+        self.assertEqual(orders.privacy_export(export.id, self.db, self.shop), {'name': 'Test buyer'})
+        rows = self.db.query(CustomerDataAccessLog).all()
+        self.assertEqual({row.action for row in rows}, {'order.read', 'orders.list', 'orders.report', 'privacy_requests.list', 'privacy_export.read'})
+        for row in rows:
+            self.assertEqual(row.actor_user_id, 1)
+            self.assertEqual(row.shop_id, self.shop.id)
+            self.assertEqual(row.shopify_user_id, 'staff-fixture')
+            self.assertIsNotNone(row.created_at)
+            metadata = json.dumps({column.name: str(getattr(row, column.name)) for column in row.__table__.columns})
+            for private in ('Test buyer', '123 Test Street', '2025550123', 'fake'):
+                self.assertNotIn(private, metadata)
+
+    def test_cross_store_read_does_not_create_success_audit(self):
+        from alisync_app.models import CustomerDataAccessLog
+        with self.assertRaises(HTTPException) as error:
+            orders.order_detail(self.order.id, self.db, self.other)
+        self.assertEqual(error.exception.status_code, 404)
+        self.assertEqual(self.db.query(CustomerDataAccessLog).count(), 0)
+
+    def test_audit_write_failure_blocks_customer_response(self):
+        from alisync_app.models import CustomerDataAccessLog
+        with patch.object(self.db, 'commit', side_effect=RuntimeError('private database failure')):
+            with self.assertRaises(HTTPException) as error:
+                orders.order_detail(self.order.id, self.db, self.shop)
+        self.assertEqual(error.exception.status_code, 503)
+        self.assertNotIn('private', error.exception.detail)
+        self.assertEqual(self.db.query(CustomerDataAccessLog).count(), 0)
+
+    def test_audit_requires_authenticated_owner(self):
+        from alisync_app.data_access import record_access
+        self.db.info['user_id'] = 999
+        with self.assertRaises(HTTPException) as error:
+            record_access(self.db, self.shop, 'order.read', [self.order.id])
+        self.assertEqual(error.exception.status_code, 403)
+
     def test_discounted_unit_price_is_used_for_purchase(self):
         self.quote.update(unit_price='7.5000', original_unit_price='10.00', discount='25.00%')
         self.prepare()

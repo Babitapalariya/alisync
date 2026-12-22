@@ -384,3 +384,15 @@ class OrderRedactedCustomer(Base):
     id = Column(Integer, primary_key=True)
     shop_id = Column(Integer, ForeignKey("app_shops.id", ondelete="CASCADE"), nullable=False, index=True)
     customer_id = Column(String(64), nullable=False)
+
+
+class CustomerDataAccessLog(Base):
+    """Metadata-only application access trail; never store customer field values."""
+    __tablename__ = "app_customer_data_access_logs"
+    id = Column(Integer, primary_key=True)
+    shop_id = Column(Integer, ForeignKey("app_shops.id", ondelete="CASCADE"), nullable=False, index=True)
+    actor_user_id = Column(Integer, ForeignKey("app_users.id", ondelete="CASCADE"), nullable=False, index=True)
+    shopify_user_id = Column(String(128))
+    action = Column(String(64), nullable=False)
+    resource_ids = Column(JSON, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False, index=True)

@@ -18,6 +18,7 @@ from .security import encrypt_secret, decrypt_secret
 from .shop_context import get_current_shop, ensure_shopify_access_token
 from .shopify import _graphql, get_variant_sync_state
 from . import order_supplier as supplier
+from .data_access import record_access
 
 router = APIRouter(prefix="/app/orders", tags=["Orders"])
 LINE_FIELDS = """id title variantTitle quantity currentQuantity
@@ -456,7 +457,9 @@ def list_orders(q: str = "", status: str = "", payment: str = "", fulfillment: s
               "awaiting_payment": base.filter_by(status="awaiting_payment").count(),
               "in_transit": base.filter_by(status="shipped").count(), "attention": base.filter(StoreOrderLine.status.in_(["failed", "uncertain", "needs_mapping"])).count()}
     state = db.get(OrderSyncState, shop.id)
-    return {"orders": [serialized_order(db, row) for row in rows], "total": total, "page": page, "counts": counts,
+    rendered = [serialized_order(db, row) for row in rows]
+    record_access(db, shop, "orders.list", [row.id for row in rows])
+    return {"orders": rendered, "total": total, "page": page, "counts": counts,
             "last_sync": state.checked_at if state else None, "sync_error": state.error if state else None,
             "purchase_enabled": get_settings().ALIEXPRESS_ORDER_CREATE_ENABLED, "shop_domain": shop.shop_domain}
 
@@ -468,7 +471,10 @@ def sync_orders(db: Session = Depends(get_db), shop: Shop = Depends(get_current_
 
 @router.get("/privacy-requests")
 def privacy_requests(db: Session = Depends(get_db), shop: Shop = Depends(get_current_shop)):
-    return [{"id": r.id, "request_id": r.request_id, "created_at": r.created_at} for r in db.query(OrderPrivacyRequest).filter_by(shop_id=shop.id).all()]
+    rows = db.query(OrderPrivacyRequest).filter_by(shop_id=shop.id).all()
+    result = [{"id": r.id, "request_id": r.request_id, "created_at": r.created_at} for r in rows]
+    record_access(db, shop, "privacy_requests.list", [r.id for r in rows])
+    return result
 
 
 @router.get("/privacy-requests/{request_id}")
@@ -476,13 +482,16 @@ def privacy_export(request_id: int, db: Session = Depends(get_db), shop: Shop = 
     row = db.query(OrderPrivacyRequest).filter_by(id=request_id, shop_id=shop.id).first()
     if not row:
         raise HTTPException(404, "Privacy request not found")
-    return json.loads(decrypt_secret(row.export_encrypted))
+    result = json.loads(decrypt_secret(row.export_encrypted))
+    record_access(db, shop, "privacy_export.read", [row.id])
+    return result
 
 
 @router.get("/report")
 def profit_report(db: Session = Depends(get_db), shop: Shop = Depends(get_current_shop)):
     rows = db.query(StoreOrderLine, StoreOrder).join(StoreOrder, StoreOrder.id == StoreOrderLine.order_id).filter(
         StoreOrder.shop_id == shop.id, StoreOrder.user_id == shop.user_id).order_by(StoreOrder.id.desc()).limit(5000).all()
+    record_access(db, shop, "orders.report", sorted({order.id for _, order in rows}))
     return {"rows": [{"order": order.name, "item": line.title, "quantity": line.quantity,
         "revenue": str(line.revenue), "currency": order.currency, "supplier_currency": (line.quote or {}).get("currency"),
         "estimated_supplier_cost": (line.quote or {}).get("cost"), "estimated_profit": (line.quote or {}).get("profit"),
@@ -491,7 +500,9 @@ def profit_report(db: Session = Depends(get_db), shop: Shop = Depends(get_curren
 
 @router.get("/{order_id}")
 def order_detail(order_id: int, db: Session = Depends(get_db), shop: Shop = Depends(get_current_shop)):
-    return serialized_order(db, owned_order(db, shop, order_id), True)
+    result = serialized_order(db, owned_order(db, shop, order_id), True)
+    record_access(db, shop, "order.read", [order_id])
+    return result
 
 
 @router.put("/{order_id}/address")
@@ -511,6 +522,7 @@ def edit_address(order_id: int, payload: dict, db: Session = Depends(get_db), sh
         line.quote_token = None
         if line.status == "ready_to_buy":
             line.status = "new"
+    record_access(db, shop, "order.address_update", [row.id], commit=False)
     event(db, row, "Shipping details corrected for future supplier purchases; Shopify order unchanged")
     db.commit()
     return {"message": "Saved for new supplier purchases only. Existing supplier orders and Shopify are unchanged."}
