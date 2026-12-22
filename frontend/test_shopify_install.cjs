@@ -1,0 +1,28 @@
+﻿const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = fs.readFileSync(__dirname+'/index.html','utf8');
+const code = source.slice(source.indexOf('  async function saveShopifyCredentialsAndConnect(){'),source.indexOf('  async function connectAliExpressFromDashboard()'));
+const elements = {'shopify-credential-domain':{value:'https://Example.myshopify.com/'},'shopify-credential-error':{},'save-shopify-credentials':{disabled:false}};
+let calls=0, sent, destination;
+const ctx={URL,document:{getElementById:id=>elements[id]},window:{location:{assign:url=>destination=url}},tenantJson:async(route,options)=>{calls++;sent={route,body:JSON.parse(options.body)};return {install_url:'https://admin.shopify.com/store/example/oauth/install?client_id=public'};}};
+vm.runInNewContext(code,ctx);
+(async()=>{
+  await ctx.saveShopifyCredentialsAndConnect();
+  assert.equal(sent.route,'/auth/shopify-install');
+  assert.deepEqual(sent.body,{shop_domain:'example.myshopify.com'});
+  assert.match(destination,/^https:\/\/admin.shopify.com\//);
+  assert.ok(!source.includes('id="shopify-credential-secret"'));
+  elements['save-shopify-credentials'].disabled=false;
+  elements['shopify-credential-domain'].value='bad/path.myshopify.com';
+  await ctx.saveShopifyCredentialsAndConnect();assert.equal(calls,1);
+  elements['shopify-credential-domain'].value='example.myshopify.com';
+  ctx.tenantJson=async()=>{throw Error('Installation unavailable');};
+  await ctx.saveShopifyCredentialsAndConnect();
+  assert.equal(elements['save-shopify-credentials'].disabled,false);
+  assert.equal(elements['shopify-credential-error'].textContent,'Installation unavailable');
+  ctx.tenantJson=async()=>({install_url:'https://evil.example/'});
+  await ctx.saveShopifyCredentialsAndConnect();
+  assert.equal(elements['shopify-credential-error'].textContent,'Invalid Shopify installation URL');
+  console.log('Shopify installation UI checks passed');
+})().catch(error=>{console.error(error);process.exitCode=1;});

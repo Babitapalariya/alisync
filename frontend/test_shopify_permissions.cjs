@@ -1,0 +1,27 @@
+﻿const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = fs.readFileSync(__dirname+'/index.html','utf8');
+const code = source.slice(source.indexOf('  let embeddedConnectionPending=null;'),source.indexOf('  window.fetch=async'));
+const elements = {'shopify-permission-prompt':{hidden:true},'shopify-permission-link':{},'tenant-gate':{style:{}}};
+let payload, calls=0, saved=[];
+const context={URL,AbortSignal,tenantToken:'account-token',API:'https://app.test/app',location:{hostname:'app.test',origin:'https://app.test'},activeShopId:'',document:{getElementById:id=>elements[id]},embeddedToken:async()=>'session-token',clearMappingView:()=>{},sessionStorage:{setItem:(...args)=>saved.push(args)},nativeFetch:async()=>{calls++;return {ok:true,json:async()=>payload};}};
+vm.runInNewContext(code,context);
+(async()=>{
+  payload={connected:false,approval_required:true,install_url:'https://admin.shopify.com/store/test/oauth/install?client_id=public',message:'Approve permissions'};
+  await assert.rejects(context.connectEmbeddedShop(),/Approve permissions/);
+  assert.equal(elements['shopify-permission-prompt'].hidden,false);
+  assert.equal(elements['tenant-gate'].style.display,'flex');
+  assert.equal(saved.length,0,'Incomplete connection must not select a store');
+  assert.match(elements['shopify-permission-link'].href,/admin.shopify.com/);
+  payload={connected:true,shop_id:7,shop_domain:'test.myshopify.com'};
+  await context.connectEmbeddedShop();
+  assert.equal(elements['shopify-permission-prompt'].hidden,true);
+  assert.equal(context.activeShopId,'7');
+  assert.equal(saved.length,1);
+  payload={connected:false,approval_required:true,install_url:'https://evil.example/'};
+  await assert.rejects(context.connectEmbeddedShop(),/Invalid Shopify approval URL/);
+  payload={};await assert.rejects(context.connectEmbeddedShop(),/did not confirm/);
+  assert.equal(calls,4,'Failure must release pending request for retry');
+  console.log('Shopify permission approval, retry, store selection and URL checks passed');
+})().catch(error=>{console.error(error);process.exitCode=1;});
