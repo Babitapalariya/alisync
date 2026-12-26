@@ -60,6 +60,15 @@ class AliExpressToken(Base):
     imported_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
+class AliExpressOAuthState(Base):
+    __tablename__ = "app_aliexpress_oauth_states"
+    state_hash = Column(String(64), primary_key=True)
+    user_id = Column(Integer, ForeignKey("app_users.id", ondelete="CASCADE"), nullable=False)
+    app_key = Column(String(255), nullable=False)
+    redirect_uri = Column(String(1000), nullable=False)
+    expires_at = Column(DateTime, nullable=False, index=True)
+
+
 class AliExpressCredential(Base):
     __tablename__ = "app_aliexpress_credentials"
     __table_args__ = (UniqueConstraint("user_id", name="uq_app_aliexpress_credentials_user"),)

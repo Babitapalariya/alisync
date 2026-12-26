@@ -3,8 +3,7 @@
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
-from .models import AliExpressCredential, AliExpressToken, Shop
-from .security import decrypt_secret
+from .models import AliExpressToken, Shop
 
 
 def get_latest_token(db: Session, shop_id: int | None = None) -> AliExpressToken:
@@ -31,6 +30,9 @@ def get_latest_token(db: Session, shop_id: int | None = None) -> AliExpressToken
     )
     if not token:
         raise HTTPException(409, "Connect an AliExpress account first")
+    app_key, _, _ = get_aliexpress_credentials(db)
+    if not token.account_id or token.oauth_app_key != app_key:
+        raise HTTPException(409, "Reconnect your AliExpress buyer account to authorize AliSync.")
     from .aliexpress_refresh import needs_refresh, renew_token
     if needs_refresh(token):
         renew_token(db, user_id)
@@ -39,11 +41,12 @@ def get_latest_token(db: Session, shop_id: int | None = None) -> AliExpressToken
 
 
 def get_aliexpress_credentials(db: Session) -> tuple[str, str, str]:
+    """Application credentials are server-owned; buyer tokens remain user-owned."""
+    from .aliexpress_oauth import app_credentials
     user_id = db.info.get("user_id")
     if not user_id and db.info.get("shop_id"):
         shop = db.query(Shop).filter(Shop.id == db.info["shop_id"]).first()
         user_id = shop.user_id if shop else None
-    row = db.query(AliExpressCredential).filter(AliExpressCredential.user_id == user_id).first()
-    if not row:
-        raise HTTPException(409, "Configure AliExpress API credentials first")
-    return row.app_key, decrypt_secret(row.app_secret_encrypted), row.redirect_uri
+    if not user_id:
+        raise HTTPException(401, "Authenticated user context is required")
+    return app_credentials()

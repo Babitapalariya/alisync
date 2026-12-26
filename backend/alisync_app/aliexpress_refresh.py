@@ -7,8 +7,8 @@ from fastapi import HTTPException
 from sqlalchemy.orm import Session
 from iop.base import IopClient, IopRequest
 from .config import get_settings
-from .models import AliExpressToken, AliExpressCredential
-from .security import decrypt_secret
+from .models import AliExpressToken
+from .aliexpress_oauth import app_credentials
 
 
 def refresh_diagnostics(token):
@@ -89,7 +89,7 @@ def reconnect_error(reason="refresh_rejected", provider_code=None):
         message += f" Provider code: {provider_code}."
     return HTTPException(409, {"code": "aliexpress_reconnect_required", "reason": reason,
         "provider_code": provider_code,
-        "message": message + " Reconnect AliExpress using the matching app credentials."})
+        "message": message + " Use Connect AliExpress to authorize your original buyer account again."})
 
 
 def renew_token(db, user_id, force=False):
@@ -100,16 +100,13 @@ def renew_token(db, user_id, force=False):
                 raise reconnect_error("token_missing")
             if not force and not needs_refresh(token):
                 return
-            credentials = renewal.query(AliExpressCredential).filter_by(user_id=user_id).first()
-            if not credentials:
-                raise reconnect_error("credentials_missing")
+            app_key, app_secret, _ = app_credentials()
             if not token.refresh_token:
                 raise reconnect_error("refresh_token_missing")
-            if token.oauth_app_key and token.oauth_app_key != credentials.app_key:
+            if token.oauth_app_key != app_key:
                 raise reconnect_error("app_mismatch")
             try:
-                client = IopClient(get_settings().ALIEXPRESS_API_URL, credentials.app_key,
-                                   decrypt_secret(credentials.app_secret_encrypted))
+                client = IopClient(get_settings().ALIEXPRESS_API_URL, app_key, app_secret)
                 request = IopRequest('/auth/token/refresh', 'POST')
                 request.add_api_param('refresh_token', token.refresh_token)
                 data = client.execute(request).body

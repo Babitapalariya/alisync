@@ -16,6 +16,13 @@ const listen=server=>new Promise(resolve=>server.listen(0,'127.0.0.1',()=>resolv
     }
     await new Promise(resolve=>backend.close(resolve));
     assert.equal((await fetch(base+'/app/auth/shopify-session')).status,502);
+    const slow=http.createServer((req,res)=>setTimeout(()=>res.end('done'),120));
+    const delayed=createProxy(0,await listen(slow),40);
+    try{
+      const response=await fetch('http://127.0.0.1:'+await listen(delayed)+'/app/import/123');
+      assert.equal(response.status,504);
+      assert.match((await response.json()).detail,/may still complete/);
+    }finally{delayed.closeAllConnections();slow.closeAllConnections();delayed.close();slow.close();}
     console.log('Development proxy checks passed: routing, raw payload, auth headers, statuses and unavailable backend');
   }finally{proxy.closeAllConnections();frontend.closeAllConnections();backend.closeAllConnections();proxy.close();frontend.close();backend.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

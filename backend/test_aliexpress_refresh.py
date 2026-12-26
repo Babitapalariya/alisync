@@ -20,7 +20,7 @@ class RefreshTests(unittest.TestCase):
                                                          expires_in=3600)), expected)
         self.assertFalse(needs_refresh(SimpleNamespace(updated_at=None, expires_in=None)))
 
-    @patch('alisync_app.aliexpress_refresh.decrypt_secret', return_value='secret')
+    @patch('alisync_app.aliexpress_refresh.app_credentials', return_value=('app', 'secret', 'https://example.com/app/callback'))
     @patch('alisync_app.aliexpress_refresh.IopClient')
     @patch('alisync_app.aliexpress_refresh.Session')
     def test_rotation_and_account_isolation(self, session, client, decrypt):

@@ -362,7 +362,13 @@ def connection_status(shop_id: int | None = None, db: Session = Depends(get_db),
     if selected is None and len(shops) == 1:
         selected = shops[0]
     ali_token = db.query(AliExpressToken).filter(AliExpressToken.user_id == user.id).first()
-    ali_credentials = db.query(AliExpressCredential).filter(AliExpressCredential.user_id == user.id).first()
+    from .aliexpress_oauth import app_credentials
+    try:
+        ali_key, _, ali_redirect = app_credentials()
+    except HTTPException:
+        ali_key, ali_redirect = "", ""
+    ali_connected = bool(ali_key and ali_token and ali_token.access_token and
+                         ali_token.account_id and ali_token.oauth_app_key == ali_key)
     from .aliexpress_refresh import needs_refresh, refresh_diagnostics
     from .shopify_permissions import missing_scopes
     shopify_connected = bool(selected and selected.access_token and (
@@ -380,17 +386,17 @@ def connection_status(shop_id: int | None = None, db: Session = Depends(get_db),
         "aliexpress": {
             "automatic_refresh": refresh_diagnostics(ali_token),
             "refresh_due": bool(ali_token and needs_refresh(ali_token)),
-            "app_key": ali_credentials.app_key if ali_credentials else None,
-            "connected": bool(ali_token and ali_token.access_token),
+            "app_key": ali_key or None,
+            "connected": ali_connected,
             "account_id": ali_token.account_id if ali_token else None,
             "account_label": ali_token.account_label if ali_token else None,
-            "identity_verified": bool(ali_token and ali_token.account_id and ali_credentials and ali_token.oauth_app_key == ali_credentials.app_key),
-            "pending": not bool(ali_token and ali_token.access_token),
-            "credentials_configured": bool(ali_credentials),
-            "app_key_hint": ("***" + ali_credentials.app_key[-4:]) if ali_credentials else None,
-            "redirect_uri": ali_credentials.redirect_uri if ali_credentials else None,
+            "identity_verified": ali_connected,
+            "pending": not ali_connected,
+            "credentials_configured": bool(ali_key),
+            "app_key_hint": ("***" + ali_key[-4:]) if ali_key else None,
+            "redirect_uri": ali_redirect or None,
         },
-        "ready": bool(shopify_connected and ali_token and ali_token.access_token),
+        "ready": bool(shopify_connected and ali_connected),
     }
 
 
@@ -467,83 +473,29 @@ def hmac_module(secret: str, message: str) -> str:
 
 @router.get("/login")
 def aliexpress_login(db: Session = Depends(get_db), user: User = Depends(current_user)):
-    credentials = db.query(AliExpressCredential).filter(AliExpressCredential.user_id == user.id).first()
-    if not credentials:
-        raise HTTPException(409, "Enter your AliExpress app credentials first")
-    state = create_token(user.id, expires_seconds=600)
-    query = urlencode({"response_type": "code", "force_auth": "true",
-        "redirect_uri": credentials.redirect_uri,
-        "client_id": credentials.app_key, "state": state})
-    return {"auth_url": f"https://api-sg.aliexpress.com/oauth/authorize?{query}"}
+    from .aliexpress_oauth import begin_authorization
+    return begin_authorization(db, user)
 
 
 @router.put("/aliexpress/credentials")
 def save_aliexpress_credentials(payload: AliExpressCredentialRequest, db: Session = Depends(get_db),
                                  user: User = Depends(current_user)):
-    redirect_uri = payload.redirect_uri.strip()
-    if not redirect_uri.startswith("https://") and not redirect_uri.startswith("http://localhost"):
-        raise HTTPException(400, "Callback URL must use HTTPS (localhost is allowed for development)")
-    row = db.query(AliExpressCredential).filter(AliExpressCredential.user_id == user.id).first()
-    secret = (payload.app_secret or "").strip()
-    if not secret and (not row or row.app_key != payload.app_key.strip()):
-        raise HTTPException(400, "App secret is required for new or changed AliExpress App ID")
-    if not row:
-        row = AliExpressCredential(user_id=user.id, app_key=payload.app_key.strip(),
-            app_secret_encrypted=encrypt_secret(secret), redirect_uri=redirect_uri)
-        db.add(row)
-    else:
-        row.app_key = payload.app_key.strip()
-        if secret:
-            row.app_secret_encrypted = encrypt_secret(secret)
-        row.redirect_uri = redirect_uri
-    db.commit()
-    return {"message": "AliExpress credentials saved", "app_key_hint": "***" + row.app_key[-4:],
-            "redirect_uri": row.redirect_uri}
-
-
-def exchange_aliexpress_code(db: Session, user: User, code: str) -> AliExpressToken:
-    credentials = db.query(AliExpressCredential).filter(AliExpressCredential.user_id == user.id).first()
-    if not credentials:
-        raise HTTPException(401, "AliExpress credentials are unavailable")
-    try:
-        client = IopClient(settings.ALIEXPRESS_API_URL, credentials.app_key,
-                           decrypt_secret(credentials.app_secret_encrypted))
-        token_request = IopRequest("/auth/token/create", "POST")
-        token_request.add_api_param("app_key", credentials.app_key)
-        token_request.add_api_param("code", code.strip())
-        data = client.execute(token_request).body
-    except Exception as exc:
-        raise HTTPException(502, f"AliExpress token exchange failed: {exc}") from exc
-    if not isinstance(data, dict) or not data.get("access_token"):
-        raise HTTPException(502, {"message": "AliExpress did not return an access token", "response": data})
-    token = db.query(AliExpressToken).filter(AliExpressToken.user_id == user.id).first()
-    if not token:
-        token = AliExpressToken(user_id=user.id, access_token=data["access_token"]); db.add(token)
-    token.account_id = str(data["user_id"]) if data.get("user_id") else None
-    token.account_label = str(data.get("user_nick") or token.account_id or "")[:255] or None
-    token.oauth_app_key = credentials.app_key
-    token.access_token = data.get("access_token") or token.access_token
-    token.refresh_token = data.get("refresh_token") or token.refresh_token
-    token.expires_in = data.get("expires_in")
-    db.commit(); db.refresh(token)
-    return token
+    raise HTTPException(410, "Use Connect AliExpress to authorize your buyer account. App credentials are managed by AliSync.")
 
 
 @router.post("/aliexpress/exchange-code")
 def submit_aliexpress_code(payload: AliExpressCodeRequest, db: Session = Depends(get_db),
                             user: User = Depends(current_user)):
-    token = exchange_aliexpress_code(db, user, payload.code)
-    return {"connected": True, "message": "AliExpress connected", "expires_in": token.expires_in}
+    raise HTTPException(410, "Use Connect AliExpress. Authorization now completes automatically through the callback.")
 
 
+@router.get("/aliexpress/callback")
 @router.get("/callback")
-def aliexpress_callback(code: str, state: str, db: Session = Depends(get_db)):
-    user_id = decode_token(state)
-    user = db.query(User).filter(User.id == user_id, User.is_active == True).first()
-    if not user:
-        raise HTTPException(401, "User account is unavailable")
-    exchange_aliexpress_code(db, user, code)
-    return RedirectResponse(f"{settings.FRONTEND_URL}?aliexpress=connected")
+def aliexpress_callback(state: str = "", code: str = "", error: str = "", db: Session = Depends(get_db)):
+    from .aliexpress_oauth import finish_authorization
+    finish_authorization(db, state, code, denied=bool(error))
+    return RedirectResponse(f"{settings.FRONTEND_URL}?aliexpress=connected",
+                            headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
 
 
 @router.post("/refresh-token")
@@ -556,11 +508,7 @@ def refresh_aliexpress_token(force: bool = False, db: Session = Depends(get_db),
 
 @router.put("/aliexpress/token")
 def save_aliexpress_token(payload: TokenRequest, db: Session = Depends(get_db), user: User = Depends(current_user)):
-    token = db.query(AliExpressToken).filter(AliExpressToken.user_id == user.id).first()
-    if not token: token = AliExpressToken(user_id=user.id, access_token=payload.access_token); db.add(token)
-    token.account_id = None; token.account_label = None; token.oauth_app_key = None
-    token.access_token = payload.access_token; token.refresh_token = payload.refresh_token; token.expires_in = payload.expires_in
-    db.commit(); return {"message": "AliExpress account connected"}
+    raise HTTPException(410, "Use Connect AliExpress to securely authorize your own buyer account.")
 
 
 @router.get("/products")
