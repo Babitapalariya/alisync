@@ -150,6 +150,12 @@ class BuyerOAuthTests(unittest.TestCase):
         with self.assertRaises(HTTPException):
             self.start()
 
+    def test_production_proxy_callback_is_preserved_in_authorization(self):
+        self.settings.ALIEXPRESS_REDIRECT_URI = 'https://alisync.retradviews.com/api/aliexpress/callback'
+        url = oauth.begin_authorization(self.db, self.users[0])['auth_url']
+        self.assertEqual(parse_qs(urlsplit(url).query)['redirect_uri'],
+                         [self.settings.ALIEXPRESS_REDIRECT_URI])
+
     def test_backend_callback_route_and_old_manual_endpoints(self):
         from fastapi import FastAPI
         from fastapi.testclient import TestClient

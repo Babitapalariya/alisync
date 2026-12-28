@@ -19,7 +19,7 @@ def app_credentials():
     parsed = urlsplit(redirect)
     if (not key or not secret or not parsed.hostname or parsed.username or parsed.password
             or parsed.query or parsed.fragment
-            or parsed.path not in ("/app/aliexpress/callback", "/app/callback")
+            or parsed.path not in ("/app/aliexpress/callback", "/app/callback", "/api/aliexpress/callback")
             or not (parsed.scheme == "https" or
                     (parsed.scheme == "http" and parsed.hostname in ("localhost", "127.0.0.1")))):
         raise HTTPException(503, "AliExpress connection is not configured by the app operator. Please contact support.")
