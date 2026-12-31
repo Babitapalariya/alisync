@@ -2349,7 +2349,8 @@ if(window.aliCodeCallbackPage){
     if(!authWindow){error.textContent='Allow pop-ups for AliSync, then try again.';return;}
     button.disabled=true;error.textContent='';
     try{
-      const data=await tenantJson('/login');
+      const returnContext=shopifyEmbedded?`?embedded=true&shop_id=${encodeURIComponent(activeShopId)}`:'';
+      const data=await tenantJson('/login'+returnContext);
       const target=new URL(data.auth_url);
       if(target.origin!=='https://api-sg.aliexpress.com'||target.pathname!=='/oauth/authorize')throw new Error('Invalid AliExpress authorization URL');
       authWindow.opener=null;

@@ -4,7 +4,7 @@ const source=html.slice(html.indexOf('  async function openAliExpressCredentials
 const fields=new Map();
 const element=id=>{if(!fields.has(id))fields.set(id,{textContent:'',disabled:false,classList:{add(){},remove(){}}});return fields.get(id)};
 const calls=[];let popup,blocked=false,configured=true,focus;
-const context={URL,connectionStatus:null,tenantToken:'fixture',
+const context={URL,connectionStatus:null,tenantToken:'fixture',shopifyEmbedded:false,activeShopId:'7',
   document:{getElementById:element},
   window:{open(){if(blocked)return null;popup={close(){this.closed=true}};return popup},addEventListener(name,fn){if(name==='focus')focus=fn}},
   tenantJson:async path=>{calls.push(path);return path==='/connections/status'?{aliexpress:{credentials_configured:configured,account_id:'buyer-1',account_label:'Buyer One'}}:{auth_url:'https://api-sg.aliexpress.com/oauth/authorize?state=test'}},
@@ -19,6 +19,10 @@ vm.createContext(context);vm.runInContext(source,context);
   assert.equal(new URL(popup.location).hostname,'api-sg.aliexpress.com');
   assert.equal(popup.opener,null);
   assert.deepEqual(calls,['/connections/status','/login']);
+  context.shopifyEmbedded=true;
+  await context.saveAliExpressCredentialsAndLogin();
+  assert.equal(calls.at(-1),'/login?embedded=true&shop_id=7');
+  assert.equal(new URL(popup.location).hostname,'api-sg.aliexpress.com');
   focus();assert.equal(calls.at(-1),'refresh');
   blocked=true;await context.saveAliExpressCredentialsAndLogin();
   assert.match(element('ali-credential-error').textContent,/pop-ups/);

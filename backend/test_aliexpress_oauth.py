@@ -43,6 +43,27 @@ class BuyerOAuthTests(unittest.TestCase):
         self.assertNotIn(self.settings.ALIEXPRESS_APP_SECRET, url)
         return args['state'][0]
 
+    def test_embedded_return_is_bound_to_owned_store(self):
+        self.settings.SHOPIFY_APP_HANDLE = 'alisync-1'
+        self.db.add(Shop(id=3, user_id=1, shop_domain='second-store.myshopify.com'))
+        self.db.commit()
+        for shop_id, domain in [(1, 'shop1'), (3, 'second-store')]:
+            url = oauth.begin_authorization(self.db, self.users[0], shop_id, True)['auth_url']
+            state = parse_qs(urlsplit(url).query)['state'][0]
+            self.client.return_value.execute.return_value.body = {
+                'user_id': 'buyer-1', 'access_token': 'token-1', 'expires_in': 3600}
+            _, target = oauth.finish_authorization(self.db, state, 'code', with_return_url=True)
+            self.assertEqual(target, f'https://admin.shopify.com/store/{domain}/apps/alisync-1')
+        with self.assertRaises(HTTPException) as error:
+            oauth.begin_authorization(self.db, self.users[0], 2, True)
+        self.assertEqual(error.exception.status_code, 403)
+
+    def test_standalone_return_keeps_frontend_fallback(self):
+        self.client.return_value.execute.return_value.body = {
+            'user_id': 'buyer-1', 'access_token': 'token-1', 'expires_in': 3600}
+        _, target = oauth.finish_authorization(self.db, self.start(), 'code', with_return_url=True)
+        self.assertIsNone(target)
+
     def connect(self, user=1, identity=None, refresh='refresh-fixture'):
         self.client.return_value.execute.return_value.body = {
             'user_id': identity or f'buyer-{user}', 'access_token': f'token-{user}',

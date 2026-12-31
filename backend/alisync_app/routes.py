@@ -472,9 +472,10 @@ def hmac_module(secret: str, message: str) -> str:
 
 
 @router.get("/login")
-def aliexpress_login(db: Session = Depends(get_db), user: User = Depends(current_user)):
+def aliexpress_login(shop_id: int | None = None, embedded: bool = False,
+                     db: Session = Depends(get_db), user: User = Depends(current_user)):
     from .aliexpress_oauth import begin_authorization
-    return begin_authorization(db, user)
+    return begin_authorization(db, user, shop_id=shop_id, embedded=embedded)
 
 
 @router.put("/aliexpress/credentials")
@@ -493,8 +494,8 @@ def submit_aliexpress_code(payload: AliExpressCodeRequest, db: Session = Depends
 @router.get("/callback")
 def aliexpress_callback(state: str = "", code: str = "", error: str = "", db: Session = Depends(get_db)):
     from .aliexpress_oauth import finish_authorization
-    finish_authorization(db, state, code, denied=bool(error))
-    return RedirectResponse(f"{settings.FRONTEND_URL}?aliexpress=connected",
+    _, return_url = finish_authorization(db, state, code, denied=bool(error), with_return_url=True)
+    return RedirectResponse(return_url or f"{settings.FRONTEND_URL}?aliexpress=connected",
                             headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
 
 

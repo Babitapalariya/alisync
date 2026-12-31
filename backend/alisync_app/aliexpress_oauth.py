@@ -1,6 +1,7 @@
 """Server-owned app configuration and single-use, user-bound buyer authorization."""
 import hashlib
 import secrets
+import re
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode, urlsplit
 
@@ -8,7 +9,7 @@ from fastapi import HTTPException
 from iop.base import IopClient, IopRequest
 
 from .config import get_settings
-from .models import AliExpressOAuthState, AliExpressToken, User
+from .models import AliExpressOAuthState, AliExpressToken, User, Shop
 
 
 def app_credentials():
@@ -26,13 +27,23 @@ def app_credentials():
     return key, secret, redirect
 
 
-def begin_authorization(db, user):
+def begin_authorization(db, user, shop_id=None, embedded=False):
     key, _, redirect = app_credentials()
+    return_url = None
+    if embedded:
+        shop = db.query(Shop).filter_by(id=shop_id, user_id=user.id, is_active=True).first()
+        if not shop:
+            raise HTTPException(403, "Select one of your active Shopify stores before connecting")
+        domain = shop.shop_domain.lower()
+        handle = get_settings().SHOPIFY_APP_HANDLE
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*\.myshopify\.com", domain) or not re.fullmatch(r"[a-zA-Z0-9-]+", handle):
+            raise HTTPException(400, "Invalid Shopify return destination")
+        return_url = f"https://admin.shopify.com/store/{domain.removesuffix('.myshopify.com')}/apps/{handle}"
     nonce = secrets.token_urlsafe(32)
     now = datetime.now(timezone.utc).replace(tzinfo=None)
     db.query(AliExpressOAuthState).filter(AliExpressOAuthState.expires_at < now).delete()
     db.add(AliExpressOAuthState(state_hash=hashlib.sha256(nonce.encode()).hexdigest(),
-        user_id=user.id, app_key=key, redirect_uri=redirect,
+        user_id=user.id, app_key=key, redirect_uri=redirect, return_url=return_url,
         expires_at=now + timedelta(minutes=10)))
     db.commit()
     query = urlencode(dict(response_type="code", force_auth="true", redirect_uri=redirect,
@@ -40,7 +51,7 @@ def begin_authorization(db, user):
     return {"auth_url": "https://api-sg.aliexpress.com/oauth/authorize?" + query}
 
 
-def finish_authorization(db, state, code, denied=False):
+def finish_authorization(db, state, code, denied=False, with_return_url=False):
     if not state or len(state) > 128:
         raise HTTPException(400, "Invalid or expired AliExpress authorization. Connect again.")
     digest = hashlib.sha256(state.encode()).hexdigest()
@@ -48,6 +59,7 @@ def finish_authorization(db, state, code, denied=False):
     if not row or row.expires_at < datetime.now(timezone.utc).replace(tzinfo=None):
         raise HTTPException(400, "Invalid or expired AliExpress authorization. Connect again.")
     user_id, saved_key, saved_redirect = row.user_id, row.app_key, row.redirect_uri
+    return_url = row.return_url
     # Atomic deletion also prevents replay across backend workers.
     consumed = db.query(AliExpressOAuthState).filter_by(state_hash=digest).delete()
     db.commit()
@@ -95,4 +107,4 @@ def finish_authorization(db, state, code, denied=False):
     token.expires_in = expires
     token.updated_at = datetime.now(timezone.utc).replace(tzinfo=None)
     db.commit()
-    return token
+    return (token, return_url) if with_return_url else token

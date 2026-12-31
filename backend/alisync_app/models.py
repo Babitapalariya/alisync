@@ -66,6 +66,7 @@ class AliExpressOAuthState(Base):
     user_id = Column(Integer, ForeignKey("app_users.id", ondelete="CASCADE"), nullable=False)
     app_key = Column(String(255), nullable=False)
     redirect_uri = Column(String(1000), nullable=False)
+    return_url = Column(String(1000), nullable=True)
     expires_at = Column(DateTime, nullable=False, index=True)
 
 
