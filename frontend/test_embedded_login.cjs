@@ -24,7 +24,7 @@ async function requestChecks() {
   const ctx = {Headers, window:{}, API:'https://app.test/app', tenantToken:'', activeShopId:'', shopifyEmbedded:true,
     embeddedToken:async()=>{tokenCalls++;throw Error('Bridge unavailable');},
     nativeFetch:async(input,options)=>{sent=options;return new Response(JSON.stringify({detail:'Invalid email or password'}),{status:401});}};
-  vm.runInNewContext(wrapper,ctx);
+  vm.runInNewContext(source.slice(source.indexOf('  async function shopifySessionFetch('),source.indexOf('  let embeddedConnectionPending'))+wrapper,ctx);
   const response = await ctx.window.fetch(ctx.API+'/auth/login',{method:'POST'});
   assert.equal(response.status,401);
   assert.equal(tokenCalls,0,'Email login must reach the backend without waiting for App Bridge');

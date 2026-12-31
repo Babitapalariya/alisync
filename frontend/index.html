@@ -1768,14 +1768,44 @@ if(window.aliCodeCallbackPage){
   const shopifyEmbedded = new URLSearchParams(location.search).get("embedded") === "1" && window.self !== window.top;
   async function embeddedToken(){
     if(!window.shopify?.idToken)throw new Error("Shopify App Bridge could not load. Reopen AliSync from Shopify Admin.");
-    let timer;
+    let timer,finished=false;
     try{
       return await Promise.race([
-        window.shopify.idToken(),
+        (async()=>{
+          const deadline=Date.now()+9500;
+          while(!finished){
+            const token=await window.shopify.idToken();
+            if(finished)throw new Error("Shopify session request timed out.");
+            // Only a scheduling hint; the backend still verifies every claim/signature.
+            let expiresAt=0;
+            try{expiresAt=Number(JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).exp)*1000;}catch{}
+            if(!expiresAt||expiresAt>Date.now()+5000)return token;
+            if(Date.now()>=deadline)throw new Error("Shopify session could not refresh. Reopen AliSync from Shopify Admin and try again.");
+            await new Promise(resolve=>setTimeout(resolve,250));
+          }
+        })(),
         new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error("Shopify session timed out. Reopen AliSync from Shopify Admin and try again.")),10000);})
       ]);
-    }finally{clearTimeout(timer);}
+    }finally{finished=true;clearTimeout(timer);}
 
+  }
+  async function shopifySessionFetch(input,options={},tokenHeader='X-Shopify-Session-Token'){
+    const headers=new Headers(options.headers||(typeof input!=='string'?input.headers:undefined)||{});
+    // Clone Request inputs before sending so a pre-endpoint rejection can be retried.
+    const send=async()=>{
+      headers.set(tokenHeader,(tokenHeader==='Authorization'?'Bearer ':'')+await embeddedToken());
+      const request=typeof Request!=='undefined'&&input instanceof Request?input.clone():input;
+      return nativeFetch(request,{...options,headers});
+    };
+    let response=await send();
+    if(response.status===401){
+      const rejected=await response.clone().json().catch(()=>({}));
+      const streamingBody=typeof ReadableStream!=='undefined'&&options.body instanceof ReadableStream;
+      // This precise rejection occurs before application writes. Never retry network
+      // failures, arbitrary 401s or supplier failures (which could duplicate a purchase).
+      if(rejected.detail==='Invalid or expired Shopify session'&&!streamingBody)response=await send();
+    }
+    return response;
   }
   let embeddedConnectionPending=null;
   async function connectEmbeddedShop(force=false){
@@ -1784,8 +1814,8 @@ if(window.aliCodeCallbackPage){
     embeddedConnectionPending=(async()=>{
       const url=["localhost","127.0.0.1"].includes(location.hostname)
         ? API+"/auth/shopify-connect" : location.origin+"/api/auth/shopify-connect";
-      const response=await nativeFetch(url+(force?'?force=true':''),{method:"POST",signal:AbortSignal.timeout(20000),headers:{
-        Authorization:"Bearer "+tenantToken,"X-Shopify-Session-Token":await embeddedToken()
+      const response=await shopifySessionFetch(url+(force?'?force=true':''),{method:"POST",signal:AbortSignal.timeout(20000),headers:{
+        Authorization:"Bearer "+tenantToken
       }});
       const data=await response.json().catch(()=>({}));
       if(!response.ok)throw new Error(data.detail||"Shopify connection failed. Please reopen the app and retry.");
@@ -1814,18 +1844,9 @@ if(window.aliCodeCallbackPage){
     if(url.startsWith(API)){
       options={...options,headers:new Headers(options.headers||(typeof input!=="string"?input.headers:undefined)||{})};
       if(tenantToken)options.headers.set("Authorization","Bearer "+tenantToken);
-      if(needsShopifyToken)options.headers.set("X-Shopify-Session-Token",await embeddedToken());
       if(activeShopId)options.headers.set("X-Shop-ID",activeShopId);
     }
-    let response=await nativeFetch(input,options);
-    // Retry only a session rejection that happens before the endpoint runs.
-    if(needsShopifyToken&&response.status===401){
-      const rejected=await response.clone().json().catch(()=>({}));
-      if(rejected.detail==='Invalid or expired Shopify session'){
-        options.headers.set('X-Shopify-Session-Token',await embeddedToken());
-        response=await nativeFetch(input,options);
-      }
-    }
+    const response=needsShopifyToken?await shopifySessionFetch(input,options):await nativeFetch(input,options);
     if(!response.ok&&url.startsWith(API)){
       const body=await response.clone().json().catch(()=>({}));
       const detail=body.detail;
@@ -4621,7 +4642,7 @@ function refreshCurrentSearch() {
       try{
         const sessionUrl=["localhost","127.0.0.1"].includes(location.hostname)
           ? API+"/auth/shopify-session" : location.origin+"/api/auth/shopify-session";
-        const response=await nativeFetch(sessionUrl,{headers:{Authorization:"Bearer "+await embeddedToken()}});
+        const response=await shopifySessionFetch(sessionUrl,{},'Authorization');
         if(!response.ok)throw new Error("Shopify session verification failed. Reopen AliSync from Shopify Admin.");
       }catch(error){tenantMessage("tenant-auth-message",error.message);return;}
     }

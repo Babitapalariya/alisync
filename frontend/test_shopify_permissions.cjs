@@ -2,10 +2,11 @@
 const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(__dirname+'/index.html','utf8');
-const code = source.slice(source.indexOf('  let embeddedConnectionPending=null;'),source.indexOf('  window.fetch=async'));
+const code = source.slice(source.indexOf('  async function shopifySessionFetch('),source.indexOf('  window.fetch=async'));
 const elements = {'shopify-permission-prompt':{hidden:true},'shopify-permission-link':{},'tenant-gate':{style:{}}};
 let payload, calls=0, saved=[];
 const context={URL,AbortSignal,tenantToken:'account-token',API:'https://app.test/app',location:{hostname:'app.test',origin:'https://app.test'},activeShopId:'',document:{getElementById:id=>elements[id]},embeddedToken:async()=>'session-token',clearMappingView:()=>{},sessionStorage:{setItem:(...args)=>saved.push(args)},nativeFetch:async()=>{calls++;return {ok:true,json:async()=>payload};}};
+context.Headers=Headers;
 vm.runInNewContext(code,context);
 (async()=>{
   payload={connected:false,approval_required:true,install_url:'https://admin.shopify.com/store/test/oauth/install?client_id=public',message:'Approve permissions'};

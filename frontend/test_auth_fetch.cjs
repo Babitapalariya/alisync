@@ -10,7 +10,7 @@ async function check(detail, expectedLogout) {
     activeShopId:'7', shopifyEmbedded:true, embeddedToken:async()=> 'shopify-token',
     nativeFetch:async(input, options)=>{sent=options.headers; return new Response(JSON.stringify({detail}), {status:401});},
     tenantLogout:()=>{logout=true;}, document:{getElementById:()=>({style:{}})}, showAuthView:()=>{}, tenantMessage:()=>{}};
-  vm.runInNewContext(wrapper, context);
+  vm.runInNewContext(source.slice(source.indexOf('  async function shopifySessionFetch('),source.indexOf('  let embeddedConnectionPending'))+wrapper, context);
   await context.window.fetch('https://app.test/app/product/123');
   assert.equal(sent.get('Authorization'), 'Bearer account-token');
   assert.equal(sent.get('X-Shopify-Session-Token'), 'shopify-token');
