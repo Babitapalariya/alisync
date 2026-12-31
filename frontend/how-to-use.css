@@ -58,3 +58,22 @@
 
 #pg-how-to-use .guide-banner .guide-shot{max-width:820px;margin:0 auto 20px}
 #pg-how-to-use .guide-banner img{width:100%;height:auto;max-height:none;object-fit:contain}
+
+/* Current merchant handbook: keep screenshots and instructions readable in an iframe. */
+#pg-how-to-use .guide-reviewed{display:inline-block;margin:12px 0 0 18px;font-size:12px;color:#e1defe}
+#pg-how-to-use .guide-note{background:#fff8e9;color:#68480b;padding:16px;border:1px solid #ead39d;border-radius:10px;margin:18px 0}
+#pg-how-to-use .guide-steps{padding-left:24px;margin:12px 0 20px}
+#pg-how-to-use .guide-steps li{padding-left:5px;margin:0 0 14px}
+#pg-how-to-use .guide-steps li::marker{font-weight:800;color:var(--brand)}
+#pg-how-to-use .guide-step-split>*{min-width:0}
+#pg-how-to-use .tutorial-body h4{font-size:16px;margin:20px 0 12px;color:var(--t1)}
+#pg-how-to-use .guide-table-wrap{max-width:100%;border:1px solid var(--border);border-radius:10px;margin:16px 0}
+#pg-how-to-use table{min-width:540px}
+#pg-how-to-use th{background:var(--indigo-bg)}
+#pg-how-to-use .guide-shot{border:1px solid var(--border);padding:10px;background:white}
+#pg-how-to-use .guide-shot button:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+#pg-how-to-use .guide-footnote{color:var(--t2);font-size:12px;padding:20px 0}
+#pg-how-to-use .guide-nav a[aria-current="location"]{background:var(--indigo-bg);color:var(--brand);font-weight:700}
+#pg-how-to-use .guide-toolbar{position:relative}
+@media(max-width:1050px){#pg-how-to-use .guide-step-split{grid-template-columns:1fr}}
+@media(max-width:540px){#pg-how-to-use .guide-reviewed{display:block;margin-left:0}#pg-how-to-use .guide-nav{max-height:220px;overflow:auto}#pg-how-to-use .tutorial-card summary{padding:16px;font-size:15px}}

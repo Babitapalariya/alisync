@@ -25,7 +25,7 @@ ORDER_AUTO_FULFILL=false
 
 ## AliExpress activation: live verification still required
 
-The adapter uses documented DS methods: `aliexpress.logistics.buyer.freight.calculate`, `aliexpress.trade.buy.placeorder`, and `aliexpress.ds.trade.order.get`. Alibaba's legacy DS documentation may not match every currently approved app. Automated tests mock these APIs; they do not establish that this app has current order API permission or a working live checkout.
+The current adapter calls `aliexpress.ds.freight.query`, `aliexpress.trade.buy.placeorder`, and `aliexpress.ds.trade.order.get`. Earlier documentation referred to a legacy freight method; verify the current adapter against the permissions/response format available to this app. Automated tests use isolated fixtures; they do not establish current order API permission or a working live checkout. The current main item controls do not expose a verified automatic-purchase entry point; the public guide documents the manual-purchase path.
 
 Keep supplier creation disabled until an authorized test with this app verifies freight response shape, exact SKU/warehouse, stock, recipient address, shipping method, creation response and order ID. Then enable creation only for a controlled merchant-approved test, verify its unpaid order in the same AliExpress account, pay manually if approved, and verify the API payment/tracking transitions. Never automatically retry a timed-out creation. Inspect AliExpress and use Link existing supplier order when its product, variant, quantity and recipient match. There is no automatic card payment or browser checkout automation.
 

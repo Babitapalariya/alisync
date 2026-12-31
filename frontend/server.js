@@ -16,10 +16,9 @@ function renderPage(guideOnly) {
   // Reuse the app's styles and guide controls for the standalone guide.
   const head = index.match(/<head>([\s\S]*?)<\/head>/)[1]
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
-  const jump = index.match(/function jumpToTutorial\(id\)\{[\s\S]*?\n  \}/)[0];
   return `<!doctype html><html lang="en"><head><base href="/">${head}
 <style>body{display:block;overflow:auto;height:auto;padding:24px}#pg-how-to-use{display:block;max-width:1400px;margin:auto}</style>
-</head><body>${guide}<script>${read("how-to-use.js")}\n${jump}</script></body></html>`;
+</head><body>${guide}<script>${read("how-to-use.js")}</script></body></html>`;
 }
 
 http.createServer((req, res) => {

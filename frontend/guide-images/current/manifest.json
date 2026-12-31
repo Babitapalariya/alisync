@@ -1,0 +1,12 @@
+{
+  "captured": "2026-12-31",
+  "provenance": "Local Chrome captures of current app markup and orders.js / inventory renderer with fictional data. No live authorization, API verification, order creation or payment.",
+  "files": [
+    "import.png",
+    "inventory.png",
+    "order-link.png",
+    "order-review.png",
+    "order-tracking.png",
+    "orders-list.png"
+  ]
+}
