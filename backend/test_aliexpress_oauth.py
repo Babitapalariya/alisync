@@ -43,6 +43,44 @@ class BuyerOAuthTests(unittest.TestCase):
         self.assertNotIn(self.settings.ALIEXPRESS_APP_SECRET, url)
         return args['state'][0]
 
+    def test_expired_connection_status_recovers_after_renewal_without_oauth(self):
+        from alisync_app.routes import connection_status
+        token = AliExpressToken(user_id=1, account_id='buyer-1', oauth_app_key='shared-app',
+            access_token='old-test-token', refresh_token='test-refresh', expires_in=3600,
+            updated_at=datetime.now(timezone.utc).replace(tzinfo=None)-timedelta(hours=2))
+        self.db.add(token); self.db.commit()
+        status = connection_status(db=self.db, user=self.users[0])['aliexpress']
+        self.assertFalse(status['connected'])
+        self.assertTrue(status['identity_verified'])
+        self.assertTrue(status['access_token_expired'])
+        self.assertTrue(status['refresh_due'])
+        self.assertNotIn('test-refresh', str(status))
+        with patch('alisync_app.aliexpress_refresh.IopClient') as client:
+            client.return_value.execute.return_value.body = {'access_token':'new-test-token',
+                'refresh_token':'rotated-test-refresh', 'expires_in':3600, 'user_id':'buyer-1'}
+            renew_token(self.db, 1)
+        self.db.expire_all()
+        status = connection_status(db=self.db, user=self.users[0])['aliexpress']
+        self.assertTrue(status['connected'])
+        self.assertFalse(status['access_token_expired'])
+        self.assertFalse(connection_status(db=self.db, user=self.users[1])['aliexpress']['connected'])
+
+    def test_reviewer_preflight_is_read_only_and_does_not_certify_live_access(self):
+        from reviewer_preflight import inspect
+        user = self.users[0]
+        user.password_hash = 'private-password-hash'
+        self.db.commit()
+        with patch('reviewer_preflight.get_settings', return_value=SimpleNamespace(
+                ALIEXPRESS_ORDER_CREATE_ENABLED=False, ORDER_AUTO_FULFILL=False)), \
+                patch('reviewer_preflight.plan_name', return_value='free'):
+            result = inspect(self.db, user.email, 'shop1.myshopify.com')
+        self.assertFalse(result['local_checks_pass'])
+        self.assertFalse(result['live_review_verified'])
+        self.assertTrue(result['checks']['requested_store_linked'] is False)
+        self.assertNotIn('private-password-hash', str(result))
+        self.assertFalse(self.db.dirty)
+        self.assertFalse(self.db.new)
+
     def test_embedded_return_is_bound_to_owned_store(self):
         self.settings.SHOPIFY_APP_HANDLE = 'alisync-1'
         self.db.add(Shop(id=3, user_id=1, shop_domain='second-store.myshopify.com'))

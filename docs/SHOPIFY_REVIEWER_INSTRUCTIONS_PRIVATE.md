@@ -4,13 +4,17 @@ Prepared 31 December 2026. Internal draft for the operator; not part of the publ
 
 ## Review context and current gate
 
+Owner-designated review target (1 January 2027): AliSync login `ugneinfous@gmail.com`, store `testing-store1-6msk51j1.myshopify.com`, app `https://admin.shopify.com/store/testing-store1-6msk51j1/apps/alisync-1`. These identifiers do not establish that the production account is isolated, verified or pre-authorized. Confirm it contains only appropriate review data before sharing access. No server account changes have been performed.
+
+The reported external authorization HTTP 403 is an observed blocker, not evidence of the reviewer's original root cause. Capture the time, hostname, response status and sanitized provider request ID; exclude OAuth query parameters and cookies. Resolve provider access/app eligibility with AliExpress before promising successful reconnect.
+
 The supplied review history identifies requirement **4.5.5**, reference **142908**, with an AliExpress reconnect blocker. This update documents the actual UI; it does not establish that Shopify's issue is resolved. A fresh production reviewer session has not been tested in this work session. The app is **not yet certified ready for resubmission**.
 
 Provide the following privately through Shopify's reviewer access fields, not in this repository:
 
 - Assigned development store and app URL.
 - A dedicated, verified AliSync reviewer email/password, with full access on that exact store. Do not use an ordinary customer's login. The existing grants for user IDs 1/2 are not proof that a dedicated reviewer has access.
-- The identity of a dedicated test AliExpress buyer, and a permitted way for the reviewer to complete authorization if reconnect is required. Verify the login from a fresh session. A preconnected token alone does not prove reconnect will work. Do not promise there is no OTP/CAPTCHA until tested; do not disable, bypass or automate around provider security challenges.
+- A dedicated test AliExpress buyer pre-authorized by the operator, with a valid saved refresh authorization. Reviewers must not supply personal AliExpress credentials or OTP. Test routine renewal from a fresh reviewer session. The operator handles provider reauthorization if refresh authorization is no longer valid; resolve any resulting review interruption before resubmission. Never bypass provider security challenges.
 - A currently verified supplier product ID and exact SKU, destination/warehouse, stocked Shopify inventory location, and the expected test quantity.
 - A specific Shopify test order with fictional recipient information, plus an existing valid supplier test order only if available and inspectable without purchase/payment. Do not invent a supplier order ID.
 
@@ -33,7 +37,7 @@ Replace bracketed fields with verified values. Place passwords only in Shopify's
 
 > Open [assigned Shopify app URL] in a fresh Shopify session and sign in with the dedicated AliSync credentials supplied privately. The email is already verified and the assigned store has full feature access.
 >
-> On Dashboard, verify the selected store and connected buyer identity. Use Reconnect AliExpress to test the authorization flow with [approved test buyer access instructions]. If any external challenge blocks access, stop and contact us; no bypass is required or provided.
+> On Dashboard, verify the selected store and pre-authorized dedicated buyer identity. Routine access does not require your personal AliExpress account, phone or OTP. When renewal is needed, open Reconnect AliExpress and choose Renew saved connection. A successful renewal stays inside AliSync. If renewal is rejected, stop and contact the operator; do not supply personal credentials or complete an external challenge. The operator must restore the dedicated buyer authorization before testing resumes.
 >
 > Open Fetch & Import, enter [currently verified numeric product ID], choose Fetch Products, review the preview and import once. In Imported Products, open View in Shopify and verify [expected SKU/options], price, inventory location and publishing status. The examples in the public guide are historical and may no longer be available.
 >
@@ -46,5 +50,19 @@ Replace bracketed fields with verified values. Place passwords only in Shopify's
 > Download the estimated-profit CSV. It is store-wide (up to 5,000 items), not restricted by the list filters, and is not net profit. Report sanitized errors and the step where testing stopped.
 
 ## Required evidence before submitting
+
+### Renewal and sandbox limits
+
+Background renewal checks run every minute, starting five minutes before access-token expiry, and supplier requests also attempt due renewal. These paths require a valid saved refresh authorization and a running backend. A permanently revoked/expired refresh token cannot be made valid by retrying. Operator pre-authorization and ongoing expiry monitoring are required; this is not a guarantee of permanent access.
+
+No official AliExpress sandbox access has been confirmed. A Shopify development store is not an AliExpress order sandbox. The current no-purchase walkthrough covers read-only supplier checks and existing order inspection; it does not verify money-free supplier creation/payment. Mock unit tests and fictional screenshots are not provider sandbox evidence. Identify a provider-approved test environment and its permitted order/payment behavior before adding a full supplier-order sandbox walkthrough. Until then disclose the gap to Shopify and do not claim full review readiness.
+
+Run this read-only check in the deployed backend directory, using the application's Python environment:
+
+```sh
+python reviewer_preflight.py --email ugneinfous@gmail.com --shop testing-store1-6msk51j1.myshopify.com
+```
+
+It prints booleans and expiry timestamps, never tokens/passwords. It does not renew authorization, modify accounts or test the web worker's scheduler. A passing result is only a local configuration check; complete the live evidence below. Keep `ALIEXPRESS_ORDER_CREATE_ENABLED=false` and `ORDER_AUTO_FULFILL=false` in the dedicated no-purchase test deployment. These flags do not stop someone buying manually on AliExpress.
 
 Record timestamp, deployed revision, store, exact IDs and sanitized outcome for: fresh sign-in; permissions; reconnect and return location; token renewal; product fetch/import; no duplicate on repeat; explicit variant mapping; positive/zero/missing stock cases; location write; order sync; freight quote; existing-order verification; tracking/fulfillment if safely testable; export. Keep customer data, secrets, sessions and full OAuth URLs out of logs/screenshots. Owner review and approval remain required before any deployment or resubmission.

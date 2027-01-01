@@ -367,9 +367,11 @@ def connection_status(shop_id: int | None = None, db: Session = Depends(get_db),
         ali_key, _, ali_redirect = app_credentials()
     except HTTPException:
         ali_key, ali_redirect = "", ""
-    ali_connected = bool(ali_key and ali_token and ali_token.access_token and
+    ali_identity_verified = bool(ali_key and ali_token and ali_token.access_token and
                          ali_token.account_id and ali_token.oauth_app_key == ali_key)
-    from .aliexpress_refresh import needs_refresh, refresh_diagnostics
+    from .aliexpress_refresh import needs_refresh, refresh_diagnostics, access_token_expired
+    ali_expired = access_token_expired(ali_token)
+    ali_connected = ali_identity_verified and not ali_expired
     from .shopify_permissions import missing_scopes
     shopify_connected = bool(selected and selected.access_token and (
         selected.shopify_auth_method != "token_exchange" or not missing_scopes(selected.scopes)))
@@ -388,9 +390,10 @@ def connection_status(shop_id: int | None = None, db: Session = Depends(get_db),
             "refresh_due": bool(ali_token and needs_refresh(ali_token)),
             "app_key": ali_key or None,
             "connected": ali_connected,
+            "access_token_expired": ali_expired,
             "account_id": ali_token.account_id if ali_token else None,
             "account_label": ali_token.account_label if ali_token else None,
-            "identity_verified": ali_connected,
+            "identity_verified": ali_identity_verified,
             "pending": not ali_connected,
             "credentials_configured": bool(ali_key),
             "app_key_hint": ("***" + ali_key[-4:]) if ali_key else None,

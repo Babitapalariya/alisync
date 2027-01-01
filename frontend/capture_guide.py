@@ -127,7 +127,10 @@ document.getElementById('shopify-credential-domain').value='example-store.myshop
 ''', ['#shopify-credential-domain','#save-shopify-credentials'], 650)
 capture('aliexpress-connect', element('aliexpress-credentials-modal'), '''
 document.getElementById('aliexpress-credentials-modal').classList.add('open');
-''', ['#save-ali-credentials'], 650)
+document.getElementById('ali-current-account').textContent='Saved buyer: Example buyer. Reconnect using this same account.';
+document.getElementById('renew-ali-connection').hidden=false;
+document.getElementById('ali-renewal-help').hidden=false;
+''', ['#renew-ali-connection','#save-ali-credentials'], 850)
 capture('quick-start', '<div class="auth-card" style="max-width:520px;margin:auto">'+element('login-view')+'</div>', '', ['#tenant-login-button','[onclick="showAuthView(\'signup\')"]'], 700)
 capture('store-manager', element('shop-panel'), '''
 document.getElementById('shop-panel').style.cssText='display:block;max-width:660px;margin:auto;position:relative';

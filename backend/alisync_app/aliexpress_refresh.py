@@ -64,6 +64,16 @@ def refresh_tokens_background():
                 'AliExpress background renewal failed for user %s', candidate.user_id)
 
 
+def access_token_expired(token):
+    """Unknown expiry is not evidence of a usable saved authorization."""
+    if not token or token.updated_at is None or token.expires_in is None:
+        return True
+    updated = token.updated_at
+    if updated.tzinfo is None:
+        updated = updated.replace(tzinfo=timezone.utc)
+    return updated + timedelta(seconds=token.expires_in) <= datetime.now(timezone.utc)
+
+
 def needs_refresh(token):
     if token.updated_at is None or token.expires_in is None:
         return False
