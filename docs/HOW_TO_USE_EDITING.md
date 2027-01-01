@@ -20,6 +20,8 @@ Use paths such as `src="guide-images/current/order-review.png"` in the HTML. Kee
 
 ## Previous JSON source
 
+Additional current screenshots cover sign-in, Shopify/AliExpress connection, standalone store selection, Awaiting Stock, Sync Old Products and Notifications/preferences. Capture selected views with `python frontend/capture_guide.py shopify-connect aliexpress-connect quick-start store-manager pending-stock old-products notifications notification-preferences`; omit names to recapture all views. These fixtures never authenticate, query APIs, or submit actions.
+
 Existing screenshots are also reused where they match the documented controls: plans, imported products, product editing, variant mapping, markup, variant locks and supplier remapping. Their captions identify them as reference captures rather than fictional/live-current results. Review images for private information and outdated flows before adding them; legacy app-key/secret connection screenshots are not included. The Profit Reports section reuses the current Orders toolbar image to locate its export action.
 
 `frontend/how-to-use.json` now contains only the reviewed section index. Stale legacy tutorial prose was removed. The build does not generate HTML from JSON. Make content changes in `frontend/how-to-use.html` and update the index when changing sections.

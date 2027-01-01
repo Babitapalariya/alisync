@@ -6,10 +6,10 @@ Source review: 31 December 2026. Scope: current frontend pages/actions, route in
 
 - Replaced old guide content with the requested 21 sections in `frontend/how-to-use.html`; generated into the shared `index.html` for standalone and embedded deployments.
 - Added complete import and order walkthroughs, SKU/location inventory illustration, stock-state distinctions, scheduler intervals, pricing/locks, plan access, multi-store ownership, CSV limitations and 14 cause/action/recovery troubleshooting entries.
-- Added six new locally captured screenshots from current markup/renderers. Each is visibly labelled as fictional example data. Orders list/detail, linking, tracking, inventory and importing are covered. No customer details, tokens or credentials were used.
+- Added fourteen locally captured screenshots from current markup/renderers. Each is visibly labelled as fictional example data. Coverage includes orders, inventory, importing, sign-in, Shopify/AliExpress connection, store selection, awaiting stock, old-product mapping and notifications/preferences. No customer details, tokens or credentials were used.
 - Source capture script: `frontend/capture_guide.py`; provenance: `frontend/guide-images/current/manifest.json`. These are UI captures, not proof of live functionality.
 - Kept search, collapsible sections, section links, image enlargement and checklist. Added no-results feedback and active-section accessibility state; removed repeated navigation filtering and stale custom-app instructions.
-- Replaced unused legacy JSON tutorial prose with a section index; HTML remains authoritative. Old screenshot assets are no longer referenced by the guide; retained files may be used elsewhere and were not destructively removed.
+- Replaced unused legacy JSON tutorial prose with a section index; HTML remains authoritative. Seven inspected existing screenshots illustrate plans, imported products, variant editing/mapping, markup, locks and supplier remapping. Captions identify these reference captures; obsolete developer-key connection screens are excluded.
 - Restored the original YouTube walkthrough at the owner's request, above the guide sections. It opens in a new tab and notes that the video may differ from the current app. Playback and current workflow accuracy could not be independently verified.
 - Created separate private reviewer preparation/submission instructions, containing no credentials.
 

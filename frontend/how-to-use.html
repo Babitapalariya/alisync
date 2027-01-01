@@ -77,18 +77,32 @@
 <input type="checkbox" onchange="updateGuideChecklist()">Imported variants inspected in Shopify</label>
 <p id="guide-progress" role="status">0 of 4 complete. This is your manual checklist, not a connection test.</p>
 </div>
+
+<figure class="guide-shot">
+<button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge: Sign in and Create account controls">
+<img loading="lazy" src="guide-images/current/quick-start.png" alt="Sign in and Create account controls">
+</button>
+<figcaption>Use Continue to sign in, or Create account for a new AliSync login. Current UI example, not a live account/API result. Purple outlines highlight controls. Select to enlarge.</figcaption>
+</figure>
 </div>
 </details>
 <details class="tutorial-card guide-searchable" id="tutorial-shopify" >
 <summary>02. Connect Shopify</summary>
 <div class="tutorial-body">
 <ol class="guide-steps">
-<li>On the standalone website, add <code>your-store.myshopify.com</code> and choose <strong>Continue in Shopify</strong>. Sign in with permission to install apps.</li>
+<li>On the standalone website, add <code>your-store.myshopify.com</code> and choose <strong>Continue to Shopify</strong>. Sign in with permission to install apps.</li>
 <li>Review Shopify’s access screen, approve and open AliSync. In the embedded app, the store you opened is the selected store. Sign in to AliSync if requested.</li>
 <li>If prompted, choose <strong>Approve permissions in Shopify</strong>, complete approval, reopen AliSync and use <strong>I approved permissions – retry</strong>.</li>
 <li>Confirm the store identity and connection before importing. If approval only reloads, contact support with the store domain and sanitized error.</li>
 </ol>
 <p class="guide-note">Product, inventory, order and fulfillment operations need their corresponding Shopify scopes. Protected customer data approval is managed by the app operator. A storefront being connected does not prove app permissions are complete.</p>
+
+<figure class="guide-shot">
+<button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge: Shopify domain and Continue to Shopify button">
+<img loading="lazy" src="guide-images/current/shopify-connect.png" alt="Shopify domain and Continue to Shopify button">
+</button>
+<figcaption>Enter your own myshopify.com domain, then continue to Shopify to review access. Current UI example, not a live account/API result. Purple outlines highlight controls. Select to enlarge.</figcaption>
+</figure>
 </div>
 </details>
 <details class="tutorial-card guide-searchable" id="tutorial-aliexpress" >
@@ -101,6 +115,13 @@
 <li>Confirm the buyer identity. Reconnect the original purchasing account: a different buyer is rejected for an already-linked account.</li>
 </ol>
 <p class="guide-note">No developer keys or manual authorization codes are needed from merchants. Token renewal is attempted automatically, but revoked or expired refresh authorization requires reconnecting. “Not configured by the app operator” or callback mismatch requires support to fix the server’s app key, matching secret and registered callback.</p>
+
+<figure class="guide-shot">
+<button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge: Connect your AliExpress account dialog">
+<img loading="lazy" src="guide-images/current/aliexpress-connect.png" alt="Connect your AliExpress account dialog">
+</button>
+<figcaption>Continue to AliExpress and authorize your own buyer account; merchants do not enter developer keys. Current UI example, not a live account/API result. Purple outlines highlight controls. Select to enlarge.</figcaption>
+</figure>
 </div>
 </details>
 <details class="tutorial-card guide-searchable" id="tutorial-plans" >
@@ -382,6 +403,13 @@
 <li>Automatic queue checks run every 30 minutes with the scheduler and product access. Restoration may be restricted by inventory locks or Notifications preferences.</li>
 </ol>
 <p class="guide-note">API failures or missing stock do not establish zero inventory. Restocks are not immediate or guaranteed.</p>
+
+<figure class="guide-shot">
+<button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge: Awaiting Stock filters and Verify Again button">
+<img loading="lazy" src="guide-images/current/pending-stock.png" alt="Awaiting Stock filters and Verify Again button">
+</button>
+<figcaption>Use Fully OOS or Partial OOS to inspect the queue. Verify Again checks for updates; this example contains no live inventory. Current UI example, not a live account/API result. Purple outlines highlight controls. Select to enlarge.</figcaption>
+</figure>
 </div>
 </details>
 <details class="tutorial-card guide-searchable" id="tutorial-mapping" >
@@ -393,6 +421,13 @@
 <li>Save the product mapping and verify each variant using <strong>Supplier variant mapping</strong>.</li>
 <li>Run a controlled price/inventory sync and inspect Shopify before enabling recurring tracking. Mapping avoids a new import but does not prove every old SKU is paired correctly.</li>
 </ol>
+
+<figure class="guide-shot">
+<button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge: Add New Mapping form for existing Shopify products">
+<img loading="lazy" src="guide-images/current/old-products.png" alt="Add New Mapping form for existing Shopify products">
+</button>
+<figcaption>Enter the supplier and Shopify product identifiers, then choose Add Mapping. Verify exact variant mappings afterwards. Current UI example, not a live account/API result. Purple outlines highlight controls. Select to enlarge.</figcaption>
+</figure>
 </div>
 </details>
 <details class="tutorial-card guide-searchable" id="tutorial-suppliers" >
@@ -516,6 +551,20 @@
 <li>Verify the affected product/order after resolving an alert. Email delivery depends on operator configuration.</li>
 </ol>
 <p class="guide-note">Large-price-change rules can pause synchronization. Disabling automatic inventory restoration can keep a restocked item at zero until reviewed.</p>
+
+<figure class="guide-shot">
+<button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge: Notification Center filters and Preferences controls">
+<img loading="lazy" src="guide-images/current/notifications.png" alt="Notification Center filters and Preferences controls">
+</button>
+<figcaption>Filter alerts by category, review them, and use Preferences to change notification behavior. Current UI example, not a live account/API result. Purple outlines highlight controls. Select to enlarge.</figcaption>
+</figure>
+
+<figure class="guide-shot">
+<button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge: Notification Preferences with inventory restoration and price pause controls">
+<img loading="lazy" src="guide-images/current/notification-preferences.png" alt="Notification Preferences with inventory restoration and price pause controls">
+</button>
+<figcaption>Review Auto restore inventory and Pause large price updates before saving preferences. These example selections are not recommended settings for every store. Current UI example, not a live account/API result. Purple outlines highlight controls. Select to enlarge.</figcaption>
+</figure>
 </div>
 </details>
 <details class="tutorial-card guide-searchable" id="tutorial-settings" >
@@ -528,6 +577,13 @@
 <li>AliSync maps each store, Shopify order/item and supplier order ID separately. Store A’s #1001 and Store B’s #1001 are different orders. Separate merchants should use separate AliSync logins and their own buyer accounts.</li>
 </ol>
 <p class="guide-note">Store-specific plan/operator access does not automatically cover future stores. A shared developer App Key is not a shared buyer token.</p>
+
+<figure class="guide-shot">
+<button type="button" onclick="enlargeGuideImage(this)" aria-label="Enlarge: Store selector with Continue and Add store buttons">
+<img loading="lazy" src="guide-images/current/store-manager.png" alt="Store selector with Continue and Add store buttons">
+</button>
+<figcaption>On the standalone website, choose the intended store and Continue. Inside Shopify, open AliSync from that store instead. Current UI example, not a live account/API result. Purple outlines highlight controls. Select to enlarge.</figcaption>
+</figure>
 </div>
 </details>
 <details class="tutorial-card guide-searchable" id="tutorial-faq" >

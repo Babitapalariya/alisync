@@ -8,6 +8,7 @@ import os
 import re
 import subprocess
 import tempfile
+import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
@@ -19,14 +20,20 @@ output = root / 'guide-images' / 'current'
 output.mkdir(parents=True, exist_ok=True)
 temporary = Path(tempfile.mkdtemp(prefix='alisync-guide-capture-'))
 
-def page(name):
-    start = source.index(f'<div class="page" id="pg-{name}">')
+def element(name):
+    match = re.search(r'<div\b[^>]*\bid="'+re.escape(name)+r'"[^>]*>', source)
+    if not match:
+        raise ValueError('Missing element: '+name)
+    start = match.start()
     depth = 0
     for tag in re.finditer(r'<div\b[^>]*>|</div\s*>', source[start:]):
         depth += -1 if tag.group().startswith('</') else 1
         if depth == 0:
             return source[start:start+tag.end()]
     raise ValueError('Unclosed page: '+name)
+
+def page(name):
+    return element('pg-'+name)
 
 def functions(start, end):
     return source[source.index(start):source.index(end, source.index(start))]
@@ -39,6 +46,8 @@ function showToast(){};
 '''
 
 def capture(name, markup, js, highlights=(), height=1000):
+    if len(sys.argv)>1 and name not in sys.argv[1:]:
+        return
     selectors = json.dumps(list(highlights))
     fixture = temporary / (name + '.html')
     fixture.write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8">'''+styles+'''
@@ -110,6 +119,35 @@ document.getElementById('fetch-count-lbl').textContent='1 Product';
 document.getElementById('fetch-status-lbl').textContent='Example preview';
 document.getElementById('pcard-grid').innerHTML=skelCard('3256812451757991');drawCard('3256812451757991');
 ''', ['#btn-fetch','[onclick="importOne(\'3256812451757991\')"]'], 1000)
+
+# Additional current controls, rendered locally without executing app startup/auth.
+capture('shopify-connect', element('shopify-credentials-modal'), '''
+document.getElementById('shopify-credentials-modal').classList.add('open');
+document.getElementById('shopify-credential-domain').value='example-store.myshopify.com';
+''', ['#shopify-credential-domain','#save-shopify-credentials'], 650)
+capture('aliexpress-connect', element('aliexpress-credentials-modal'), '''
+document.getElementById('aliexpress-credentials-modal').classList.add('open');
+''', ['#save-ali-credentials'], 650)
+capture('quick-start', '<div class="auth-card" style="max-width:520px;margin:auto">'+element('login-view')+'</div>', '', ['#tenant-login-button','[onclick="showAuthView(\'signup\')"]'], 700)
+capture('store-manager', element('shop-panel'), '''
+document.getElementById('shop-panel').style.cssText='display:block;max-width:660px;margin:auto;position:relative';
+document.getElementById('tenant-shop-select').innerHTML='<option>example-store-a.myshopify.com</option><option>example-store-b.myshopify.com</option>';
+''', ['#tenant-shop-select','[onclick="useSelectedShop()"]','[onclick="addTenantShop()"]'], 650)
+capture('pending-stock', page('pending'), '''
+document.querySelectorAll('.scard-val').forEach(el=>el.textContent='0');
+document.getElementById('pending-sub').textContent='Example queue — no live stock queried';
+document.querySelector('tbody').innerHTML='<tr><td colspan="7">No example items loaded. Use the filters to inspect your real queue.</td></tr>';
+''', ['#pf-pending','#pf-partial','[onclick="processPendingImports()"]'], 700)
+capture('old-products', page('mappings'), '''
+document.getElementById('map-title').value='Example product';
+document.getElementById('mappings-tbody').innerHTML='<tr><td colspan="7">Example view — no store mappings loaded.</td></tr>';
+''', ['#map-aliexpress','#map-shopify','[onclick="addMapping()"]'], 800)
+capture('notifications', page('notifications'), '''
+document.getElementById('notification-list').innerHTML='<tr><td colspan="7">Example view — no account notifications loaded.</td></tr>';
+''', ['.notification-filters','[onclick="openNotificationSettings()"]','[onclick="markAllNotificationsRead()"]'], 550)
+capture('notification-preferences', element('notification-settings-modal'), '''
+document.getElementById('notification-settings-modal').classList.add('open');
+''', ['#np-auto-restore','#np-pause-price','[onclick="saveNotificationSettings()"]'], 850)
 
 manifest = dict(captured='2026-12-31', provenance='Local Chrome captures of current app markup and orders.js / inventory renderer with fictional data. No live authorization, API verification, order creation or payment.',
     files=[p.name for p in sorted(output.glob('*.png'))])

@@ -2,11 +2,19 @@
   "captured": "2026-12-31",
   "provenance": "Local Chrome captures of current app markup and orders.js / inventory renderer with fictional data. No live authorization, API verification, order creation or payment.",
   "files": [
+    "aliexpress-connect.png",
     "import.png",
     "inventory.png",
+    "notification-preferences.png",
+    "notifications.png",
+    "old-products.png",
     "order-link.png",
     "order-review.png",
     "order-tracking.png",
-    "orders-list.png"
+    "orders-list.png",
+    "pending-stock.png",
+    "quick-start.png",
+    "shopify-connect.png",
+    "store-manager.png"
   ]
 }
